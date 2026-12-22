@@ -78,7 +78,7 @@ assert(nodes.homeBuildPreview.innerHTML.includes('missing compatible part'));
 context.optimizeDesktop=optimize;
 const newModels=additions.map(x=>x.laptop.id);
 const comparison=context.buildCompareTable([newModels[0],newModels[1]],context.LAPTOPS,context.CAT,{},100000,1080,'aaa');
-assert(comparison.includes('Comparable performance evidence is incomplete'));
+assert(comparison.includes('It is not a game frame rate'));
 assert(!comparison.includes('BEST GAMING'));assert(!comparison.includes('BEST FOR YOUR SELECTED USE'));
 const sampleBuild=context.optimizeDesktop(220000,'aaa',1080,{},{},{},context.CAT,0,false);
 const mixedComparison=context.buildCompareTable(['desktop',newModels[0],newModels[1]],context.LAPTOPS,context.CAT,sampleBuild,220000,1080,'aaa');
@@ -102,7 +102,7 @@ assert.equal(neo.length,9);
 for(const L of neo){assert.equal(L.batteryWh,36.5);assert.equal(L.weight,1.23);assert.equal(L.brightness,500);assert.equal(L.res,'2408 × 1506');assert(L.ports.includes('480Mbps'));assert.equal(L.fieldEvidence.batteryWh.sourceUrl,'https://www.apple.com/in/macbook-neo/specs/');}
 const neoCompare=context.buildCompareTable(neo.slice(0,2).map(L=>L.id),context.LAPTOPS,context.CAT,{},100000,1080,'aaa');
 assert(!/BEST GAMING|BEST VALUE|Strongest creator|BEST FOR YOUR/.test(neoCompare));
-assert(neoCompare.includes("scope='row'"));assert(neoCompare.includes('36.5Wh'));assert(neoCompare.includes('No benchmark-based value verdict'));
+assert(neoCompare.includes("scope='row'"));assert(neoCompare.includes('36.5Wh'));assert(neoCompare.includes('Processor score'));assert(!neoCompare.includes('verdict'));
 assert.equal(context.laptopUpgradeability({storageSlots:2}).parts[0],'at least two storage slots; free slot not confirmed');
 assert(context.sourceBox(neo[0]).includes('Field checks'));
 console.log('PASS: legacy-score safeguards, 9 Neo hardware corrections, source provenance and comparison wording.');
@@ -132,3 +132,19 @@ assert(context.getFreshness('2026-10-24',Date.parse('2026-10-24T20:00:00Z')).lab
 assert(context.getFreshness('2026-10-24T18:00:00Z',Date.parse('2026-10-24T20:00:00Z')).label.includes('2 hours'));
 
 context.searchQuery='AS15-42';nodes.laptopEvidence.value='catalogue';context.lbudgetAll=true;context.renderLaptops();assert(!nodes.stepupContainer.innerHTML.includes('<b>Cheaper:</b>'),'An unknown price cannot produce a savings claim');context.searchQuery='';
+
+// Benchmarks: every score on the site must equal the saved Blender result for that exact chip.
+const benchFile=fs.readdirSync(path.join(root,'data')).filter(f=>/^blender-open-data-/.test(f)).sort().at(-1),raw=JSON.parse(fs.readFileSync(path.join(root,'data',benchFile),'utf8')),open=context.BENCHMARKS.open;
+const rawPairs=new Set(raw.rows.map(r=>r[1]+'/'+r[2]));assert(raw.rows.every(r=>r[2]>=5));
+for(const k of ['cpu','gpu'])for(const [name,row] of Object.entries(open[k]))assert(rawPairs.has(row.join('/')),name+' score is not in the source file');
+const rawRow=n=>raw.rows.find(r=>r[0]===n).slice(1).join('/');
+assert.equal(open.gpu['RTX 4050'].join('/'),rawRow('NVIDIA GeForce RTX 4050 Laptop GPU'));assert.equal(open.gpu['RTX 3050 6GB'].join('/'),rawRow('NVIDIA GeForce RTX 3050 6GB Laptop GPU'));
+for(const L of context.LAPTOPS){const [g,c]=open.laptops[L.id]||[];
+  if(g&&/^RTX/.test(g))assert.equal(g.replace(/ \dGB$/,''),L.gpu.match(/RTX \d{4}(?: Ti)?/)[0],L.id+' has the score of another graphics chip');
+  if(c)assert(L.cpu.replace(/[^a-z0-9]/gi,'').toUpperCase().includes(c.split(/[ -]/).filter(x=>/\d{3}|^M\d$/.test(x))[0].toUpperCase()),L.id+' has the score of another processor');}
+for(const kind of ['gpu','cpu','desk']){const rows=context.benchRows(kind);assert(rows.length>10);assert(rows.every((r,i)=>!i||rows[i-1].score>=r.score));
+  for(const r of rows)for(const x of r.items)assert.equal(x.price,context.laptopBuyPrice(context.LAPTOPS.find(L=>L.id===x.id)));
+  assert(context.benchFilter(rows,'',75000).every(r=>r.from<=75000));}
+assert.equal(context.benchFilter(context.benchRows('gpu'),'rtx 4050','all').length,1);
+const byScore=context.LAPTOPS.slice();context.sortLaptops(byScore,'bench_gpu','all',[]);assert.equal(context.laptopBench(byScore[0]).gpu.name,'RTX 5090');
+console.log('PASS: benchmark scores match the saved source, sit on the right chips and link to laptops at current prices.');

@@ -88,3 +88,11 @@ All 205 offers that were in stock on 24 October were read again on the store pag
 Files: `data/price-rechecks-2026-12-22.json`, `data/laptop-corrections-2026-12-22.json` and `data/component-additions-2026-12-22.json`. `scripts/update-catalogue.cjs` now applies every dated file in `data/`, oldest first. An older check can never overwrite a newer one.
 
 **Price rule:** the price a buyer sees on the page is the price used. If the page's hidden structured data disagrees, the displayed price wins and the difference is noted in the record.
+
+## Benchmarks tab
+
+Scores are median results from [Blender Open Data](https://opendata.blender.org/) for Blender 4.5, saved in `data/blender-open-data-4.5.0.json`. Blender publishes this data licence-free. Devices with fewer than five results are left out.
+
+`scripts/build-benchmarks.cjs` matches each laptop and desktop processor to its exact chip name and embeds the scores. A chip without an exact match has no score. Nothing is estimated. Desktop graphics cards are left out because this test favours NVIDIA cards and would mislead people buying for games.
+
+To refresh the scores, save a newer file as `data/blender-open-data-<version>.json` and run `node scripts/update-catalogue.cjs`.

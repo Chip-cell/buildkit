@@ -34,3 +34,5 @@ data.laptopAudit={auditDate:steps.at(-1)?.day||'2026-10-24',finalCount:data.lapt
 html=html.replace(match[0],match[1]+'window.__BK_EMBEDDED__='+JSON.stringify(data)+';\n');
 fs.writeFileSync(file,html);
 console.log(data.laptops.length+' configurations; '+additions.length+' sourced additions merged.');
+// Match benchmark scores again, because a correction can change which chip a laptop has.
+require('./build-benchmarks.cjs');
