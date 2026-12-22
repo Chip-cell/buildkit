@@ -1,0 +1,482 @@
+[
+ {
+  "id": "lap_asus_90nb1721_m001u0",
+  "values": {
+   "ssd": "512GB SSD"
+  },
+  "fieldEvidence": {
+   "ssd": {
+    "sourceUrl": "https://in.store.asus.com/asus-vivobook-16-x1607aa-mb037ws-quiet-blue-copilot-pc.html",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 16,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_asus_90nb17m2_m002h0",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-s16-m3607ga-sh050ws-oled-ai-laptop-html.html",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 24,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_asus_90nb1712_m00c00",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://in.store.asus.com/asus-zenbook-a14-ux3407na-qd226ws-qualcomm-oled-copilot-pc.html",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   },
+   "ssd": {
+    "sourceUrl": "https://in.store.asus.com/asus-zenbook-a14-ux3407na-qd226ws-qualcomm-oled-copilot-pc.html",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_asus_90nb16q5_m00jl0",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://in.store.asus.com/asus-zenbook-s14-ux5406aa-su361ws-copilot-pc.html",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   },
+   "ssd": {
+    "sourceUrl": "https://in.store.asus.com/asus-zenbook-s14-ux5406aa-su361ws-copilot-pc.html",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_asus_90nr0nw1_m00230",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://in.store.asus.com/asus-tuf-gaming-a14-fa401gm-rg038ws-lightweight-gaming-laptop.html",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   },
+   "ssd": {
+    "sourceUrl": "https://in.store.asus.com/asus-tuf-gaming-a14-fa401gm-rg038ws-lightweight-gaming-laptop.html",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dr0y4pa_acj",
+  "values": {
+   "ssd": "1TB SSD"
+  },
+  "fieldEvidence": {
+   "ssd": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hp-omnibook-3-laptop-16-by0091au-dr0y4pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dr0y0pa_acj",
+  "values": {
+   "ssd": "1TB SSD"
+  },
+  "fieldEvidence": {
+   "ssd": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hp-omnibook-3-laptop-next-gen-ai-14-hv0052au-dr0y0pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dr0y1pa_acj",
+  "values": {
+   "ssd": "1TB SSD"
+  },
+  "fieldEvidence": {
+   "ssd": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hp-omnibook-3-laptop-16-bu0286tu-dr0y1pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dr0x9pa_acj",
+  "values": {
+   "ssd": "1TB SSD"
+  },
+  "fieldEvidence": {
+   "ssd": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hp-omnibook-3-laptop-ai-14-ht0139tu-dr0x9pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dr0x8pa_acj",
+  "values": {
+   "ssd": "1TB SSD"
+  },
+  "fieldEvidence": {
+   "ssd": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hp-omnibook-3-laptop-ai-14-ht0138tu-dr0x8pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Storage capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dw8l0pa_acj",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-ap0231ax-dw8l0pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_de8p3pa_acj",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hp-omnibook-ultra-laptop-next-gen-ai-14-kd0081tu-de8p3pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dg0v4pa_acj",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hp-omnibook-ultra-laptop-next-gen-ai-14-kd0083tu-dg0v4pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_d7nc7pa_acj",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hp-omnibook-x-laptop-next-gen-ai-14-ka0068tu-d7nc7pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dv2s1pa_acj",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0208tx-dv2s1pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dl5j5pa_acj",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/hyperx-omen-16-inch-gaming-laptop-pc-16-ap1010ax-dl5j5pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 24,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_dw8k9pa_acj",
+  "values": {
+   "ram": "16GB",
+   "ramGB": 16
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0201tx-dw8k9pa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 32,
+   "ssd": "1TB SSD"
+  }
+ },
+ {
+  "id": "lap_hp_e20rppa_acj",
+  "values": {
+   "ram": "8GB",
+   "ramGB": 8
+  },
+  "fieldEvidence": {
+   "ramGB": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/victus-gaming-laptop-15-fb3383ax-e20rppa-acj",
+    "checkedAt": "2026-12-22",
+    "scope": "Memory capacity as listed on the exact-SKU India store page; other fields not covered",
+    "method": "Exact-SKU store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ramGB": 16,
+   "ssd": "512GB SSD"
+  }
+ },
+ {
+  "id": "lap_fk_98eecf66f8",
+  "values": {
+   "pn": "14-FM0119TU",
+   "ssd": "512GB SSD",
+   "modelName": "Omnibook X Flip Next Gen AI PC — Core Ultra 5 226V / 16 GB / 512GB"
+  },
+  "fieldEvidence": {
+   "pn": {
+    "sourceUrl": "https://www.flipkart.com/hp-omnibook-x-flip-next-gen-ai-pc-intel-core-ultra-5-226v-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-14-fm0126tu-2-1-laptop/p/itm693957c7a0f65",
+    "checkedAt": "2026-12-22",
+    "scope": "pn as shown on the linked store page; other fields not covered",
+    "method": "Linked store page compared with stored record"
+   },
+   "ssd": {
+    "sourceUrl": "https://www.flipkart.com/hp-omnibook-x-flip-next-gen-ai-pc-intel-core-ultra-5-226v-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-14-fm0126tu-2-1-laptop/p/itm693957c7a0f65",
+    "checkedAt": "2026-12-22",
+    "scope": "ssd as shown on the linked store page; other fields not covered",
+    "method": "Linked store page compared with stored record"
+   }
+  },
+  "previous": {
+   "pn": "14-FM0126TU",
+   "ssd": "1 TB SSD",
+   "modelName": "Omnibook X Flip Next Gen AI PC — Core Ultra 5 226V / 16 GB / 1TB"
+  }
+ },
+ {
+  "id": "lap_fk_9c233c9765",
+  "values": {
+   "ssd": "512GB SSD",
+   "panelType": "IPS",
+   "oled": false,
+   "modelName": "IdeaPad Slim 5 WUXGA IPS AI PC — Core Ultra 5 125H / 16 GB / 512GB",
+   "strengths": [
+    "16 GB RAM as listed — comfortable for heavy multitasking."
+   ]
+  },
+  "fieldEvidence": {
+   "ssd": {
+    "sourceUrl": "https://www.flipkart.com/lenovo-ideapad-slim-5-wuxga-oled-ai-pc-intel-core-ultra-125h-16-gb-1-tb-ssd-windows-11-home-14imh9-thin-light-laptop/p/itm089031723a8df",
+    "checkedAt": "2026-12-22",
+    "scope": "ssd as shown on the linked store page; other fields not covered",
+    "method": "Linked store page compared with stored record"
+   },
+   "panelType": {
+    "sourceUrl": "https://www.flipkart.com/lenovo-ideapad-slim-5-wuxga-oled-ai-pc-intel-core-ultra-125h-16-gb-1-tb-ssd-windows-11-home-14imh9-thin-light-laptop/p/itm089031723a8df",
+    "checkedAt": "2026-12-22",
+    "scope": "panelType as shown on the linked store page; other fields not covered",
+    "method": "Linked store page compared with stored record"
+   }
+  },
+  "previous": {
+   "ssd": "1 TB SSD",
+   "panelType": "OLED",
+   "oled": true,
+   "modelName": "IdeaPad Slim 5 WUXGA OLED AI PC — Core Ultra 5 125H / 16 GB / 1TB",
+   "strengths": [
+    "16 GB RAM as listed — comfortable for heavy multitasking.",
+    "OLED panel as advertised in the listing.",
+    "Rated 4.1 by 426 Flipkart buyers."
+   ]
+  }
+ },
+ {
+  "id": "lap_asus_90cb0ag_1",
+  "values": {
+   "cpu": "MediaTek Kompanio 540",
+   "ssd": "128GB eMMC"
+  },
+  "fieldEvidence": {
+   "cpu": {
+    "sourceUrl": "https://in.store.asus.com/asus-chromebook-cm1405cm4a-lightweight-student-laptop.html",
+    "checkedAt": "2026-12-22",
+    "scope": "cpu as shown on the linked store page; other fields not covered",
+    "method": "Linked store page compared with stored record"
+   },
+   "ssd": {
+    "sourceUrl": "https://in.store.asus.com/asus-chromebook-cm1405cm4a-lightweight-student-laptop.html",
+    "checkedAt": "2026-12-22",
+    "scope": "ssd as shown on the linked store page; other fields not covered",
+    "method": "Linked store page compared with stored record"
+   }
+  },
+  "previous": {
+   "cpu": "MediaTek Kompanio 520",
+   "ssd": "64GB eMMC"
+  }
+ },
+ {
+  "id": "lap_asus_90cb0af_1",
+  "values": {
+   "cpu": "MediaTek Kompanio 540"
+  },
+  "fieldEvidence": {
+   "cpu": {
+    "sourceUrl": "https://in.store.asus.com/asus-chromebook-cm1505cm4a-lightweight-student-laptop.html",
+    "checkedAt": "2026-12-22",
+    "scope": "cpu as shown on the linked store page; other fields not covered",
+    "method": "Linked store page compared with stored record"
+   }
+  },
+  "previous": {
+   "cpu": "MediaTek Kompanio 520"
+  }
+ },
+ {
+  "id": "lap_asus_90cb0a81_m00460",
+  "values": {
+   "cpu": "MediaTek Kompanio 540"
+  },
+  "fieldEvidence": {
+   "cpu": {
+    "sourceUrl": "https://in.store.asus.com/asus-chromebook-cm3206dm4a-tr0119-lightweight-detachable-laptop.html",
+    "checkedAt": "2026-12-22",
+    "scope": "cpu as shown on the linked store page; other fields not covered",
+    "method": "Linked store page compared with stored record"
+   }
+  },
+  "previous": {
+   "cpu": "MediaTek Kompanio 520"
+  }
+ }
+]

@@ -1,0 +1,332 @@
+[
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_rx9070xt_steel_legend_16g",
+   "n": "ASRock Radeon RX 9070 XT Steel Legend 16GB",
+   "status": "CURRENT",
+   "tdp": 304,
+   "len": 298,
+   "slots": 2.9,
+   "conn": "2x8-pin",
+   "pi": 204,
+   "exact": true,
+   "vram": 16,
+   "rec": 800,
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "ASRock Radeon RX 9070 XT Steel Legend 16GB",
+   "boardModel": "ASRock Radeon RX 9070 XT Steel Legend 16GB",
+   "lengthMm": 298,
+   "thicknessSlots": 2.9,
+   "powerConnector": "2x8-pin",
+   "exactPhysicalData": true,
+   "specSource": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/index.asp",
+   "specSourceNote": "ASRock lists 298 x 131 x 58 mm, 2.9 slots, two 8-pin connectors and an 800W supply. Performance class and board power follow the RX 9070 XT entry already in the catalogue."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "RX9070XT-SL-16G",
+     "price": 112000,
+     "mrp": 120000,
+     "stock": "IN_STOCK",
+     "inStock": true,
+     "checkedAt": "2026-12-22",
+     "sourceUrl": "https://mdcomputers.in/product/asrock-steel-legend-graphics-card-rx9070xt-sl-16g",
+     "canonicalUrl": "https://mdcomputers.in/product/asrock-steel-legend-graphics-card-rx9070xt-sl-16g",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-22",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-22.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-22",
+     "priceCheckNote": "Exact-model base selling price observed; bank offers, EMI, delivery and checkout not verified",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRIMARY_OFFER_PRICE"
+    }
+   ],
+   "specSource": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/index.asp",
+   "currentPrice": 112000,
+   "typicalPrice": null,
+   "recentLow": null,
+   "recentHigh": null,
+   "historyReady": false,
+   "verifiedAt": "2026-12-22",
+   "history": [
+    {
+     "observedAt": "2026-12-22",
+     "retailer": "MDComputers",
+     "sku": "RX9070XT-SL-16G",
+     "price": 112000,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/asrock-steel-legend-graphics-card-rx9070xt-sl-16g"
+    }
+   ]
+  }
+ },
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_rx9070gre_prime_evo_12g",
+   "n": "ASUS Prime Radeon RX 9070 GRE EVO OC 12GB",
+   "status": "CURRENT",
+   "tdp": 220,
+   "len": 304,
+   "slots": 2.5,
+   "conn": "2x8-pin",
+   "pi": 150,
+   "exact": true,
+   "vram": 12,
+   "rec": 650,
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "ASUS Prime Radeon RX 9070 GRE EVO OC 12GB",
+   "boardModel": "ASUS Prime Radeon RX 9070 GRE EVO OC 12GB",
+   "lengthMm": 304,
+   "thicknessSlots": 2.5,
+   "powerConnector": "2x8-pin",
+   "exactPhysicalData": true,
+   "specSource": "https://www.asus.com/us/Motherboards-Components/Graphics-Cards/PRIME/PRIME-RX9070GRE-O12G-EVO",
+   "specSourceNote": "2.5 slots per ASUS; 304 x 126 x 50 mm per guru3d and Newegg. Performance class and board power follow the RX 9070 GRE entry already in the catalogue."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "PRIME-RX9070GRE-O12G-EVO",
+     "price": 70999,
+     "mrp": 137500,
+     "stock": "IN_STOCK",
+     "inStock": true,
+     "checkedAt": "2026-12-22",
+     "sourceUrl": "https://mdcomputers.in/product/asus-prime-graphics-card-rx9070gre-o12g-evo",
+     "canonicalUrl": "https://mdcomputers.in/product/asus-prime-graphics-card-rx9070gre-o12g-evo",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-22",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-22.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-22",
+     "priceCheckNote": "Exact-model base selling price observed; bank offers, EMI, delivery and checkout not verified",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRIMARY_OFFER_PRICE"
+    }
+   ],
+   "specSource": "https://www.asus.com/us/Motherboards-Components/Graphics-Cards/PRIME/PRIME-RX9070GRE-O12G-EVO",
+   "currentPrice": 70999,
+   "typicalPrice": null,
+   "recentLow": null,
+   "recentHigh": null,
+   "historyReady": false,
+   "verifiedAt": "2026-12-22",
+   "history": [
+    {
+     "observedAt": "2026-12-22",
+     "retailer": "MDComputers",
+     "sku": "PRIME-RX9070GRE-O12G-EVO",
+     "price": 70999,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/asus-prime-graphics-card-rx9070gre-o12g-evo"
+    }
+   ]
+  }
+ },
+ {
+  "group": "kase",
+  "component": {
+   "id": "case_msi_m051a",
+   "n": "MSI PRO FORGE M051A",
+   "status": "VALUE",
+   "clr": 300,
+   "ff": "mATX",
+   "maxCoolH": 160,
+   "aioSupport": [
+    120,
+    240
+   ],
+   "fans": 4,
+   "exact": true,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "budget",
+    "gaming"
+   ],
+   "formFactors": [
+    "mATX",
+    "Mini-ITX"
+   ],
+   "gpuClearanceMm": 300,
+   "maxGpuSlots": 4,
+   "maxCoolerHeightMm": 160,
+   "maxPsuLengthMm": 170,
+   "radiatorFront": [],
+   "radiatorTop": [
+    120,
+    240
+   ],
+   "includedFans": 4,
+   "frontMesh": null,
+   "frontUsbc": false,
+   "specSource": "https://mdcomputers.in/product/msi-pro-forge-m051a-mini-tower-cabinet",
+   "specSourceNote": "Retailer specification table: 300mm GPU, 160mm cooler, 170mm PSU, micro-ATX or Mini-ITX board, four fans included, 240mm radiator at the top."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "PRO-FORGE-M051A",
+     "price": 3600,
+     "mrp": 3999,
+     "stock": "IN_STOCK",
+     "inStock": true,
+     "checkedAt": "2026-12-22",
+     "sourceUrl": "https://mdcomputers.in/product/msi-pro-forge-m051a-mini-tower-cabinet",
+     "canonicalUrl": "https://mdcomputers.in/product/msi-pro-forge-m051a-mini-tower-cabinet",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-22",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-22.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-22",
+     "priceCheckNote": "Exact-model base selling price observed; bank offers, EMI, delivery and checkout not verified",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_JSON_LD"
+    }
+   ],
+   "specSource": "https://mdcomputers.in/product/msi-pro-forge-m051a-mini-tower-cabinet",
+   "currentPrice": 3600,
+   "typicalPrice": null,
+   "recentLow": null,
+   "recentHigh": null,
+   "historyReady": false,
+   "verifiedAt": "2026-12-22",
+   "history": [
+    {
+     "observedAt": "2026-12-22",
+     "retailer": "MDComputers",
+     "sku": "PRO-FORGE-M051A",
+     "price": 3600,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/msi-pro-forge-m051a-mini-tower-cabinet"
+    }
+   ]
+  }
+ },
+ {
+  "group": "psu",
+  "component": {
+   "id": "psu_msi_a650bn",
+   "n": "MSI MAG A650BN 650W Bronze",
+   "status": "VALUE",
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "budget",
+    "gaming"
+   ],
+   "w": 650,
+   "wattage": 650,
+   "rating": "80 Plus Bronze",
+   "atxVersion": null,
+   "atx3": false,
+   "native12v2x6": false,
+   "modular": "Fixed",
+   "lengthMm": 140,
+   "warrantyYears": 5,
+   "quality": "MAINSTREAM",
+   "exact": true,
+   "specSource": "https://mdcomputers.in/product/msi-mag-a650bn-bronze-smps",
+   "specSourceNote": "Retailer specification table: 650W, 80 Plus Bronze, two PCIe 6+2-pin connectors, 140mm deep, five-year warranty."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "MAG-A650BN",
+     "price": 4900,
+     "mrp": 7999,
+     "stock": "IN_STOCK",
+     "inStock": true,
+     "checkedAt": "2026-12-22",
+     "sourceUrl": "https://mdcomputers.in/product/msi-mag-a650bn-bronze-smps",
+     "canonicalUrl": "https://mdcomputers.in/product/msi-mag-a650bn-bronze-smps",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-22",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-22.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-22",
+     "priceCheckNote": "Exact-model base selling price observed; bank offers, EMI, delivery and checkout not verified",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRIMARY_OFFER_PRICE"
+    }
+   ],
+   "specSource": "https://mdcomputers.in/product/msi-mag-a650bn-bronze-smps",
+   "currentPrice": 4900,
+   "typicalPrice": null,
+   "recentLow": null,
+   "recentHigh": null,
+   "historyReady": false,
+   "verifiedAt": "2026-12-22",
+   "history": [
+    {
+     "observedAt": "2026-12-22",
+     "retailer": "MDComputers",
+     "sku": "MAG-A650BN",
+     "price": 4900,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/msi-mag-a650bn-bronze-smps"
+    }
+   ]
+  }
+ }
+]

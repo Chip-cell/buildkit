@@ -80,3 +80,11 @@ The price sweep also removes unsupported fixed rupee savings from the guide, pre
 ## Guide pages
 
 `guides/` and `sitemap.xml` are generated. Prices come from `data/guide-prices.json`, last read from the stores on the date in its `checked` field. Re-check the stores, update that file, then run `python3 scripts/build_guides.py`. Do not change the date without re-checking the prices.
+
+## Price and spec check, 22 December 2026
+
+All 205 offers that were in stock on 24 October were read again on the store pages. 196 were confirmed and 148 had a new price. Nine could not be confirmed and are no longer buyable. 23 laptop records had a wrong specification, mostly memory or storage, and now follow the store page. Four in-stock PC parts were added, which makes a gaming PC possible at ₹1 lakh.
+
+Files: `data/price-rechecks-2026-12-22.json`, `data/laptop-corrections-2026-12-22.json` and `data/component-additions-2026-12-22.json`. `scripts/update-catalogue.cjs` now applies every dated file in `data/`, oldest first. An older check can never overwrite a newer one.
+
+**Price rule:** the price a buyer sees on the page is the price used. If the page's hidden structured data disagrees, the displayed price wins and the difference is noted in the record.

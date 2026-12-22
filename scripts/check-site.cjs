@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+assert(!/byId\("(\w+)"\)\.textContent=validation/.test(html),'Start-up must not write into a removed element');
 const nodes={};
 function element(value=''){return {value,textContent:'',innerHTML:'',hidden:false,setAttribute(){},addEventListener(){},querySelectorAll(){return [];},classList:{add(){},remove(){},toggle(){}}};}
 const context={console,URL,Date,setTimeout,clearTimeout,document:{addEventListener(){},querySelectorAll(){return [];},getElementById(id){return nodes[id]||null;}},location:{search:'',hash:''},navigator:{},localStorage:{getItem(){return null;}},performance:{now(){return 0;}}};
@@ -42,7 +43,8 @@ nodes.laptopEvidence=element('priced');nodes.fltBrand=element('any');
 const getResults=()=>context.laptopFinderGrouped(100000,context.LAPTOPS,'all',[],'recent').inBudget;
 const priced=getResults();assert(priced.length>30);assert(!priced.some(L=>L.id===operator.id));
 assert(priced.every(L=>context.buyLinksFor(L).some(x=>x.buyable&&['TRUSTED','LISTING'].includes(context.offerTrust(x.offer)))));
-assert.equal(context.laptopCheckedDate(priced[0]),'2026-10-24');
+const newestPrices=fs.readdirSync(path.join(root,'data')).filter(f=>/^price-rechecks-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().at(-1),newestDay=newestPrices.slice(-15,-5);
+assert.equal(context.laptopCheckedDate(priced[0]),newestDay);
 nodes.laptopEvidence.value='verified';const verified=getResults();
 console.log("Evidence pools",verified.length,priced.length);assert(verified.length>=7&&verified.length<=priced.length);
 assert(verified.every(L=>context.buyLinksFor(L).some(x=>x.buyable&&context.offerTrust(x.offer)==='TRUSTED')));
@@ -50,7 +52,7 @@ nodes.laptopEvidence.value='catalogue';assert(getResults().some(L=>L.id==='lap_a
 assert(getResults().some(L=>L.id===operator.id));
 assert(getResults().some(L=>L.id===ambiguous.id),'Ambiguous records remain inspectable in catalogue mode');
 context.lbudgetAll=false;assert(!getResults().some(L=>context.laptopBuyPrice(L)===null));
-assert(getResults().some(L=>L.pn==='UN.37ZSI.00B'),'A ceiling must include cheaper laptops, without an arbitrary lower bound');
+assert(getResults().some(L=>context.laptopBuyPrice(L)<50000),'A ceiling must include cheaper laptops, without an arbitrary lower bound');
 context.lbudgetRange={min:50000,max:100000,maxInclusive:true,label:'Explicit range'};
 assert(!getResults().some(L=>context.laptopBuyPrice(L)<50000),'An explicit labelled range retains its lower bound');
 context.lbudgetRange=null;context.lbudgetAll=true;
@@ -118,6 +120,12 @@ assert.equal(context.laptopBuyPrice(recheckLaptop),null);assert.equal(context.la
 for(const L of context.LAPTOPS)for(const link of context.buyLinksFor(L).filter(x=>x.buyable)){assert.equal(link.offer.priceCheckStatus,'VERIFIED_PRICE_IN_STOCK');assert.equal(link.offer.inStock,true);}
 const ryzen=context.CAT.cpu.find(x=>x.id==='cpu_amd_r5_5500');assert.equal(ryzen.price,10700);
 assert.equal(context.PRICES.components.cpu_amd_r5_5500.offers[0].price,10700);assert(context.PRICES.components.cpu_amd_r5_5500.history.some(x=>x.price===6849));
+const latestAudit=JSON.parse(fs.readFileSync(path.join(root,'data',newestPrices),'utf8'));
+for(const L of context.LAPTOPS)for(const link of context.buyLinksFor(L).filter(x=>x.buyable))assert.equal(link.offer.checkedAt,newestDay,L.id+' is buyable on an old price');
+for(const row of latestAudit.results.filter(x=>x.kind==='laptops')){const L=context.LAPTOPS.find(x=>x.id===row.id),offer=L.offers.find(o=>o.sourceUrl===row.sourceUrl);assert.equal(offer.priceCheckStatus,row.status);if(/^VERIFIED_PRICE_/.test(row.status))assert.equal(offer.p,row.observedPrice,L.id);if(row.status!=='VERIFIED_PRICE_IN_STOCK')assert(context.buyLinksFor(L).filter(x=>x.offer.sourceUrl===row.sourceUrl).every(x=>!x.buyable),L.id+' must not be buyable');}
+for(const f of fs.readdirSync(path.join(root,'data')).filter(f=>/^laptop-corrections-/.test(f)).sort().slice(-1))for(const x of JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8'))){const L=context.LAPTOPS.find(l=>l.id===x.id);for(const k in x.values)assert.deepEqual(JSON.parse(JSON.stringify(L[k])),x.values[k],L.id+' '+k);}
+const lakh=context.optimizeDesktop(100000,'aaa',1080,{},{},{},context.CAT,0,false);assert(lakh&&!lakh.__noFit&&context.CAT.gpu[lakh.gpu].tdp>0,'₹1 lakh must buy a PC with a graphics card');assert(context.buildCost(lakh,{},context.CAT,0)<=100000);
+console.log('PASS: every buyable laptop price is from '+newestDay+'; corrected memory and storage reach the page.');
 console.log('PASS: all 699 offers have outcomes; only reconfirmed in-stock offers are buyable; corrected prices retain history.');
 
 assert(context.getFreshness('2026-10-24',Date.parse('2026-10-24T20:00:00Z')).label.includes('time not recorded'));

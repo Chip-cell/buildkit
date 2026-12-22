@@ -4,6 +4,7 @@ function applyPriceRechecks(data,audit){
   for(const row of audit.results){
     const record=data.prices[row.kind]?.[row.id],offer=record?.offers?.[row.index];
     assert(offer,'Missing offer '+row.kind+'/'+row.id+'/'+row.index);
+    if(offer.priceAttemptedAt&&offer.priceAttemptedAt>audit.summary.checkedAt)continue;// never let an older check overwrite a newer one
     assert.equal(offer.sourceUrl||'',row.sourceUrl||'','Price-check source no longer matches');
     assert.equal(String(offer.sku||'').trim().toUpperCase(),String(row.sku||'').trim().toUpperCase(),'Price-check model no longer matches');
     const verified=/^VERIFIED_PRICE_(IN_STOCK|OUT_OF_STOCK|STOCK_UNKNOWN)$/.test(row.status);
@@ -26,5 +27,6 @@ if(require.main===module){
  applyPriceRechecks(data,audit);assert.equal(data.prices.components.a.offers[0].price,120);assert.equal(data.prices.components.a.offers[0].inStock,false);assert(data.prices.components.a.history.some(x=>x.price===100&&x.observedAt==='2026-09-10'));
  const before=JSON.stringify(data);applyPriceRechecks(data,audit);assert.equal(JSON.stringify(data),before,'Repeated updates must not add history');
  const failed=structuredClone(audit);failed.results[0].status='CONFIGURATION_MISMATCH';failed.results[0].observedPrice=999;applyPriceRechecks(data,failed);assert.equal(data.prices.components.a.offers[0].price,120);assert.equal(data.prices.components.a.offers[0].checkedAt,'2026-10-24');
- console.log('PASS: verified-only updates, out-of-stock references, preserved history and idempotence.');
+ const newer=structuredClone(audit);newer.summary.checkedAt='2026-12-22';newer.results[0].observedPrice=150;applyPriceRechecks(data,newer);applyPriceRechecks(data,audit);assert.equal(data.prices.components.a.offers[0].price,150,'An older check must not overwrite a newer one');
+ console.log('PASS: verified-only updates, out-of-stock references, preserved history, idempotence and newest-check-wins.');
 }
