@@ -76,3 +76,7 @@ All 699 stored offers were classified; all 676 recorded source URLs were attempt
 No cart checkout, postcode-specific delivery, payment-card discount eligibility, live monitoring or universal stock guarantee is implied. A blocked or mismatched source is explicitly unverified, not proof that the recorded price is wrong.
 
 The price sweep also removes unsupported fixed rupee savings from the guide, prevents missing laptop prices from being treated as zero in the cheaper-alternative banner, and labels date-only observations without inventing an hourly check time.
+
+## Guide pages
+
+`guides/` and `sitemap.xml` are generated. Prices come from `data/guide-prices.json`, last read from the stores on the date in its `checked` field. Re-check the stores, update that file, then run `python3 scripts/build_guides.py`. Do not change the date without re-checking the prices.
