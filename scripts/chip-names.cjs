@@ -18,6 +18,7 @@ function cpuKey(name){const s=clean(name);let m;
   if(m=s.match(/Ryzen AI ([3579]) (?:HX )?(?:PRO )?(\d{3}[A-Z]{0,2})\b/i))return 'Ryzen AI '+m[1]+' '+(/\bHX\b/i.test(s)?'HX ':'')+pro+up(m[2]);
   if(m=s.match(/Ryzen ([3579]) (?:PRO )?(?:H )?(\d{2,4}(?:[A-Z]{1,3})?(?:3D2?)?(?:XT)?)\b/i))return 'Ryzen '+m[1]+' '+pro+up(m[2]);
   if(m=s.match(/Athlon (?:Gold |Silver )?(?:PRO )?(\d{3,4}[A-Z]{1,2})\b/i))return 'Athlon '+up(m[1]);
+  if(m=s.match(/Athlon Silver (10|20)\b/i))return 'Athlon Silver '+m[1];
   return null;}
 // "laptop", "desktop" or "both". Uses the makers' own naming: a letter such as H or U marks a laptop chip.
 function cpuPlace(name){const key=name.replace('PRO ','');let m;
@@ -25,12 +26,12 @@ function cpuPlace(name){const key=name.replace('PRO ','');let m;
   if(/^Snapdragon/.test(key))return 'laptop';
   if(m=key.match(/^Core Ultra X?\d (\d)\d\d([A-Z]*)/))return /^(H|HX|U|V)$/.test(m[2])||m[1]==='3'||(m[1]==='1')?'laptop':'desktop';
   if(m=key.match(/^Core i\d-(\d{4,5})([A-Z]*)(\d?)$/)){const suf=m[2];if(suf==='G'||m[3])return 'laptop';return /^(U|H|HK|HQ|HX|P|Y|M|MQ|MX|QM|XM|HF)$/.test(suf)?'laptop':/^(|K|KF|F|KS|T|S|X|XE|R|C|TE|E)$/.test(suf)?'desktop':null;}
-  if(m=key.match(/^Core \d (N?)(\d{3})([A-Z]*)$/))return m[1]||/^(U|H|HL)$/.test(m[3])?'laptop':null;
+  if(m=key.match(/^Core \d (N?)(\d{3})([A-Z]*)$/))return m[1]||/^(U|H|HL)$/.test(m[3])||/^3/.test(m[2])&&!m[3]?'laptop':null; // Core 5 320 and the other 300 numbers are laptop chips
   if(/^(Celeron|Pentium) N/.test(key))return 'laptop';if(/^Intel N/.test(key))return 'laptop';
   if(/^Ryzen AI Max/.test(key))return 'laptop';if(m=key.match(/^Ryzen AI \d (?:HX )?\d{3}([A-Z]*)$/))return /G/.test(m[1])?'desktop':'laptop';
   if(m=key.match(/^Ryzen \d (\d{2,3})([A-Z]*)$/))return 'laptop'; // Ryzen 5 40, Ryzen 7 170, Ryzen 7 260
   if(m=key.match(/^Ryzen \d \d{4}([A-Z]*)(3D2?)?$/)){const suf=m[1];return /^(U|H|HS|HX|C)$/.test(suf)?'laptop':/^(|X|XT|G|GE|GT|F|E|AF)$/.test(suf)?'desktop':null;}
-  if(m=key.match(/^Athlon \d+([A-Z]+)$/))return /U|C/.test(m[1])?'laptop':'desktop';
+  if(/^Athlon Silver \d\d$/.test(key))return 'laptop';if(m=key.match(/^Athlon \d+([A-Z]+)$/))return /U|C/.test(m[1])?'laptop':'desktop';
   return null;}
 // Laptop graphics only. A name that a desktop card shares is skipped, because it could be either.
 function gpuKey(name,vram){const s=clean(name);let m;
@@ -46,6 +47,6 @@ function gpuKey(name,vram){const s=clean(name);let m;
   if(m=s.match(/^(?:AMD )?Radeon (\d{3,4}[MS])\b/i))return 'Radeon '+up(m[1]);
   if(m=s.match(/Arc (1[34]0[TV]|B3[79]0)\b/i))return 'Intel Arc '+up(m[1]);
   if(m=s.match(/Arc (A\d{3}M)\b/i))return 'Intel Arc '+up(m[1]);
-  if(m=s.match(/^Apple (M\d(?: Pro| Max)?) \(GPU - (\d+) cores?\)$/i))return 'Apple '+m[1]+' ('+m[2]+'-core graphics)';
+  if(m=s.match(/^Apple (M\d(?: Pro| Max)?|A1\d Pro) \(GPU - (\d+) cores?\)$/i))return 'Apple '+m[1]+' ('+m[2]+'-core graphics)';
   return null;}
 module.exports={clean,cpuKey,cpuPlace,gpuKey};

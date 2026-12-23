@@ -91,11 +91,22 @@ Files: `data/price-rechecks-2026-12-22.json`, `data/laptop-corrections-2026-12-2
 
 ## Benchmarks tab
 
-Scores come from [Blender Open Data](https://opendata.blender.org/download/), which is CC0 (public domain). `data/benchmarks-2026-12-23.json` holds one line per chip: the middle score, the number of tests and the lower and upper quarter. It was made from about 105,000 individual runs.
+Scores come from [Blender Open Data](https://opendata.blender.org/download/), which is CC0 (public domain). `data/benchmarks-2026-12-23.json` holds one line per chip: the middle score, the number of tests and the lower and upper quarter. It was made from about 134,000 individual runs.
 
-- Blender 4.5 is used when a chip has at least five results there. Otherwise one other version group is used and the page says so. Scores are never rescaled or estimated, and chips with fewer than five results are left out.
+- Processors use Blender 4.5 and graphics chips use Blender 5.1 to 5.3, because those versions cover the most chips. A chip with fewer than five results there uses one other version group and the page says so. Scores are never rescaled or estimated, and chips with fewer than five results are left out. A chip whose versions disagree by more than double is left out too.
 - `scripts/chip-names.cjs` turns device names and store names into one exact chip name, and tells laptop chips from desktop chips. A name that could mean two chips gets no score.
 - `scripts/summarise-blender.cjs` makes the data file. The queries to read are listed at the top of it.
 - `scripts/build-benchmarks.cjs` matches the scores to the catalogue and embeds them. `scripts/update-catalogue.cjs` runs it.
 - Desktop graphics cards are left out because this test favours NVIDIA cards and would mislead people buying for games.
 - Geekbench and PassMark numbers are not copied. PassMark does not allow it, and no Geekbench permission was found. Each processor links to its Geekbench results instead.
+
+## Laptop data files
+
+`node scripts/update-catalogue.cjs` applies the files in `data/` in date order. Running it twice gives the same page.
+
+- `laptop-additions-<date>.json`: new laptops, or a full replacement of a laptop that already exists.
+- `laptop-corrections-<date>.json`: single fields to change on an existing laptop.
+- `price-rechecks-<date>.json`: new prices. `fromListing` means the price was read in the store's laptop list and not on the product page.
+- `laptop-merges-<date>.json`: records that became part of another record, such as one record per colour.
+
+The 23 December 2026 files add laptops from Flipkart's in-stock list and every MacBook configuration Apple India sells. Refurbished units, listings that do not name the exact chip, and prices far above similar laptops were left out. Apple prices are the base price plus Apple's own memory and storage prices. 33 of the 140 totals were compared with Apple's configuration pages, and all 33 matched.

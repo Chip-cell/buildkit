@@ -5,17 +5,20 @@ let html=fs.readFileSync(file,'utf8');
 const match=html.match(/(<script id="bk-embedded-data">\s*)window\.__BK_EMBEDDED__=(.*?);\s*\n/);
 if(!match)throw new Error('Embedded catalogue missing');
 const data=JSON.parse(match[2]);
-const additions=JSON.parse(fs.readFileSync(path.join(root,'data/laptop-additions-2026-10-24.json'),'utf8'));
-for(const {laptop,priceRecord} of additions){
-  const index=data.laptops.findIndex(x=>x.id===laptop.id);
-  if(index>=0)data.laptops[index]=laptop;else data.laptops.push(laptop);
-  const old=data.prices.laptops[laptop.id];
-  const history=[...old?.history||[],...priceRecord.history||[]];
-  data.prices.laptops[laptop.id]={...priceRecord,history:history.filter((x,i)=>history.findIndex(y=>JSON.stringify(y)===JSON.stringify(x))===i)};
-}
-// Dated evidence files are applied oldest first, so the newest correction and price check win.
+// Dated files are applied oldest first, so the newest record, correction and price check win.
 const dated=prefix=>fs.readdirSync(path.join(root,'data')).filter(f=>new RegExp('^'+prefix+'-\\d{4}-\\d{2}-\\d{2}\\.json$').test(f)).sort().map(f=>({day:f.slice(-15,-5),rows:JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8'))}));
-const steps=[...dated('laptop-corrections').map(x=>({...x,kind:0})),...dated('price-rechecks').map(x=>({...x,kind:1}))].sort((a,b)=>a.day.localeCompare(b.day)||a.kind-b.kind);
+const files={additions:dated('laptop-additions'),corrections:dated('laptop-corrections'),rechecks:dated('price-rechecks')};
+const steps=[...files.additions.map(x=>({...x,kind:'additions'})),...files.corrections.map(x=>({...x,kind:'corrections'})),...files.rechecks.map(x=>({...x,kind:'rechecks'}))].sort((a,b)=>a.day.localeCompare(b.day));
+const additions=files.additions.flatMap(x=>x.rows);
+// data/laptop-merges-*.json: {"old id": "id it became part of"}. Used when one laptop had a record per colour.
+const merges=Object.assign({},...dated('laptop-merges').map(x=>x.rows)),merged=id=>Boolean(merges[id])&&!data.laptops.some(x=>x.id===id);
+const onlyOnce=list=>{const seen=new Set();return list.filter(x=>{const k=JSON.stringify(x);return !seen.has(k)&&seen.add(k);});};
+function addLaptop({laptop,priceRecord}){
+  const index=data.laptops.findIndex(x=>x.id===laptop.id);
+  if(index>=0)data.laptops[index]=structuredClone(laptop);else data.laptops.push(structuredClone(laptop));
+  const history=onlyOnce([...data.prices.laptops[laptop.id]?.history||[],...priceRecord.history||[]]);
+  data.prices.laptops[laptop.id]={...structuredClone(priceRecord),...(history.length?{history}:{})};
+}
 for(const {rows} of dated('component-additions'))for(const {group,component,priceRecord} of rows){
   const list=data.components[group],at=list.findIndex(x=>x.id===component.id);if(at>=0)list[at]=component;else list.push(component);
   const old=data.prices.components[component.id],history=[...old?.history||[],...priceRecord.history||[]];
@@ -23,14 +26,21 @@ for(const {rows} of dated('component-additions'))for(const {group,component,pric
 }
 const applyPriceRechecks=require('./apply-price-rechecks.cjs');
 for(const step of steps){
-  if(step.kind===1){applyPriceRechecks(data,step.rows);if(!(data.prices.componentPriceLastVerified>step.day))data.prices.componentPriceLastVerified=step.day;if(!(data.prices.laptopPriceLastVerified>step.day))data.prices.laptopPriceLastVerified=step.day;continue;}
-  for(const correction of step.rows){const L=data.laptops.find(x=>x.id===correction.id);if(!L)throw Error('Missing corrected record '+correction.id);Object.assign(L,correction.values);L.fieldEvidence={...L.fieldEvidence,...correction.fieldEvidence};
+  if(step.kind==='additions'){step.rows.forEach(addLaptop);continue;}
+  if(step.kind==='rechecks'){applyPriceRechecks(data,step.rows,merged);for(const [kind,field] of [['components','componentPriceLastVerified'],['laptops','laptopPriceLastVerified']])if(step.rows.results.some(x=>x.kind===kind)&&!(data.prices[field]>step.day))data.prices[field]=step.day;continue;}
+  for(const correction of step.rows){const L=data.laptops.find(x=>x.id===correction.id);if(!L){if(merged(correction.id))continue;throw Error('Missing corrected record '+correction.id);}Object.assign(L,correction.values);L.fieldEvidence={...L.fieldEvidence,...correction.fieldEvidence};
     if(correction.values.pn)for(const offer of [...L.offers||[],...data.prices.laptops[L.id]?.offers||[]]){if(offer.priceAttemptedAt>step.day)continue;offer.sku=correction.values.pn;offer.skuCorrectedAt=step.day;offer.skuSourceUrl=correction.fieldEvidence.pn.sourceUrl;}}
+}
+for(const [from,to] of Object.entries(merges)){if(merged(from))continue;
+  if(!data.laptops.some(x=>x.id===to))throw Error('Missing merge target '+to);
+  const old=data.prices.laptops[from],target=data.prices.laptops[to],past=[...old?.history||[],...(old?.offers||[]).filter(o=>o.price&&o.checkedAt).map(o=>({observedAt:o.checkedAt,retailer:o.retailer,sku:o.sku,price:o.price,stock:o.stock||null,sourceUrl:o.sourceUrl}))];
+  if(!/_nano_/.test(from))target.history=onlyOnce([...target.history||[],...past]); // nano-texture glass costs more, so its prices stay out
+  data.laptops=data.laptops.filter(x=>x.id!==from);delete data.prices.laptops[from];
 }
 const ids=new Set();
 for(const L of data.laptops){if(ids.has(L.id))throw new Error('Duplicate id '+L.id);ids.add(L.id);}
 const offers=Object.values(data.prices.laptops).flatMap(x=>x.offers||[]);
-data.laptopAudit={auditDate:steps.at(-1)?.day||'2026-10-24',finalCount:data.laptops.length,rawExactInStockRecordCount:offers.filter(o=>o.exactSkuMatch===true&&o.inStock===true&&o.linkStatus==='VERIFIED').length,exactOfferCount:offers.filter(o=>o.exactSkuMatch===true).length,sourcedConfigurations:additions.length,newSourcedConfigurations:additions.filter(x=>!x.updatesExistingRecord).length,refreshedConfigurations:additions.filter(x=>x.updatesExistingRecord).length,finderPolicy:'Observed store prices exclude owner estimates. Product-page checks and retailer listings remain distinct. All-specifications mode exposes unpriced models with All Budgets. Runtime URL and freshness checks can exclude raw offers.',generatedBy:'scripts/update-catalogue.cjs; raw evidence counts are not a claim of current checkout stock'};
+data.laptopAudit={auditDate:steps.at(-1).day,finalCount:data.laptops.length,rawExactInStockRecordCount:offers.filter(o=>o.exactSkuMatch===true&&o.inStock===true&&o.linkStatus==='VERIFIED').length,exactOfferCount:offers.filter(o=>o.exactSkuMatch===true).length,sourcedConfigurations:additions.length,newSourcedConfigurations:additions.filter(x=>!x.updatesExistingRecord).length,refreshedConfigurations:additions.filter(x=>x.updatesExistingRecord).length,finderPolicy:'Observed store prices exclude owner estimates. Product-page checks and retailer listings remain distinct. All-specifications mode exposes unpriced models with All Budgets. Runtime URL and freshness checks can exclude raw offers.',generatedBy:'scripts/update-catalogue.cjs; raw evidence counts are not a claim of current checkout stock'};
 html=html.replace(match[0],match[1]+'window.__BK_EMBEDDED__='+JSON.stringify(data)+';\n');
 fs.writeFileSync(file,html);
 console.log(data.laptops.length+' configurations; '+additions.length+' sourced additions merged.');
