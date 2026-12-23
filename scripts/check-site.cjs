@@ -133,18 +133,27 @@ assert(context.getFreshness('2026-10-24T18:00:00Z',Date.parse('2026-10-24T20:00:
 
 context.searchQuery='AS15-42';nodes.laptopEvidence.value='catalogue';context.lbudgetAll=true;context.renderLaptops();assert(!nodes.stepupContainer.innerHTML.includes('<b>Cheaper:</b>'),'An unknown price cannot produce a savings claim');context.searchQuery='';
 
-// Benchmarks: every score on the site must equal the saved Blender result for that exact chip.
-const benchFile=fs.readdirSync(path.join(root,'data')).filter(f=>/^blender-open-data-/.test(f)).sort().at(-1),raw=JSON.parse(fs.readFileSync(path.join(root,'data',benchFile),'utf8')),open=context.BENCHMARKS.open;
-const rawPairs=new Set(raw.rows.map(r=>r[1]+'/'+r[2]));assert(raw.rows.every(r=>r[2]>=5));
-for(const k of ['cpu','gpu'])for(const [name,row] of Object.entries(open[k]))assert(rawPairs.has(row.join('/')),name+' score is not in the source file');
-const rawRow=n=>raw.rows.find(r=>r[0]===n).slice(1).join('/');
-assert.equal(open.gpu['RTX 4050'].join('/'),rawRow('NVIDIA GeForce RTX 4050 Laptop GPU'));assert.equal(open.gpu['RTX 3050 6GB'].join('/'),rawRow('NVIDIA GeForce RTX 3050 6GB Laptop GPU'));
+// Benchmarks: every score on the site must equal the saved summary for that exact chip.
+const benchFile=fs.readdirSync(path.join(root,'data')).filter(f=>/^benchmarks-/.test(f)).sort().at(-1),raw=JSON.parse(fs.readFileSync(path.join(root,'data',benchFile),'utf8')),open=context.BENCHMARKS.open;
+const {cpuKey,cpuPlace,gpuKey}=require('./chip-names.cjs');
+for(const [list,on,place] of [['laptopProcessors',open.cpu,'L'],['desktopProcessors',open.cpu,'D'],['laptopGraphics',open.gpu,'L']]){assert(raw[list].length>50);
+  for(const [name,mid,tests,lo,hi,ver] of raw[list]){assert.equal(JSON.stringify(on[name]),JSON.stringify([mid,tests,lo,hi,ver,place]),name);assert(tests>=5&&lo<=mid&&mid<=hi,name+' range');}}
+assert.equal(Object.keys(open.cpu).length,raw.laptopProcessors.length+raw.desktopProcessors.length);
+for(const [name,want] of [['13th Gen Intel Core i5-13420H','Core i5-13420H'],['AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics','Ryzen 7 PRO 7840U'],['Intel Core Ultra 5 250KF Plus','Core Ultra 5 250KF Plus'],['Intel Core i3-1115G4 @ 3.00GHz','Core i3-1115G4'],['2X Intel Core i5-12450H',null],['Intel Core i5 13th Gen',null],['Snapdragon X Elite',null],['AMD Ryzen 9 9950X3D2 16-Core Processor','Ryzen 9 9950X3D2'],['Intel Xeon CPU E5-2680 v4 @ 2.40GHz',null]])assert.equal(cpuKey(name),want);
+for(const [name,want] of [['Core i5-13420H','laptop'],['Core i5-13400F','desktop'],['Ryzen 7 7445HS','laptop'],['Ryzen 7 7700X','desktop'],['Core Ultra 5 325','laptop'],['Core Ultra 5 225','desktop'],['Core i3-1115G4','laptop'],['Ryzen 5 PRO 4650G','desktop']])assert.equal(cpuPlace(name),want,name);
+assert.equal(gpuKey('NVIDIA GeForce RTX 3060'),null,'a name shared with a desktop card is not a laptop chip');assert.equal(gpuKey('NVIDIA GeForce RTX 3050 Laptop GPU',6),'RTX 3050 6GB');
 for(const L of context.LAPTOPS){const [g,c]=open.laptops[L.id]||[];
   if(g&&/^RTX/.test(g))assert.equal(g.replace(/ \dGB$/,''),L.gpu.match(/RTX \d{4}(?: Ti)?/)[0],L.id+' has the score of another graphics chip');
-  if(c)assert(L.cpu.replace(/[^a-z0-9]/gi,'').toUpperCase().includes(c.split(/[ -]/).filter(x=>/\d{3}|^M\d$/.test(x))[0].toUpperCase()),L.id+' has the score of another processor');}
-for(const kind of ['gpu','cpu','desk']){const rows=context.benchRows(kind);assert(rows.length>10);assert(rows.every((r,i)=>!i||rows[i-1].score>=r.score));
+  if(c){assert.equal(open.cpu[c][5],'L');const model=c.split(/[ -]/).filter(x=>/\d{2}|^[MA]\d+$/.test(x))[0];if(!/^X1$|^X1E?P?$/.test(model)&&!/Snapdragon/.test(c))assert(L.cpu.replace(/[^a-z0-9]/gi,'').toUpperCase().includes(model.replace(/G\d$/,'G').toUpperCase()),L.id+' has the score of another processor');}}
+for(const kind of ['gpu','cpu','desk']){const rows=context.benchRows(kind);assert(rows.length>50);assert(rows.every((r,i)=>r.rank===i+1&&(!i||rows[i-1].score>=r.score)));
   for(const r of rows)for(const x of r.items)assert.equal(x.price,context.laptopBuyPrice(context.LAPTOPS.find(L=>L.id===x.id)));
-  assert(context.benchFilter(rows,'',75000).every(r=>r.from<=75000));}
-assert.equal(context.benchFilter(context.benchRows('gpu'),'rtx 4050','all').length,1);
+  assert(context.benchFilter(rows,'',75000).every(r=>r.from<=75000));assert(context.benchFilter(rows,'','all','AMD').every(r=>/Ryzen|Radeon|Athlon/.test(r.name)));}
+assert.equal(context.benchFilter(context.benchRows('cpu'),'i5 13420h','all').length,1);
+const byValue=context.benchSort(context.benchFilter(context.benchRows('desk'),'','stock'),'value');assert(byValue.length>5&&byValue.every((r,i)=>!i||byValue[i-1].value>=r.value));
+// Head to head: the faster chip is named and the time follows from the two scores.
+const slowChip=context.benchFind('ryzen 5 5600','desk'),fastChip=context.benchFind('9600X','desk');assert.equal(fastChip.name,'Ryzen 5 9600X');
+const versus=context.benchVersus(slowChip,fastChip);assert(versus.includes('<b>Ryzen 5 9600X is faster.</b>'));assert(versus.includes(context.benchMinutes(10*slowChip.score/fastChip.score)));assert.equal(versus.match(/<b>.*?<\/b>/)[0],context.benchVersus(fastChip,slowChip).match(/<b>.*?<\/b>/)[0]);
+assert(context.benchVersus(context.benchFind('250K Plus','desk'),context.benchFind('250KF Plus','desk')).includes('different Blender versions'),'a gap between versions must be flagged');
+assert.equal(context.benchFind('core i5','cpu'),null,'an unclear name must not pick a chip');assert.equal(context.benchFind('i5-12400F','cpu').kind,'desk','laptop and desktop processors can be compared');
 const byScore=context.LAPTOPS.slice();context.sortLaptops(byScore,'bench_gpu','all',[]);assert.equal(context.laptopBench(byScore[0]).gpu.name,'RTX 5090');
-console.log('PASS: benchmark scores match the saved source, sit on the right chips and link to laptops at current prices.');
+console.log('PASS: benchmark scores and ranges match the saved summary, sit on the right chips, and the comparison picks the faster chip.');

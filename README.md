@@ -91,8 +91,11 @@ Files: `data/price-rechecks-2026-12-22.json`, `data/laptop-corrections-2026-12-2
 
 ## Benchmarks tab
 
-Scores are median results from [Blender Open Data](https://opendata.blender.org/) for Blender 4.5, saved in `data/blender-open-data-4.5.0.json`. Blender publishes this data licence-free. Devices with fewer than five results are left out.
+Scores come from [Blender Open Data](https://opendata.blender.org/download/), which is CC0 (public domain). `data/benchmarks-2026-12-23.json` holds one line per chip: the middle score, the number of tests and the lower and upper quarter. It was made from about 105,000 individual runs.
 
-`scripts/build-benchmarks.cjs` matches each laptop and desktop processor to its exact chip name and embeds the scores. A chip without an exact match has no score. Nothing is estimated. Desktop graphics cards are left out because this test favours NVIDIA cards and would mislead people buying for games.
-
-To refresh the scores, save a newer file as `data/blender-open-data-<version>.json` and run `node scripts/update-catalogue.cjs`.
+- Blender 4.5 is used when a chip has at least five results there. Otherwise one other version group is used and the page says so. Scores are never rescaled or estimated, and chips with fewer than five results are left out.
+- `scripts/chip-names.cjs` turns device names and store names into one exact chip name, and tells laptop chips from desktop chips. A name that could mean two chips gets no score.
+- `scripts/summarise-blender.cjs` makes the data file. The queries to read are listed at the top of it.
+- `scripts/build-benchmarks.cjs` matches the scores to the catalogue and embeds them. `scripts/update-catalogue.cjs` runs it.
+- Desktop graphics cards are left out because this test favours NVIDIA cards and would mislead people buying for games.
+- Geekbench and PassMark numbers are not copied. PassMark does not allow it, and no Geekbench permission was found. Each processor links to its Geekbench results instead.
