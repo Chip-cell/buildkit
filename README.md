@@ -98,7 +98,7 @@ Scores come from [Blender Open Data](https://opendata.blender.org/download/), wh
 - `scripts/summarise-blender.cjs` makes the data file. The queries to read are listed at the top of it.
 - `scripts/build-benchmarks.cjs` matches the scores to the catalogue and embeds them. `scripts/update-catalogue.cjs` runs it.
 - Desktop graphics cards are left out because this test favours NVIDIA cards and would mislead people buying for games.
-- Geekbench and PassMark numbers are not copied. PassMark does not allow it, and no Geekbench permission was found. Each processor links to its Geekbench results instead.
+- Geekbench and PassMark numbers are not copied, because neither allows it. The [Primate Labs terms](https://www.primatelabs.com/legal/terms-of-use.html), read on 24 December 2026, let people show Geekbench results for personal use only. `data/geekbench-links-2026-12-24.json` holds page addresses and no scores. A processor links to its own Geekbench page if Geekbench shows a score for it, and to a Geekbench search if not. Each current MacBook links to the page for its exact version.
 
 ## Laptop data files
 

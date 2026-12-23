@@ -22,5 +22,13 @@ let html=fs.readFileSync(file,'utf8');const match=html.match(/(<script id="bk-em
 const data=JSON.parse(match[2]);
 for(const L of data.laptops){const g=laptopGpu(L),c=laptopCpu(L);if(g||c)out.laptops[L.id]=[g,c];}
 for(const p of data.components.cpu){const k=cpuKey(p.n);if(k&&out.cpu[k])out.parts[p.id]=k;}
+// Links to each chip's own page on Geekbench. Only addresses are stored: its scores may not be copied without permission.
+const linkFile=fs.readdirSync(path.join(root,'data')).filter(f=>/^geekbench-links-.*\.json$/.test(f)).sort().at(-1),gb=JSON.parse(fs.readFileSync(path.join(root,'data',linkFile),'utf8'));
+const macPage=L=>{const m=(L.pn||'').match(/^MB([NAP]X?)(\d\d)-([A-Z0-9]+)-(\d+)C(\d+)C-/);if(!m)return null;const tail=m[4]+'c-cpu-'+m[5]+'c-gpu';
+  const slug=m[1]==='N'?'macbook-neo':m[1]==='A'?'macbook-air-'+m[2]+'-inch-2026-'+tail:m[3]==='M6'?'macbook-pro-14-inch-m6-'+tail:'macbook-pro-'+m[2]+'-inch-'+(m[1]==='PX'?'proled-xdr-':'')+'2026-'+tail;return gb.macs.includes(slug)?'macs/'+slug:null;};
+out.geekbench={cpu:{},laptops:{}};
+for(const k of cpuNames){if(gb.processors[k])out.geekbench.cpu[k]=['processors/'+gb.processors[k]];else if(gb.appleChips[k])out.geekbench.cpu[k]=['macs/'+gb.appleChips[k][0],gb.appleChips[k][1]];}
+for(const L of data.laptops){const k=cpuKey(clean(L.cpu)),page=macPage(L)||(!out.laptops[L.id]?.[1]&&k&&gb.processors[k]?'processors/'+gb.processors[k]:null);if(page)out.geekbench.laptops[L.id]=page;}
 data.benchmarks.open=out;html=html.replace(match[0],()=>match[1]+'window.__BK_EMBEDDED__='+JSON.stringify(data)+';\n');fs.writeFileSync(file,html);
 const v=Object.values(out.laptops);console.log(src.laptopProcessors.length+' laptop processors, '+src.desktopProcessors.length+' desktop processors and '+src.laptopGraphics.length+' laptop graphics chips scored; '+v.filter(x=>x[0]).length+' laptops have a graphics score, '+v.filter(x=>x[1]).length+' a processor score, '+Object.keys(out.parts).length+' of '+data.components.cpu.length+' desktop processors matched.');
+console.log(Object.keys(out.geekbench.cpu).length+' of '+cpuNames.length+' processors link to their own Geekbench page; '+Object.keys(out.geekbench.laptops).length+' laptops link to theirs.');

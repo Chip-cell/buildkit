@@ -183,3 +183,12 @@ const typed=context.benchMenuGroups('gpu','4050').flatMap(g=>g.rows.map(r=>r.nam
 assert(context.benchMenuGroups('cpu','apple m5').flatMap(g=>g.rows).length>=4);assert.equal(context.benchMenuGroups('cpu','zzz').length,0);
 assert(!html.includes('<datalist id="bmNames"'),'the browser list hid every other chip once a name was filled in');
 console.log('PASS: '+added.length+' December laptops are on sale at their lowest price; '+macs.length+' MacBook configurations with Apple prices; the chip menu lists every chip.');
+// Geekbench: links only. Its scores may not be copied, so no Geekbench number may be on the page.
+const gb=open.geekbench,gbFile=files('geekbench-links').at(-1);assert(Object.keys(gb.cpu).length>450);
+for(const [chip,[page]] of Object.entries(gb.cpu)){assert(open.cpu[chip],chip);assert(/^(processors|macs)\/[a-z0-9-]+$/.test(page),page);
+  if(page.startsWith('processors/')&&/^(Core|Ryzen|Celeron|Athlon)/.test(chip))assert(page.includes(chip.split(' ').at(-1).toLowerCase()),chip+' links to '+page);}
+for(const L of macs)assert(/^macs\/macbook-/.test(gb.laptops[L.id])&&gbFile.macs.includes(gb.laptops[L.id].slice(5)),L.id+' needs its own Geekbench page');
+assert.equal(JSON.stringify(gbFile).match(/"[^"]*score[^"]*":\s*\d/i),null);
+assert(context.geekbenchPage('Core 5 210H').direct&&context.geekbenchPage('Core 5 210H').url.endsWith('/processors/intel-core-5-210h'));
+assert(!context.geekbenchPage('Core i5-13420H').direct&&context.geekbenchPage('Core i5-13420H').url.endsWith('/search?q=i5-13420H'),'no direct link where Geekbench shows no score');
+console.log('PASS: '+Object.keys(gb.cpu).length+' processors and '+macs.length+' MacBooks link to their own Geekbench page; no Geekbench score is copied.');
