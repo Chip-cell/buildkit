@@ -584,58 +584,65 @@
  "pc": [
   {
    "part": "Processor",
+   "id": "cpu_amd_r5_5600",
    "name": "AMD Ryzen 5 5600",
-   "price": 13079,
-   "url": "https://mdcomputers.in/product/amd-ryzen-5-5600-desktop-processor",
-   "note": "Six cores. The box includes the AMD Wraith Stealth cooler, so you do not need to buy one.",
-   "store": "MDComputers"
+   "price": 12772,
+   "url": "https://www.primeabgb.com/online-price-reviews-india/amd-ryzen-5-5600-am4-desktop-processor-6-cores-12-threads-100-100000927box/",
+   "note": "Six cores, and it keeps up with this graphics card. The box includes the AMD Wraith Stealth cooler, so you do not need to buy one.",
+   "store": "PrimeABGB"
   },
   {
    "part": "Graphics card",
-   "name": "Gigabyte Radeon RX 7600 Gaming OC 8GB",
-   "price": 42699,
-   "url": "https://mdcomputers.in/product/gigabyte-gaming-graphics-card-gv-r76gaming-oc-8gd/graphics-card",
+   "id": "gpu_asus_rx7600_dual_evo_oc_8g",
+   "name": "ASUS Dual Radeon RX 7600 EVO OC 8GB",
+   "price": 41422,
+   "url": "https://mdcomputers.in/product/asus-dual-graphics-card-rx7600-o8g-evo",
    "note": "Made for 1080p gaming. It takes the biggest share of the budget, as it should.",
    "store": "MDComputers"
   },
   {
    "part": "Motherboard",
-   "name": "ASUS Prime A520M-K",
-   "price": 5350,
-   "url": "https://mdcomputers.in/product/asus-prime-a520m-k-motherboard",
-   "note": "A basic board with the right AM4 socket, two memory slots and one M.2 slot.",
+   "id": "mb_msi_b550m_pro",
+   "name": "MSI B550M PRO-VDH WiFi",
+   "price": 10199,
+   "url": "https://mdcomputers.in/product/msi-b550m-pro-vdh-wifi-motherboard",
+   "note": "Four memory slots, two M.2 drive slots and built-in Wi-Fi.",
    "store": "MDComputers"
   },
   {
    "part": "Memory",
-   "name": "G.Skill Aegis 16GB DDR4-3200 (one stick)",
-   "price": 11399,
-   "url": "https://mdcomputers.in/product/gskill-ram-aegis-16gb-f4-3200c16s-16gis",
-   "note": "One stick leaves a slot free. Two sticks run faster, so add a second when you can.",
+   "id": "ram_crucial_16_ddr4_2x8_cb8gu3200",
+   "name": "Crucial 16GB (2×8GB) DDR4-3200",
+   "price": 11198,
+   "url": "https://mdcomputers.in/product/crucial-ram-cb8gu3200",
+   "note": "Two sticks, so it runs in dual channel. That is faster than one 16GB stick, and two slots stay free.",
    "store": "MDComputers"
   },
   {
    "part": "Storage",
+   "id": "ssd_kingston_nv3_1tb",
    "name": "Kingston NV3 1TB NVMe SSD",
    "price": 15380,
    "url": "https://mdcomputers.in/product/kingston-nv3-1tb-ssd-snv3s-1000g",
-   "note": "Runs at PCIe 3.0 speed on this board. You will not notice the difference in games.",
+   "note": "Room for Windows and several big games.",
    "store": "MDComputers"
   },
   {
    "part": "Power supply",
-   "name": "MSI MAG A650BN 650W Bronze",
-   "price": 4900,
-   "url": "https://mdcomputers.in/product/msi-mag-a650bn-bronze-smps",
-   "note": "The graphics card needs one 8-pin connector and a 550W supply. This has two connectors and 650W.",
+   "id": "psu_mwe550v3",
+   "name": "Cooler Master MWE 550 V3 Bronze",
+   "price": 4500,
+   "url": "https://mdcomputers.in/product/cooler-master-mwe-550-v3-230v-bronze-smps-mpe-5501-acabw-3bin",
+   "note": "ASUS asks for a 550W supply with this card, and this is 550W with the 8-pin plug it needs. A bigger card later may need a bigger supply.",
    "store": "MDComputers"
   },
   {
    "part": "Case",
+   "id": "case_msi_m051a",
    "name": "MSI PRO FORGE M051A",
    "price": 3600,
    "url": "https://mdcomputers.in/product/msi-pro-forge-m051a-mini-tower-cabinet",
-   "note": "Comes with four fans. It fits graphics cards up to 300mm, and this one is 282mm.",
+   "note": "Comes with four fans. It fits graphics cards up to 300mm, and this one is 229mm.",
    "store": "MDComputers"
   }
  ]

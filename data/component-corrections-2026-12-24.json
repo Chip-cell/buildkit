@@ -96,6 +96,64 @@
     "box": false,
     "boxNote": "Sold without a cooler."
    }
+  },
+  "mb_msi_b550m_pro": {
+   "set": {
+    "dimmSlots": 4,
+    "maxRamGB": 128,
+    "sata": 4,
+    "lanGbps": 1,
+    "supportedCpuGenerations": [
+     "ZEN2",
+     "ZEN3"
+    ],
+    "specSource": "https://www.msi.com/Motherboard/B550M-PRO-VDH-WIFI/Specification",
+    "specSourceNote": "Maker page: 4 DDR4 slots, 128GB limit, two M.2 drive slots, 4 SATA ports, 1Gb LAN. MSI lists Ryzen 3000, 4000 G and 5000 processors for this board."
+   }
+  },
+  "mb_gb_b850m_gaming_wifi": {
+   "set": {
+    "dimmSlots": 4,
+    "maxRamGB": 128,
+    "sata": 4,
+    "lanGbps": 2.5,
+    "rearUsbc": true,
+    "biosFlashback": true,
+    "supportedCpuGenerations": [
+     "ZEN4",
+     "ZEN5"
+    ],
+    "specSource": "https://www.gigabyte.com/in/Motherboard/B850M-GAMING-X-WIFI6E-rev-11/sp",
+    "specSourceNote": "Maker page: 4 DDR5 slots, 4 SATA ports, 2.5Gb LAN, Q-Flash Plus, Ryzen 7000, 8000 and 9000 supported. The first revision is sold with a 128GB limit and the second with 256GB, so 128GB is used here."
+   }
+  },
+  "gpu_asus_rx7600_dual_evo_oc_8g": {
+   "set": {
+    "len": 229,
+    "lengthMm": 229,
+    "exactPhysicalData": true,
+    "specSource": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx7600-o8g-evo/techspec/",
+    "specSourceNote": "Maker page: 229mm long, 2.5 slots, one 8-pin connector, 550W supply."
+   }
+  },
+  "gpu_powercolor_rx9060xt_reaper_8g": {
+   "set": {
+    "len": 220,
+    "lengthMm": 220,
+    "slots": 2,
+    "thicknessSlots": 2,
+    "exactPhysicalData": true,
+    "specSource": "https://mdcomputers.in/product/power-color-reaper-graphics-card-rx9060xt-8g-a",
+    "specSourceNote": "Store page: one 8-pin connector, 500W supply. Size from the PC Case Gear listing for the same part number: 200mm, or 220mm with the bracket, and 2 slots. 220mm is used here."
+   }
+  },
+  "case_msi_m051a": {
+   "set": {
+    "includedFans": 4,
+    "fans": 4,
+    "specSource": "https://www.msi.com/PC-Case/PRO-FORGE-M051A/Specification",
+    "specSourceNote": "Maker page: 300mm card, 160mm cooler, 170mm supply, micro-ATX or Mini-ITX board, three front fans and one rear fan included, 240mm radiator at the top."
+   }
   }
  }
 }

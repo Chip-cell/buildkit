@@ -237,8 +237,9 @@ const good=context.optimizeDesktop(100000,'aaa',1080,{},{},{},context.CAT,0,fals
 assert(context.compatChecks(good,context.CAT,false).every(c=>['pass','verify','fail'].includes(c[0])));
 const wrongSocket={...good,mobo:context.CAT.mobo.findIndex(m=>m.socket==='LGA1851')};assert.equal(status(wrongSocket,'Processor socket'),'fail');
 const wrongMemory={...good,ram:context.CAT.ram.findIndex(r=>r.ddr==='DDR5')};assert.equal(status(wrongMemory,'Memory type'),'fail');
-for(const [slot,key,label] of [['gpu','len','Card length'],['kase','gpuMax','Card length'],['mobo','dimmSlots','Memory slots']]){
-  const part=context.CAT[slot][good[slot]],was=Object.getOwnPropertyDescriptor(part,key);delete part[key];const s=status(good,label);if(was)Object.defineProperty(part,key,was);assert.equal(s,'verify',label+' with '+slot+'.'+key+' unknown must ask for a check, not pass');}
+assert.equal(status(good,'Card length'),'pass','the recommended card has a length on record');
+for(const [slot,keys,label] of [['gpu',['len','lengthMm'],'Card length'],['kase',['clr','gpuClearanceMm'],'Card length'],['mobo',['dimmSlots'],'Memory slots'],['mobo',['supportedCpuGenerations'],'Processor support'],['kase',['maxPsuLengthMm'],'Power supply length'],['gpu',['conn','powerConnector'],'Graphics power plug']]){
+  const part=context.CAT[slot][good[slot]],was=keys.map(k=>part[k]);keys.forEach(k=>{part[k]=null;});const s=status(good,label);keys.forEach((k,i)=>{part[k]=was[i];});assert.equal(s,'verify',label+' with '+slot+' '+keys[0]+' unknown must ask for a check, not pass');}
 console.log('PASS: wrong sockets and memory types fail; missing facts ask for a check.');
 
 // Builds from ₹30,000 to ₹5,00,000: three goals, never over budget, never incompatible, never slower for more money, never a changed answer.
@@ -280,3 +281,7 @@ for(const [uc,budget] of [['gaming',80000],['gaming',100000],['gaming',150000],[
   assert(list.length>0,uc+' under '+budget);for(const L of list){assert(context.laptopBuyPrice(L)<=budget,L.id);assert(context.laptopMatchesUse(L,uc),L.id+' is not for '+uc);}
   if(uc==='gaming')assert(list.every(L=>/RTX|GTX|Radeon RX|Arc/.test(L.gpu)||context.laptopBench(L).gpu),'gaming laptops need graphics');}
 console.log('PASS: laptop suggestions match the use and stay in budget from ₹40,000 to ₹2,50,000.');
+// The ₹1 lakh PC guide shows the same parts and prices as the builder.
+const guide=JSON.parse(fs.readFileSync(path.join(root,'data/guide-prices.json'),'utf8')).pc,guideHtml=fs.readFileSync(path.join(root,'guides/gaming-pc-build-under-1-lakh.html'),'utf8');
+guide.forEach((p,i)=>{const slot=['cpu','gpu','mobo','ram','ssd','psu','kase'][i],x=context.CAT[slot][good[slot]];assert.equal(p.id,x.id,'guide and builder disagree on '+p.part);assert.equal(p.price,x.price,p.part);assert(guideHtml.includes(p.price.toLocaleString('en-IN')),p.part+' price is on the guide page');});
+console.log('PASS: the ₹1 lakh PC guide and the builder show the same parts and prices.');
