@@ -353,7 +353,7 @@ console.log('PASS: the ₹1 lakh PC guide and the builder show the same parts an
   }
   const overdrive=G.games.find(g=>g.id==='cyberpunk').tiers.find(t=>t.fg);assert.equal(context.gameTier(overdrive,me('Ryzen 7 9800X3D','RTX 3060 12GB')).rows[1].level,0,'no DLSS Frame Generation before RTX 40');
   // Native, upscaled and generated frames never share a list.
-  context.GM.game='cyberpunk';Object.assign(context.GM,{cpu:'Ryzen 7 9800X3D',gpu:'RTX 5080 16GB',ram:32,sticks:2});const lists=context.gameResultPc(G.games[0]).split("<h4 class='gm-h'>").slice(1).map(x=>strip(x).trim());
+  context.GM.game='cyberpunk';Object.assign(context.GM,{cpu:'Ryzen 7 9800X3D',gpu:'RTX 5080 16GB',ram:32,sticks:2});const lists=context.gameResultPc(G.games[0]).split("<h2 class='gm-h'>").slice(1).map(x=>strip(x).trim());
   assert(lists.length===3&&/^Maker's list +With upscaling and frame generation/.test(lists[1])&&/Overdrive/.test(lists[1])&&!/Overdrive/.test(lists[0])&&/^Tests by reviewers/.test(lists[2])&&!/Notebookcheck/.test(lists[0]+lists[1]));
   // Every test keeps its own table with its source, date and conditions, and none is mixed with a maker's target.
   for(const t of G.tests){assert(/^https:\/\/www\.notebookcheck\.net\//.test(t.url)&&t.tested&&t.rows.length,t.id);const html=context.testCard({t,rows:t.rows},context.gameById(t.game),true);assert(html.includes(t.url)&&/Measured/.test(html)&&/Upscaling/.test(html)&&/Frame generation/.test(html),t.id);}

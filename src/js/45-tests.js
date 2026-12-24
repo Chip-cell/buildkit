@@ -105,7 +105,7 @@ function testConditions(t,rows){
 function testCard(x,g,named){
   var t=x.t,many=x.rows.some(function(r){return r.chip!==x.rows[0].chip;})||named,low=x.rows.some(function(r){return r.low1;}),range=x.rows.some(function(r){return r.lo;}),count=x.rows.some(function(r){return r.n>1;}),watts=x.rows.some(function(r){return r.watts;})&&many;
   var head=[many?"Chip":"",many&&watts?"Power":"","Setting","Average",low?"1% low":"",range?"Range":"",count?x.rows[0].place==="laptop"?"Laptops":"Tests":""].filter(Boolean);
-  return "<section class='gt'><h5>"+evTag("measured")+" "+esc(t.source)+": "+outLink(t.url,t.page)+"</h5><div class='bm-vs-scroll'><table class='bm-vs-t gm-t'><thead><tr>"+head.map(function(h){return "<th scope='col'>"+h+"</th>";}).join("")+"</tr></thead><tbody>"+x.rows.map(function(r){
+  return "<section class='gt'><h3>"+evTag("measured")+" "+esc(t.source)+": "+outLink(t.url,t.page)+"</h3><div class='bm-vs-scroll'><table class='bm-vs-t gm-t'><thead><tr>"+head.map(function(h){return "<th scope='col'>"+h+"</th>";}).join("")+"</tr></thead><tbody>"+x.rows.map(function(r){
     return "<tr>"+[many?r.chip+(r.place==="laptop"?" Laptop":""):null,many&&watts?r.watts||"Not noted":null,GM_RES[r.res]+", "+r.preset,r.avg+" fps",low?r.low1?r.low1+" fps":"Not noted":null,range?r.lo?r.lo+"\u2013"+r.hi+" fps":"Not noted":null,count?String(r.n):null].filter(function(c){return c!==null;}).map(function(c,i){return i?"<td>"+esc(c)+"</td>":"<th scope='row'>"+esc(c)+"</th>";}).join("")+"</tr>";}).join("")+"</tbody></table></div><dl class='bm-facts'>"+
     testConditions(t,x.rows).map(function(f){return "<div><dt>"+f[0]+"</dt><dd>"+esc(f[1])+"</dd></div>";}).join("")+"</dl>"+(t.old?"<p class='bm-count'>"+esc(t.old)+" Treat it as a rough guide.</p>":"")+(low?"":"<p class='bm-count'>The page gives no 1% lows.</p>")+"</section>";
 }
@@ -114,7 +114,7 @@ function gameTestsBlock(place,g,part){
   var all=gameTests(null,null,g.id);if(!all.length)return "";
   var own=part?gameTests(place,part.metric?part.name:part.key,g.id):[],mine=own.map(function(x){return x.t.id;}),others=gameTests(place,null,g.id).map(function(x){return {t:x.t,rows:x.rows.filter(function(r){return !part||r.chip!==part.name;})};}).filter(function(x){return x.rows.length;}),away=gameTests(place==="desktop"?"laptop":"desktop",null,g.id);
   var fold=function(title,l){return l.length?"<details class='gm-other'><summary>"+title+"</summary>"+l.map(function(x){return testCard(x,g,true);}).join("")+"</details>":"";};
-  return "<div class='gt-block'><h4 class='gm-h'>Tests by reviewers</h4>"+(own.length?own.map(function(x){return testCard(x,g);}).join(""):"<p class='bm-count'>"+(part?"No reviewer test of "+withA(esc(part.name))+" in this game that BuildKit may show.":"Pick a part to see its tests.")+"</p>")+
+  return "<div class='gt-block'><h2 class='gm-h'>Tests by reviewers</h2>"+(own.length?own.map(function(x){return testCard(x,g);}).join(""):"<p class='bm-count'>"+(part?"No reviewer test of "+withA(esc(part.name))+" in this game that BuildKit may show.":"Pick a part to see its tests.")+"</p>")+
     fold("Other "+(place==="desktop"?"desktop cards":"laptop chips")+" tested in "+esc(g.name),others)+fold((place==="desktop"?"Laptop chips":"Desktop cards")+" tested in "+esc(g.name)+" (not the same as "+(place==="desktop"?"desktop cards":"laptop chips")+")",away)+"</div>";
 }
 function gameNone(g){

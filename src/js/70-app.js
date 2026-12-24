@@ -572,8 +572,8 @@ function compatMarkup(checks,n){
 var WHY_ORDER=[["gpu","Graphics card"],["cpu","Processor"],["mobo","Motherboard"],["ram","Memory"],["ssd","Storage"],["psu","Power supply"],["cool","Cooler"],["kase","Case"]];
 function whyMarkup(s){
   var w=s&&s.__why;if(!w)return "";
-  if(w.note)return "<h4>Why this build</h4><p>"+esc(w.note)+"</p>";
-  return "<h4>Why this build</h4>"+(w.goalNote?"<p>"+esc(w.goalNote)+"</p>":"")+"<dl class='why-list'>"+WHY_ORDER.map(function(k){return w.parts[k[0]]?"<div><dt>"+k[1]+"</dt><dd>"+esc(w.parts[k[0]])+"</dd></div>":"";}).join("")+"</dl>"+
+  if(w.note)return "<h2 class='bm-h'>Why this build</h2><p>"+esc(w.note)+"</p>";
+  return "<h2 class='bm-h'>Why this build</h2>"+(w.goalNote?"<p>"+esc(w.goalNote)+"</p>":"")+"<dl class='why-list'>"+WHY_ORDER.map(function(k){return w.parts[k[0]]?"<div><dt>"+k[1]+"</dt><dd>"+esc(w.parts[k[0]])+"</dd></div>":"";}).join("")+"</dl>"+
     (w.rejected.length?"<details class='why-not' open><summary>What it beat</summary><dl class='why-list'>"+w.rejected.map(function(x){return "<div><dt>"+esc(x.part)+"</dt><dd>"+esc(x.why)+"</dd></div>";}).join("")+"</dl></details>":"");
 }
 /* Total for display when a chosen part only has an estimated price. The automatic picks never use one. */
@@ -616,7 +616,7 @@ function renderDesktop(){
   byId("outlook").innerHTML=buildOutlook(sel,CAT).map(function(o){return "<div class='ol-row'><dt>"+esc(o[0])+"</dt><dd><b>"+esc(o[1])+"</b> "+esc(o[2])+"</dd></div>";}).join("");
   byId("whyBuild").innerHTML=whyMarkup(sel);
   var up=getUpgradePath(sel,CAT,uc,res,ownedMap,wifiReq);
-  byId("upgradePath").innerHTML="<h4>Upgrade path</h4>"+(up.length?up.map(function(x){
+  byId("upgradePath").innerHTML="<h2 class='bm-h'>Upgrade path</h2>"+(up.length?up.map(function(x){
     /* Everything is coerced and escaped: no undefined, null, NaN or [object Object] can reach the page. */
     var money_=function(v){return Number.isFinite(v)&&v>0?fmt(v):null;};
     var cur=money_(x.currentPrice),tgt=money_(x.targetPrice),add=money_(x.additionalCost);
@@ -1313,7 +1313,7 @@ function resetAllLaptopFilters(){
   luc="all"; lsize="all";
   var evidence=byId("laptopEvidence");if(evidence)evidence.value="priced";
   lbudgetAll=true; lbudgetRange=null;
-  searchQuery="";
+  searchQuery="";SPEC_LOOSE=false;
   var si=byId("catalogSearchInput"); if(si)si.value="";
   var brand=byId("fltBrand"); if(brand)brand.value="any";
   LAPTOP_FILTER_DEFS.forEach(function(f){
@@ -1420,7 +1420,7 @@ function renderNoMatches(container){
 var laptopVisibleLimit=30;
 function renderLaptops(showMore){
   if(showMore!==true)laptopVisibleLimit=30;
-  if(!READY.laptops){byId("lresults").innerHTML="<div class='load-cards' role='status'><span class='sr-only'>Loading laptops</span>"+"<div class='load-card' aria-hidden='true'></div>".repeat(6)+"</div>";needLaptops();return;}
+  if(!READY.laptops){byId("lresults").innerHTML="<div class='load-cards' role='status'><span class='sr-only'>Loading laptops</span>"+"<div class='load-card' aria-hidden='true'></div>".repeat(6)+"</div>";if(READY.parts&&currentTab==="laptop")needLaptops().catch(function(){});return;}
   if(!BRAND_BAR_BUILT)renderBrandBar();fillSpecFilters();needHistory().catch(function(){});
   var band=laptopPriceBand(lbudget);
   byId("lbudget").value=String(lbudget);byId("lbudgetOut").textContent=fmt(lbudget);
@@ -1464,7 +1464,7 @@ function renderLaptops(showMore){
       (laptopEvidenceMode()==="catalogue"?" · Laptops without a price appear only with All Budgets.":" · Check stock at the store before you buy.");
   }
   /* The band + count line moved into the merged status banner above. */
-  function section(title,list,badge){if(!list.length)return "";return "<h3 class='lsection-title'>"+title+"</h3><div class='lgrid'>"+list.map(function(L){return renderLaptopCard(L,badge||"");}).join("")+"</div>";}
+  function section(title,list,badge){if(!list.length)return "";return "<h2 class='lsection-title'>"+title+"</h2><div class='lgrid'>"+list.map(function(L){return renderLaptopCard(L,badge||"");}).join("")+"</div>";}
   var ranked=laptopEvidenceMode()!=="catalogue"&&["best_fit","best_overall","best_value"].indexOf(effectiveLaptopSort())>=0;
   html+=ranked?section("Your shortlist",g.inBudget.slice(0,4),"SHORTLIST")+section("More matches",g.inBudget.slice(4,laptopVisibleLimit),""):section("Matching laptops",g.inBudget.slice(0,laptopVisibleLimit),"");
   if(!g.inBudget.length){
@@ -1494,7 +1494,7 @@ function renderLaptops(showMore){
        snapshot date (3 Sep), which is a different section of the data. */
     cheaperBit+"</p>"+(VALUE_USES[effectiveLaptopSort()]?"<p class='sort-say'>"+evTag(VALUE_USES[effectiveLaptopSort()].ev)+" "+esc(VALUE_USES[effectiveLaptopSort()].say)+"</p>":"")+
     (unknown>0||SPEC_LOOSE&&SPEC_FILTERS.some(specValue)?"<p class='sort-say'>"+(SPEC_LOOSE?"Laptops that don't publish what you filtered on are included. Check with the seller.":"<b>"+unknown.toLocaleString("en-IN")+" more</b> could match, but their maker or store doesn't publish what you filtered on.")+" <button type='button' class='bm-link' id='specLoose'>"+(SPEC_LOOSE?"Hide them":"Show them too")+"</button></p>":"");
-  var loose=byId("specLoose");if(loose)loose.addEventListener("click",function(){SPEC_LOOSE=!SPEC_LOOSE;renderLaptops();var n=byId("specLoose");if(n)n.focus({preventScroll:true});});
+
   byId("stepupContainer").innerHTML=banner;
   document.querySelectorAll("[data-luc]").forEach(function(b){b.setAttribute("aria-pressed",(luc.indexOf(b.dataset.luc)>=0).toString());});
   var activeScreenSize=lpri.indexOf("size14")>=0?"size14":lpri.indexOf("size16")>=0?"size16":null;
@@ -1903,7 +1903,7 @@ byId("homeBudget").addEventListener("input",function(e){
     var v=e.target.value;
     if(searchTimer)clearTimeout(searchTimer);
     searchTimer=setTimeout(function(){searchTimer=0;searchQuery=sanitizeSearch(v);renderLaptops();},120);
-  });document.querySelectorAll("[data-lp]").forEach(function(b){b.addEventListener("click",function(){lpri=toggleLaptopPriority(lpri,b.dataset.lp);renderLaptops();});});byId("lsort").addEventListener("change",function(e){lsortTouched=true;lsort=safeEnum(e.target.value,LAPTOP_SORTS,"best_overall");renderLaptops();});["fltBrand","fltOS","fltSize","fltWeight","fltRam","fltGpuTier","fltGpu","fltOled","flt120","fltTouch","flt2in1","fltUpRam","fltUpSsd","fltTB"].forEach(function(id){var el=byId(id);if(el)el.addEventListener("change",function(){if(id==="fltBrand")syncBrandBar();if(id==="fltSize")syncSizeChips();renderLaptops();});});
+  });document.querySelectorAll("[data-lp]").forEach(function(b){b.addEventListener("click",function(){lpri=toggleLaptopPriority(lpri,b.dataset.lp);renderLaptops();});});byId("lsort").addEventListener("change",function(e){lsortTouched=true;lsort=safeEnum(e.target.value,LAPTOP_SORTS,"best_overall");renderLaptops();});["fltBrand","fltOS","fltSize","fltRam","fltGpuTier","fltGpu","fltOled","flt120","fltTouch","flt2in1","fltUpRam","fltUpSsd","fltTB"].concat(SPEC_FILTERS.map(function(f){return f.id;})).forEach(function(id){var el=byId(id);if(el)el.addEventListener("change",function(){if(id==="fltBrand")syncBrandBar();if(id==="fltSize")syncSizeChips();renderLaptops();});});
   /* Screen-size pills. Pressing the active bucket again returns to "All". */
   document.querySelectorAll(".chip.lsize").forEach(function(b){
     b.addEventListener("click",function(){
@@ -2305,12 +2305,12 @@ function init(){
   bkFile("parts").then(function(file){
     try{
       bkApplyParts(file);
-      resolveRestoredManual();validateRestoredDesktopBuild();byId("specFilters").innerHTML=specFilterMarkup();byId("filterToggle").addEventListener("click",function(){var o=this.getAttribute("aria-expanded")!=="true";this.setAttribute("aria-expanded",String(o));byId("filterBody").classList.toggle("open",o);});bind();bindHome();bindTabKeys();renderQuickLinks();renderHomeLive();renderHome();
+      resolveRestoredManual();validateRestoredDesktopBuild();byId("specFilters").innerHTML=specFilterMarkup();byId("stepupContainer").addEventListener("click",function(e){if(!e.target.closest("#specLoose"))return;SPEC_LOOSE=!SPEC_LOOSE;renderLaptops();var n=byId("specLoose");if(n)n.focus({preventScroll:true});});byId("filterToggle").addEventListener("click",function(){var o=this.getAttribute("aria-expanded")!=="true";this.setAttribute("aria-expanded",String(o));byId("filterBody").classList.toggle("open",o);});bind();bindHome();bindTabKeys();renderQuickLinks();renderHomeLive();renderHome();
       renderDesktop();renderDesktopRepairNote();renderLaptops();renderQuiz();fillCompare();renderGuidePicks();initSearch();initDataPanel();syncBudgetRangeLabels();startAutoRefresh();
       routeFromHash();renderFreshBand();hideLoadingScreen(false);
       /* The rest can wait for a quiet moment, unless this visit started somewhere that needs it. */
-      var hurry=currentTab!=="home"&&currentTab!=="build"&&currentTab!=="guide",saver=navigator.connection&&navigator.connection.saveData;
-      if(hurry)needLaptops();else if(window.requestIdleCallback)requestIdleCallback(needLaptops,{timeout:saver?6000:1500});else setTimeout(needLaptops,saver?4000:400);
+      var hurry=currentTab!=="home"&&currentTab!=="build"&&currentTab!=="guide",saver=navigator.connection&&navigator.connection.saveData,later=function(){needLaptops().catch(function(){});};
+      if(hurry)later();else if(window.requestIdleCallback)requestIdleCallback(later,{timeout:saver?6000:1500});else setTimeout(later,saver?4000:400);
     }catch(renderErr){
       /* Data loaded fine, so this is a drawing fault. Say so, instead of blaming the connection. */
       bkLog.error("BuildKit render error",renderErr);

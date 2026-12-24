@@ -171,7 +171,7 @@ function renderLaptopCard(L,badge){
   var s=priceState(L),name=nameParts(L),best=buyLinksFor(L).filter(function(x){return x.buyable&&x.url;})[0],warn=laptopValueWarning(L),bad=laptopRecordIssues(L),fit=(L.strengths||[])[0],trade=(L.downsides||[])[0],test=exactTests(L)[0],sort=effectiveLaptopSort(),inCmp=laptopCompareSel.indexOf(L.id)>=0,over=laptopBuyPrice(L)===null?0:laptopBuyPrice(L)-lbudget;
   var tags=(LBEST[L.id]||[]).slice(0,2).map(function(x){return "<span class='bestat'>"+esc(x)+"</span>";}).join("");
   return "<article class='lcard"+(badge?" lcard-top":"")+"'><div class='lc-pic'>"+laptopPicture(L)+(badge?"<span class='lc-badge'>"+esc(badge.charAt(0)+badge.slice(1).toLowerCase())+(badge==="STRETCH"&&over>0?", "+fmt(over)+" over budget":"")+"</span>":"")+watchButton("laptop",L.id,laptopFullName(L))+"</div>"+
-    "<div class='lc-body'><h4 class='lcard-title'>"+esc(name[0])+"</h4><p class='lc-config'>"+esc(name[1])+"</p>"+(tags?"<div class='bestat-row'>"+tags+"</div>":"")+
+    "<div class='lc-body'><h3 class='lcard-title'>"+esc(name[0])+"</h3><p class='lc-config'>"+esc(name[1])+"</p>"+(tags?"<div class='bestat-row'>"+tags+"</div>":"")+
     "<div class='lcard-price'><span class='amt"+(s.price===null?" none":"")+"'>"+(s.price===null?"No price today":estMoney(s.price,s.est))+"</span>"+stateChip(s)+"<span class='ps-note'>"+esc(s.note)+"</span></div><div class='lc-trail' data-trail='laptops:"+esc(L.id)+"'>"+(HISTORY?cardTrail("laptops",L.id):"")+"</div>"+
     useValueLine(L,sort)+(test?"<p class='lc-value'>"+evTag("measured")+" <b>"+test.avg+" fps</b> in "+esc(gameById(test.game).name)+", tested on this model</p>":"")+cardSpecs(L)+
     (bad.length?"<p class='record-note'>"+esc(bad.join(". "))+". Left out of recommendations.</p>":"")+

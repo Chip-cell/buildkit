@@ -488,7 +488,7 @@ function gameResultPc(g){
   else out="<p class='bm-vs-say'>"+gameHeadline(hit,g,me)+"</p>";
   /* Native, upscaled and generated frames are different things, so they never share a list. */
   return out+[["Without upscaling",function(t){return t.up===false&&t.fg!==true;}],["Upscaling not stated by the maker",function(t){return t.up===null&&t.fg!==true;}],["With upscaling (DLSS, FSR or XeSS)",function(t){return t.up===true&&t.fg!==true;}],["With upscaling and frame generation",function(t){return t.fg===true;}]].map(function(s){
-    var rows=list.filter(function(x){return s[1](x.t);});return rows.length?"<h4 class='gm-h'>"+evTag("maker")+" "+s[0]+"</h4><div class='gm-list'>"+rows.map(function(x){return gameRow(x,g,list.length===1);}).join("")+"</div>":"";}).join("")+gameSource(g)+gameTestsBlock("desktop",g,me.gpu);
+    var rows=list.filter(function(x){return s[1](x.t);});return rows.length?"<h2 class='gm-h'>"+evTag("maker")+" "+s[0]+"</h2><div class='gm-list'>"+rows.map(function(x){return gameRow(x,g,list.length===1);}).join("")+"</div>":"";}).join("")+gameSource(g)+gameTestsBlock("desktop",g,me.gpu);
 }
 function gameLaptops(query){
   var words=benchWords(query),rows=[];
