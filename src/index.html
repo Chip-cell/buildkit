@@ -87,13 +87,14 @@
   <div class="wrap nav-in">
     <button class="logo" type="button" data-tab="home">Build<span>Kit</span></button>
     <nav class="nav-links" id="navLinks" role="tablist" aria-label="BuildKit sections">
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-home" data-tab="home" aria-selected="true" aria-controls="tab-home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5"/><path d="M5 8.5V17h10V8.5"/></svg>Home</button>
+      <button class="tabbtn nav-less" type="button" role="tab" id="tabbtn-home" data-tab="home" aria-selected="true" aria-controls="tab-home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5"/><path d="M5 8.5V17h10V8.5"/></svg>Home</button>
       <button class="tabbtn" type="button" role="tab" id="tabbtn-build" data-tab="build" aria-selected="false" aria-controls="tab-build"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="10" rx=".5"/><path d="M8.5 16.5h3M10 13v3.5"/></svg>Build a PC</button>
       <button class="tabbtn" type="button" role="tab" id="tabbtn-laptop" data-tab="laptop" aria-selected="false" aria-controls="tab-laptop"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="4" width="11" height="7.5" rx=".5"/><path d="M2.5 15.5h15l-1.4-2H3.9z"/></svg>Find a laptop</button>
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-quiz" data-tab="quiz" aria-selected="false" aria-controls="tab-quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M10 13.9v.1"/></svg>PC or laptop?</button>
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-compare" data-tab="compare" aria-selected="false" aria-controls="tab-compare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14M3 6h6M11 14h6"/></svg>Compare</button>
       <button class="tabbtn" type="button" role="tab" id="tabbtn-benchmarks" data-tab="benchmarks" aria-selected="false" aria-controls="tab-benchmarks"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h12M3 10h8M3 15h14"/></svg>Performance Lab</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-prices" data-tab="prices" aria-selected="false" aria-controls="tab-prices"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h5v4h4v4h5"/></svg>Prices</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-compare" data-tab="compare" aria-selected="false" aria-controls="tab-compare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14M3 6h6M11 14h6"/></svg>Compare</button>
       <button class="tabbtn" type="button" role="tab" id="tabbtn-guide" data-tab="guide" aria-selected="false" aria-controls="tab-guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h6.5A2.5 2.5 0 0 1 13 6v10.5H6.5A2.5 2.5 0 0 1 4 14z"/><path d="M13 6a2.5 2.5 0 0 1 2.5-2.5H16v10.5h-.5A2.5 2.5 0 0 0 13 16.5"/></svg>Guide</button>
+      <button class="tabbtn nav-less" type="button" role="tab" id="tabbtn-quiz" data-tab="quiz" aria-selected="false" aria-controls="tab-quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M10 13.9v.1"/></svg>PC or laptop?</button>
       <span class="nav-line" aria-hidden="true"></span>
     </nav>
     <button class="search-btn" id="searchBtn" type="button" aria-label="Search parts and laptops" aria-expanded="false" aria-controls="searchbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.4"/><path d="m12.8 12.8 4 4"/></svg></button>
@@ -112,69 +113,66 @@
 
 <main id="main">
   <section class="tab active" id="tab-home" role="tabpanel" aria-labelledby="tabbtn-home" tabindex="0">
-    <div class="wrap hero">
-      <div class="eyebrow">Desktop builder + laptop finder · India</div>
-      <div class="hero-intro">
-        <div><h1><span class="hl">Buy the right computer.</span> <em>Understand every choice.</em></h1>
-        <p class="lead">Build a balanced desktop. Find a laptop that fits your life. Understand what matters, what you can skip, and where your money goes.</p>
-        <div class="hero-cta"><button type="button" class="btn" data-tab="build">Build my PC <span aria-hidden="true">↗</span></button><button type="button" class="hero-secondary" data-tab="laptop">Find my laptop <span aria-hidden="true">→</span></button></div></div>
-        <aside class="decision-note" aria-label="Understand your hardware">
-          <div class="lesson-kicker"><span class="field-label">UNDERSTAND BEFORE YOU BUY</span><span class="lesson-mark" aria-hidden="true">↗</span></div>
-          <h2>Better questions. <br>Better choices.</h2>
+    <div class="stage"><div class="wrap rig-stage">
+      <div class="rig-copy">
+        <h1>Build better. <span>Spend smarter.</span></h1>
+        <p class="lead">Set a budget and watch the PC change. See where the money goes, what fits and what to expect. Understand every choice.</p>
+        <div class="rig-controls">
+          <div class="rig-budget"><label for="homeBudget">Your budget</label><output id="homeBudgetOut" for="homeBudget">₹1,00,000</output></div>
+          <input type="range" id="homeBudget" min="30000" max="1000000" step="5000" value="100000" aria-label="Homepage desktop budget in rupees">
+          <div class="range-ends" data-budget-ends="desktop"><span>₹30K</span><span>₹10L</span></div>
+          <div class="qbudgets" id="qbudgets" role="group" aria-label="Quick PC budgets"></div>
+          <div class="rig-picks">
+            <div role="group" aria-label="Homepage desktop use"><button class="chip" type="button" data-home-uc="esports" aria-pressed="false">Esports</button><button class="chip" type="button" data-home-uc="aaa" aria-pressed="true">New games</button><button class="chip" type="button" data-home-uc="creator" aria-pressed="false">Gaming and editing</button></div>
+            <div role="group" aria-label="Homepage target resolution"><button class="chip" type="button" data-home-res="1080" aria-pressed="true">1080p</button><button class="chip" type="button" data-home-res="1440" aria-pressed="false">1440p</button><button class="chip" type="button" data-home-res="2160" aria-pressed="false">4K</button></div>
+          </div>
+        </div>
+        <div class="hero-cta"><button class="btn" type="button" id="openFullBuild">Open this build</button><button type="button" class="hero-secondary" data-tab="laptop">Find a laptop instead</button></div>
+      </div>
+      <div class="rig-view">
+        <!-- The picture. #rig3d is the slot for the separate 3D work: see docs/3d-slot.md. -->
+        <div class="rig-art" id="rigArt"><div class="rig-wait" aria-hidden="true"></div></div>
+        <div class="rig-3d" id="rig3d" hidden></div>
+        <button type="button" class="rig-3d-btn" id="rig3dBtn" hidden>See it in 3D</button>
+      </div>
+      <div class="rig-split" id="rigSplit" role="group" aria-label="How the money is split"></div>
+      <div class="rig-parts home-build-preview" id="homeBuildPreview" role="status" aria-live="polite" aria-atomic="false"></div>
+    </div></div>
+
+    <div class="wrap">
+      <section class="lanes" aria-label="What you can do here">
+        <div class="lane"><h2><button type="button" data-tab="build">Build a PC</button></h2><p>Parts that fit each other, chosen for your budget. Swap any of them, and BuildKit checks the rest.</p><button type="button" class="text-link" data-tab="quiz">Not sure? PC or laptop</button></div>
+        <div class="lane"><h2><button type="button" data-tab="laptop">Find a laptop</button></h2><p>Filter by the facts makers publish, and see which ones they leave out.</p><div class="qbudgets" id="qlaptops" role="group" aria-label="Laptop price ranges"></div></div>
+        <div class="lane"><h2><button type="button" data-tab="benchmarks">Performance Lab</button></h2><div id="homeBars"></div></div>
+        <div class="lane"><h2><button type="button" data-tab="prices">Prices</button></h2><ul class="moves moves-small" id="homeMoves" aria-label="Biggest price drops since an earlier reading"></ul></div>
+      </section>
+      <div class="catalogue-pulse" id="cataloguePulse" aria-label="What is in BuildKit"></div>
+
+      <section class="home-sec" aria-labelledby="picksTitle"><div class="sec-head"><h2 id="picksTitle">Three laptops to start from</h2><p>Each one wins a single plain rule, using today's confirmed prices. Drawn at one scale, so you can see the size difference.</p></div><div class="pick-row" id="homeLaptopShelf"></div><button type="button" class="btn btn-line" data-tab="laptop">See every laptop</button></section>
+
+      <section class="home-sec"><figure class="bm-plot home-plot" id="homePlot"><figcaption class="sec-head"><h2>What your money buys in graphics</h2><p>Every graphics card with a confirmed price today. The line joins the cards that nothing cheaper beats.</p></figcaption><div id="homePlotSvg"></div><p class="bm-plot-say" id="homePlotSay" role="status" aria-live="polite"></p></figure></section>
+
+      <section class="home-sec proof" aria-labelledby="proofTitle"><div class="sec-head"><h2 id="proofTitle">You can check every number</h2><p>BuildKit labels how it knows each thing. When it doesn't know, it says so and leaves the space empty.</p></div><div class="proof-in"><div><h3>Performance numbers</h3><div id="homeEvidence"></div></div><div><h3>Price labels</h3><div id="homeStates"></div></div></div></section>
+
+      <section class="home-sec learn" aria-labelledby="learnTitle"><div class="sec-head"><h2 id="learnTitle">Before you buy</h2><p>Three things worth knowing first. The <button type="button" class="bm-link" data-tab="guide">hardware guide</button> covers the rest.</p></div><div class="learn-in"><div class="lessons">
           <div class="lesson-tabs" role="tablist" aria-label="Quick hardware lessons">
             <button type="button" role="tab" id="lesson-tab-gpu" aria-selected="true" aria-controls="lesson-gpu" data-lesson="gpu">CPU + GPU</button>
             <button type="button" role="tab" id="lesson-tab-ram" aria-selected="false" aria-controls="lesson-ram" tabindex="-1" data-lesson="ram">Memory</button>
             <button type="button" role="tab" id="lesson-tab-screen" aria-selected="false" aria-controls="lesson-screen" tabindex="-1" data-lesson="screen">Display</button>
           </div>
-          <div class="lesson-panel" id="lesson-gpu" role="tabpanel" aria-labelledby="lesson-tab-gpu" tabindex="0"><span class="lesson-category">BALANCE THE WHOLE SYSTEM</span><h3>A big GPU needs the right supporting parts.</h3><p>For higher-resolution gaming, graphics usually take a larger share of the budget. The CPU, cooling and power supply still need to keep up.</p><div class="lesson-check"><b>On a laptop?</b> Check GPU power (TGP), cooling and the exact model number. A shared GPU name does not guarantee identical performance.</div><button type="button" class="text-link" data-guide-link="g-gpu">Understand graphics <span aria-hidden="true">→</span></button></div>
-          <div class="lesson-panel" id="lesson-ram" role="tabpanel" aria-labelledby="lesson-tab-ram" tabindex="0" hidden><span class="lesson-category">CAPACITY BEFORE HEADLINES</span><h3>Buy memory for the work you actually do.</h3><p>Capacity determines how much active work fits. More RAM is useful for large projects and multitasking; it does not automatically increase gaming frame rates.</p><div class="lesson-check"><b>Before checkout</b> Check whether memory is soldered, whether slots are free, and the exact supported memory type.</div><button type="button" class="text-link" data-guide-link="g-ram">Understand memory <span aria-hidden="true">→</span></button></div>
-          <div class="lesson-panel" id="lesson-screen" role="tabpanel" aria-labelledby="lesson-tab-screen" tabindex="0" hidden><span class="lesson-category">YOU LOOK AT IT EVERY DAY</span><h3>The screen deserves part of your budget.</h3><p>Resolution, brightness, refresh rate and colour coverage describe different things. Pick for your work and viewing conditions, rather than one impressive number.</p><div class="lesson-check"><b>Watch the exact SKU</b> Two laptops with the same family name can have different panels. Unknown specifications need confirmation.</div><button type="button" class="text-link" data-guide-link="g-monitor">Understand displays <span aria-hidden="true">→</span></button></div>
-        </aside>
-        <section class="config-band" aria-labelledby="configBandTitle">
-          <div class="config-band-copy">
-            <span class="config-band-kicker">01 / The BuildKit configurator</span>
-            <h2 id="configBandTitle">Your next build.</h2>
-            <p>More performance. Less guesswork.</p>
-            <button type="button" class="config-band-btn" data-tab="build">Explore builds <span aria-hidden="true">↗</span></button>
-          </div>
-          <svg class="config-band-chip" viewBox="-130 -130 260 260" aria-hidden="true" focusable="false"><defs><linearGradient id="bkBandDie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#DCE0E3"/><stop offset=".6" stop-color="#92999F"/><stop offset="1" stop-color="#CDD2D6"/></linearGradient></defs><g transform="rotate(-22) skewX(-10)" fill="none" stroke="#F0FAF9" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round"><rect class="cp-r3" pathLength="1" x="-78" y="-78" width="156" height="156" rx="16"/><rect class="cp-r2" pathLength="1" x="-62" y="-62" width="124" height="124" rx="12" stroke-opacity=".6"/><rect class="cp-r1" pathLength="1" x="-46" y="-46" width="92" height="92" rx="9"/><path class="cp-pins" d="M-60 -86V-102 M-60 86V102 M-86 -60H-102 M86 -60H102 M-45 -86V-102 M-45 86V102 M-86 -45H-102 M86 -45H102 M-30 -86V-102 M-30 86V102 M-86 -30H-102 M86 -30H102 M-15 -86V-102 M-15 86V102 M-86 -15H-102 M86 -15H102 M0 -86V-102 M0 86V102 M-86 0H-102 M86 0H102 M15 -86V-102 M15 86V102 M-86 15H-102 M86 15H102 M30 -86V-102 M30 86V102 M-86 30H-102 M86 30H102 M45 -86V-102 M45 86V102 M-86 45H-102 M86 45H102 M60 -86V-102 M60 86V102 M-86 60H-102 M86 60H102" stroke-opacity=".62"/><path class="cp-live" d="M-60 -86V-102 M-60 86V102 M-86 -60H-102 M86 -60H102 M-45 -86V-102 M-45 86V102 M-86 -45H-102 M86 -45H102 M-30 -86V-102 M-30 86V102 M-86 -30H-102 M86 -30H102 M-15 -86V-102 M-15 86V102 M-86 -15H-102 M86 -15H102 M0 -86V-102 M0 86V102 M-86 0H-102 M86 0H102 M15 -86V-102 M15 86V102 M-86 15H-102 M86 15H102 M30 -86V-102 M30 86V102 M-86 30H-102 M86 30H102 M45 -86V-102 M45 86V102 M-86 45H-102 M86 45H102 M60 -86V-102 M60 86V102 M-86 60H-102 M86 60H102" stroke="#FFFFFF" stroke-width="2.4"/><rect class="cp-wave" x="-31" y="-31" width="62" height="62" rx="7" stroke="#FFFFFF" stroke-width="2"/><rect class="cp-die" x="-31" y="-31" width="62" height="62" rx="7" fill="url(#bkBandDie)" stroke="#FFFFFF" stroke-opacity=".9"/><path d="M-22 -22 18 -26" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2.4"/></g></svg>
-        </section>
-      </div>
-      <div class="catalogue-pulse" id="cataloguePulse" aria-label="Catalogue overview"></div>
-      <div class="buying-path" aria-label="Your buying journey"><span><b>01</b> Set your budget</span><span><b>02</b> Compare exact configurations</span><button type="button" data-tab="guide"><b>03</b> Understand the trade-offs <span aria-hidden="true">→</span></button></div>
-      <div class="workbench-heading"><div><span class="eyebrow">YOUR NEXT COMPUTER STARTS HERE</span><h2>Make the budget work for you.</h2></div><div class="workspace-tabs" role="tablist" aria-label="Choose your starting point"><button type="button" role="tab" id="workspace-desktop-tab" aria-selected="true" aria-controls="homeDesktopWorkspace" data-workspace="desktop">Build a desktop</button><button type="button" role="tab" id="workspace-laptop-tab" aria-selected="false" aria-controls="homeLaptopWorkspace" tabindex="-1" data-workspace="laptop">Find a laptop</button></div></div>
-      <div id="homeDesktopWorkspace" role="tabpanel" aria-labelledby="workspace-desktop-tab" tabindex="0">
-      <section class="home-builder" aria-labelledby="homeBuilderTitle">
-        <div class="home-builder-head"><div><span class="eyebrow" id="homeBuilderTitle">Build by budget</span><h2>Your desktop, live</h2></div><output id="homeBudgetOut" for="homeBudget">₹1,00,000</output></div>
-        <div class="home-builder-controls">
-          <div><div class="field-label">Use</div><div class="chips home-chips" role="group" aria-label="Homepage desktop use"><button class="chip" type="button" data-home-uc="esports" aria-pressed="false">Esports</button><button class="chip" type="button" data-home-uc="aaa" aria-pressed="true">AAA gaming</button><button class="chip" type="button" data-home-uc="creator" aria-pressed="false">Gaming + editing</button></div></div>
-          <div><div class="field-label">Resolution</div><div class="chips home-chips" role="group" aria-label="Homepage target resolution"><button class="chip" type="button" data-home-res="1080" aria-pressed="true">1080p</button><button class="chip" type="button" data-home-res="1440" aria-pressed="false">1440p</button><button class="chip" type="button" data-home-res="2160" aria-pressed="false">4K</button></div></div>
-        </div>
-        <input type="range" id="homeBudget" min="30000" max="1000000" step="5000" value="100000" aria-label="Homepage desktop budget in rupees">
-        <div class="range-ends" data-budget-ends="desktop"><span>₹30K</span><span>₹10L</span></div>
-        <div class="home-build-preview" id="homeBuildPreview" role="status" aria-live="polite"></div>
-        <button class="open-full-build" type="button" id="openFullBuild">Open full build →</button>
-      </section>
-      <div class="field-label home-section-label">Quick start desktop budgets</div>
-      <div class="qbudgets" id="qbudgets"></div>
-      </div>
-      <section id="homeLaptopWorkspace" class="home-laptop-workspace" role="tabpanel" aria-labelledby="workspace-laptop-tab" tabindex="0" hidden>
-        <div class="laptop-intro"><div><span class="field-label">EXPLORE EXACT CONFIGURATIONS</span><h3>A laptop name is only the beginning.</h3><p>Match the model number, memory, graphics power and screen. These are recently sourced examples, with price evidence shown separately.</p></div><button type="button" class="btn" data-tab="laptop">Open laptop finder <span aria-hidden="true">→</span></button></div>
-        <div class="home-laptop-shelf" id="homeLaptopShelf"></div>
-        <div class="field-label home-section-label laptop-budget-label">Choose a laptop price range</div><div class="qbudgets" id="qlaptops"></div>
-      </section>
-      <section class="buying-principles" aria-labelledby="principlesTitle"><div><span class="eyebrow">LESS GUESSWORK. MORE UNDERSTANDING.</span><h2 id="principlesTitle">A shortlist you can question.</h2><p>Use the evidence to make your own decision. A recommendation should explain the compromise.</p><button type="button" class="text-link" data-tab="quiz">PC or laptop? Start with your needs →</button></div><div class="principle-list"><article><span aria-hidden="true">↳</span><div><h3>The exact model matters</h3><p>We keep model numbers visible. A product-family name cannot tell you which screen, memory or GPU power you are buying.</p></div></article><article><span aria-hidden="true">◷</span><div><h3>A dated price is a reference</h3><p>Product-page observations, retailer listings and owner estimates carry different labels. Confirm the price and stock at checkout.</p></div></article><article><span aria-hidden="true">≈</span><div><h3>A specification is not a benchmark</h3><p>Unknown details stay unknown. Editorial suitability scores are not measured frame rates or battery-life tests.</p></div></article></div></section>
-      <section class="home-faq" aria-labelledby="faqTitle"><div><span class="eyebrow">BEFORE YOU COMMIT</span><h2 id="faqTitle">Good questions to ask.</h2></div><div class="faq-list"><details><summary>Does my desktop budget include everything?</summary><p>The default build is the tower only. In the full builder, choose Complete setup to include the recorded monitor, keyboard and mouse allowances. Windows has a separate optional allowance. Check delivery and assembly charges with the seller.</p></details><details><summary>Why can two RTX laptops perform differently?</summary><p>Cooling, GPU power limits (TGP), the processor, memory configuration and display resolution can change the result. Compare exact specifications and independent tests for the model you plan to buy.</p></details><details><summary>Are the prices and stock live?</summary><p>No. This site contains dated observations. A checked product page, a retailer listing and an owner estimate are different evidence. Each model shows its source date; the retailer's checkout determines the final price and availability.</p></details><details><summary>What does “not documented” mean?</summary><p>We do not have a confirmed specification for that exact configuration. It is a prompt to check the manufacturer's specification or service manual, rather than an indication that the feature is absent.</p></details></div></section>
+          <div class="lesson-panel" id="lesson-gpu" role="tabpanel" aria-labelledby="lesson-tab-gpu" tabindex="0"><h3>A big GPU needs the right supporting parts.</h3><p>For higher-resolution gaming, graphics usually take a larger share of the budget. The CPU, cooling and power supply still need to keep up.</p><div class="lesson-check"><b>On a laptop?</b> Check GPU power (TGP), cooling and the exact model number. A shared GPU name does not guarantee identical performance.</div><button type="button" class="text-link" data-guide-link="g-gpu">Understand graphics <span aria-hidden="true">→</span></button></div>
+          <div class="lesson-panel" id="lesson-ram" role="tabpanel" aria-labelledby="lesson-tab-ram" tabindex="0" hidden><h3>Buy memory for the work you actually do.</h3><p>Capacity determines how much active work fits. More RAM is useful for large projects and multitasking; it does not automatically increase gaming frame rates.</p><div class="lesson-check"><b>Before checkout</b> Check whether memory is soldered, whether slots are free, and the exact supported memory type.</div><button type="button" class="text-link" data-guide-link="g-ram">Understand memory <span aria-hidden="true">→</span></button></div>
+          <div class="lesson-panel" id="lesson-screen" role="tabpanel" aria-labelledby="lesson-tab-screen" tabindex="0" hidden><h3>The screen deserves part of your budget.</h3><p>Resolution, brightness, refresh rate and colour coverage describe different things. Pick for your work and viewing conditions, rather than one impressive number.</p><div class="lesson-check"><b>Watch the exact SKU</b> Two laptops with the same family name can have different panels. Unknown specifications need confirmation.</div><button type="button" class="text-link" data-guide-link="g-monitor">Understand displays <span aria-hidden="true">→</span></button></div></div>
+        <div class="home-faq"><h3>Common questions</h3><div class="faq-list"><details><summary>Does my desktop budget include everything?</summary><p>The default build is the tower only. In the full builder, choose Complete setup to include the recorded monitor, keyboard and mouse allowances. Windows has a separate optional allowance. Check delivery and assembly charges with the seller.</p></details><details><summary>Why can two RTX laptops perform differently?</summary><p>Cooling, GPU power limits (TGP), the processor, memory configuration and display resolution can change the result. Compare exact specifications and independent tests for the model you plan to buy.</p></details><details><summary>Are the prices and stock live?</summary><p>No. BuildKit reads store pages on certain days and shows the date beside each price. The price and stock at the store decide what you pay.</p></details><details><summary>What does “not documented” mean?</summary><p>We do not have a confirmed specification for that exact configuration. It is a prompt to check the manufacturer's specification or service manual, rather than an indication that the feature is absent.</p></details></div></div></div></section>
       <div class="freshband" id="freshband"></div>
     </div>
   </section>
 
   <section class="tab" id="tab-build" role="tabpanel" aria-labelledby="tabbtn-build" tabindex="0">
     <div class="wrap" style="padding-top:34px">
-      <div class="eyebrow">Desktop builder</div>
-      <h2>A budget-optimised, compatibility-checked build</h2>
+      <h2>Your PC, checked part by part</h2>
       <div class="config" id="configurator">
-        <div class="config-head"><span class="t"><span class="led" aria-hidden="true"></span>BUILDKIT CONFIGURATOR</span><span class="t" id="priceMeta"></span></div>
+        <div class="config-head"><span class="t"><span class="led" aria-hidden="true"></span>Parts and prices</span><span class="t" id="priceMeta"></span></div>
         <div class="config-body">
           <aside class="config-side">
             <div class="field-label"><span>Budget</span><output id="budgetOut" for="budget">₹1,00,000</output></div>
@@ -230,13 +228,12 @@
 
   <section class="tab" id="tab-laptop" role="tabpanel" aria-labelledby="tabbtn-laptop" tabindex="0">
     <div class="wrap" style="padding-top:34px">
-      <div class="eyebrow">Laptop finder</div>
-      <h2>Find your next laptop.</h2>
+            <h2>Find your next laptop.</h2>
       <!-- Copy used to promise "stretch options and unverified prices" sections; the finder
            stopped producing those (laptopFinderGrouped returns them empty), so it described
            sections that never appear. -->
       <p class="sec-lead">Compare exact configurations, inspect the trade-offs, and check where each price came from. The order is our own opinion. For test scores, see the <button type="button" class="bm-link" data-tab="benchmarks">Performance Lab</button>.</p>
-      <div class="finder-search"><label for="catalogSearchInput">Search the laptop catalogue</label><input type="search" id="catalogSearchInput" placeholder="Try: Lenovo LOQ, Ryzen 7, RTX 4060, or an exact model number" autocomplete="off"><p>Search terms match model, brand, processor, graphics and SKU.</p></div>
+      <div class="finder-search"><label for="catalogSearchInput">Search the laptop catalogue</label><input type="search" id="catalogSearchInput" placeholder="Try: Lenovo LOQ, Ryzen 7, RTX 4060, or an exact model number" autocomplete="off"></div>
       <!-- §2 — computed live from LAPTOPS.length and getFreshness(), never a hardcoded count/age. -->
       <div class="lcat-status" id="laptopCatalogueStatus" role="status" aria-live="polite"></div>
       <!-- rev 2 — browse-by-brand. Populated from the live catalogue in renderBrandBar()
@@ -255,8 +252,10 @@
       <!-- §5 — active advanced-filter chips, only rendered when at least one is non-default. -->
       <div class="active-fchips" id="laptopFilterChips" hidden></div>
       <div class="config" style="margin-top:16px"><div class="config-body">
-        <aside class="config-side">
-          <div class="filter-group evidence-control"><label for="laptopEvidence">Show</label><select id="laptopEvidence" class="filter-select"><option value="priced">Laptops on sale now</option><option value="verified">Only prices checked on the product page</option><option value="catalogue">Every laptop, even without a price</option></select><p class="fineprint" id="evidenceHelp">Prices can change after the date shown.</p></div>
+        <aside class="config-side" aria-label="Filters">
+          <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterBody">Filters and sorting<span></span></button>
+          <div id="filterBody">
+          <div class="filter-group evidence-control"><label for="laptopEvidence">Show</label><select id="laptopEvidence" class="filter-select"><option value="priced">Laptops on sale now</option><option value="verified">Price and stock seen on the store page</option><option value="catalogue">Every laptop, even without a price</option></select><p class="fineprint" id="evidenceHelp">Prices can change after the date shown.</p></div>
           <div class="field-label">
             <span>Budget ceiling</span>
             <output id="lbudgetOut" for="lbudget">₹1,00,000</output>
@@ -274,7 +273,7 @@
 
           <div class="field-label" style="margin-top:16px">
             <span>Primary use</span>
-            <span class="field-hint">[Choose one]</span>
+            <span class="field-hint">Choose one</span>
           </div>
           <div class="chips" role="group" aria-label="Laptop use">
             <button class="chip lchip" type="button" data-luc="all" aria-pressed="true">All Uses</button>
@@ -296,19 +295,31 @@
           <div class="field-label" style="margin-top:14px">Sort by</div>
           <select id="lsort" class="filter-select" aria-label="Sort laptops by">
             <option value="recent">Recently checked</option>
-            <option value="best_overall">Best all-round (editorial)</option>
-            <option value="best_fit">Fit (editorial)</option>
             <option value="lowest_price">Lowest price</option>
-            <option value="bench_gpu">Graphics test score</option>
-            <option value="highest_perf">Performance (editorial)</option>
-            <option value="best_battery">Battery (editorial)</option>
-            <option value="best_display">Display (editorial)</option>
-            <option value="best_value">Value (editorial)</option>
+            <optgroup label="Value for one kind of use">
+              <option value="value_games">Value for games (tested)</option>
+              <option value="value_video">Value for video export</option>
+              <option value="value_render">Value for 3D work</option>
+              <option value="value_study">Value for study and office</option>
+            </optgroup>
+            <optgroup label="Test scores">
+              <option value="bench_gpu">Graphics score, 3D rendering</option>
+            </optgroup>
+            <optgroup label="Our opinion">
+              <option value="best_overall">Best all-round</option>
+              <option value="best_fit">Best fit</option>
+              <option value="highest_perf">Performance</option>
+              <option value="best_battery">Battery</option>
+              <option value="best_display">Display</option>
+              <option value="best_value">Value, all uses together</option>
+            </optgroup>
           </select>
 
           <details class="more-options" id="laptopMoreFilters">
             <summary>More filters</summary>
             <div class="more-filters-drawer open">
+              <div id="specFilters"></div>
+              <p class="fineprint">Many makers don't publish brightness, watts or weight. BuildKit says how many laptops a filter leaves out for that reason.</p>
               <div class="filter-group"><label for="fltOS">OS</label><select id="fltOS" class="filter-select"><option value="any">Any OS</option><option value="win">Windows</option><option value="mac">macOS</option><option value="chrome">ChromeOS</option></select></div>
               <div class="filter-group"><label for="fltRam">Minimum RAM</label><select id="fltRam" class="filter-select"><option value="any">Any</option><option value="8">8GB+</option><option value="16">16GB+</option><option value="32">32GB+</option></select></div>
               <label class="filter-checkbox"><input type="checkbox" id="fltGpu"> Dedicated GPU</label>
@@ -318,6 +329,7 @@
               <label class="filter-checkbox"><input type="checkbox" id="fltUpSsd"> Upgradeable SSD</label>
             </div>
           </details>
+        </div>
         </aside>
         <div class="config-main">
           <div id="stepupContainer"></div><!-- rev 2 — the result count is announced through this small dedicated region.
@@ -357,8 +369,7 @@
 
   <section class="tab" id="tab-benchmarks" role="tabpanel" aria-labelledby="tabbtn-benchmarks" tabindex="0" hidden>
     <div class="wrap" style="padding-top:34px">
-      <div class="eyebrow">Performance Lab</div>
-      <div class="lab-view" role="group" aria-label="What to look at"><button type="button" data-lab="chips" aria-pressed="true">Chip scores</button><button type="button" data-lab="games" aria-pressed="false">Game check</button></div>
+            <div class="lab-view" role="group" aria-label="What to look at"><button type="button" data-lab="chips" aria-pressed="true">Chip scores</button><button type="button" data-lab="games" aria-pressed="false">Game check</button></div>
       <div id="labGames" hidden>
       <h2>Can your computer run it?</h2>
       <p class="sec-lead">Pick your parts and a game. BuildKit shows what the game&#39;s maker says you need, then what reviewers measured. The two stay in separate lists.</p>
@@ -417,6 +428,19 @@
       </figure>
       <div class="bm-notes" id="bmNotes"></div>
       </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-prices" role="tabpanel" aria-labelledby="tabbtn-prices" tabindex="0" hidden>
+    <div class="wrap page-top">
+      <h2 class="page-title">Prices</h2>
+      <p class="sec-lead">What changed at the stores BuildKit reads, and what you are waiting for. BuildKit looks on certain days, not every hour, so check the store before you pay.</p>
+      <section class="home-sec" aria-labelledby="savedTitle"><h3 class="bm-h" id="savedTitle" tabindex="-1">Your list</h3><p class="bm-count">Saved in this browser only. BuildKit compares the price you saved with the latest one. It doesn't send alerts.</p><ul class="saved-list" id="savedList"></ul></section>
+      <section class="home-sec" aria-labelledby="movesTitle"><h3 class="bm-h" id="movesTitle">Price changes</h3>
+        <div class="move-ctl"><div class="chips" role="group" aria-label="What to show"><button type="button" class="chip" data-mv="all" aria-pressed="true">Everything</button><button type="button" class="chip" data-mv="parts" aria-pressed="false">PC parts</button><button type="button" class="chip" data-mv="laptops" aria-pressed="false">Laptops</button></div><div class="chips" role="group" aria-label="Direction"><button type="button" class="chip" data-mvs="down" aria-pressed="true">Dropped</button><button type="button" class="chip" data-mvs="up" aria-pressed="false">Went up</button></div></div>
+        <p class="bm-count" id="moveCount" role="status" aria-live="polite"></p><ul class="moves" id="moveList"></ul><button type="button" class="btn bm-more" id="moveMore" hidden>Show more</button>
+      </section>
+      <details class="bm-method"><summary>How price tracking works</summary><ul class="mini-list"><li>A price counts only when BuildKit read it on a store's own page for that exact product.</li><li>Each line compares one store with itself. A lower price at another store is not shown as a drop.</li><li>Only items in stock at the latest reading are listed.</li><li>Days between readings are not filled in, so a short sale can be missed.</li></ul></details>
     </div>
   </section>
 
@@ -756,8 +780,9 @@
   </section>
 
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- BUG 3: modal sits outside the main region so inerting main cannot disable it -->
-<div class="modal-overlay" id="laptopModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="modal-close" type="button" id="modalCloseBtn">Close [Esc]</button><div id="modalContent"></div></div></div>
+<div class="modal-overlay" id="laptopModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="modal-close" type="button" id="modalCloseBtn">Close</button><div id="modalContent"></div></div></div>
 
 
 <footer><div class="wrap foot-grid"><div><h4>About BuildKit</h4><p>BuildKit helps people choose compatible desktop parts, compare laptops and understand the hardware they are buying.</p><p><a href="/guides/">Buying guides</a> &middot; <a href="/guides/laptops-under-60000.html">Laptops under ₹60,000</a> &middot; <a href="/guides/gaming-laptops-under-1-lakh.html">Gaming laptops under ₹1 lakh</a> &middot; <a href="/guides/gaming-pc-build-under-1-lakh.html">₹1 lakh gaming PC</a></p></div><div><h4>Data honesty</h4><p>Product information and prices are dated snapshots and should be verified before purchase. BuildKit is not affiliated with the retailers or manufacturers listed. Laptop descriptions omit fields that are not published for the exact configuration.</p></div><div><h4>Contact</h4><p>Found a wrong price, a missing configuration, or something that should work differently? Corrections and suggestions are welcome.</p><p class="foot-contact"><a href="mailto:buildkitindia@gmail.com?subject=BuildKit%20%E2%80%94%20suggestion">buildkitindia@gmail.com</a></p></div></div>

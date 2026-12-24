@@ -358,9 +358,9 @@ function renderBenchmarks(){
   renderScatter(kind,rows);byId("bmNotes").innerHTML=metricNotes(kind,BM_METRIC)||benchNotes(kind,rows);
 }
 /* Price against speed for parts with a confirmed price. Drawn at the width it is shown, so the text keeps its size on a phone. */
-function renderScatter(kind,rows){
-  var box=byId("bmPlot"),host=byId("bmPlotSvg"),pts=rows.filter(function(r){return r.from!==null&&!r.ver;}).sort(function(a,b){return a.from-b.from||b.score-a.score;});
-  box.hidden=!hasPrices(kind)||pts.length<4||BM_METRIC==="single"||BM_METRIC==="watt";if(box.hidden)return;
+function renderScatter(kind,rows,boxId,hostId,sayId){
+  var box=byId(boxId||"bmPlot"),host=byId(hostId||"bmPlotSvg"),pts=rows.filter(function(r){return r.from!==null&&!r.ver;}).sort(function(a,b){return a.from-b.from||b.score-a.score;});
+  box.hidden=!hasPrices(kind)||pts.length<4||!boxId&&(BM_METRIC==="single"||BM_METRIC==="watt");if(box.hidden)return;
   var W=Math.max(300,Math.min(860,host.clientWidth||720)),small=W<520,H=small?300:400,L=46,R=14,T=16,B=46,nice=function(v){var p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;};
   var hiX=pts[pts.length-1].from,hiY=pts.reduce(function(m,r){return Math.max(m,r.score);},0),sx=nice(hiX/(small?3:5)),sy=nice(hiY/4),X=hiX*1.06,Y=Math.ceil(hiY*1.04/sy)*sy;
   var x=function(v){return L+v/X*(W-L-R);},y=function(v){return H-B-v/Y*(H-T-B);},best=0,svg="",names="",boxes=[];
@@ -379,9 +379,9 @@ function renderScatter(kind,rows){
       boxes.push([bx,by,w,14]);names+="<text class='pl-name' x='"+p[0].toFixed(1)+"' y='"+p[1].toFixed(1)+"' text-anchor='"+p[2]+"'>"+esc(t)+"</text>";return true;});
   });
   host.innerHTML="<svg viewBox='0 0 "+W+" "+H+"' width='"+W+"' height='"+H+"' role='group' aria-label='Price against speed'>"+svg+names+"<text x='"+(L+(W-L-R)/2)+"' y='"+(H-6)+"' text-anchor='middle'>Lowest price today</text></svg>";
-  byId("bmPlotSay").textContent="Select a dot to see the part.";
+  byId(sayId||"bmPlotSay").textContent="Select a dot to see the part.";
 }
-function plotSay(name){var r=benchRows(BM_KIND,BM_METRIC).byName[name];if(!r)return;byId("bmPlotSay").innerHTML="<b>"+esc(r.name)+"</b>, "+fmt(r.from)+", score "+benchScore(r.score)+", "+perThousand(r)+" points per \u20B91,000."+(r.front?" Nothing cheaper here is faster.":"");}
+function plotSay(name,kind,metric,sayId){var r=benchRows(kind||BM_KIND,metric||BM_METRIC).byName[name];if(!r)return;byId(sayId||"bmPlotSay").innerHTML="<b>"+esc(r.name)+"</b>, "+fmt(r.from)+", score "+benchScore(r.score)+", "+perThousand(r)+" points per \u20B91,000."+(r.front?" Nothing cheaper here is faster.":"");}
 function benchNotes(kind,rows){
   var d=benchData(),odd=rows.filter(function(r){return r.ver;}).length,c=d.cleaning||{};
   return "<h3>What this score tells you</h3>"+(isGraphics(kind)

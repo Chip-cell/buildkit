@@ -423,7 +423,6 @@ function laptopPassesFilters(L){
     var terms=searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
     for(var ti=0;ti<terms.length;ti++){ if(hay.indexOf(terms[ti])<0)return false; }
   }
-  var weight=document.getElementById("fltWeight");if(weight&&weight.value!=="any"&&(L.weight===null||L.weight>+weight.value))return false;
   var ram=document.getElementById("fltRam");if(ram&&ram.value!=="any"&&ramGBOf(L)<+ram.value)return false;
   /* rev 6 — "Dedicated GPU" used to be a bare regex over the GPU NAME, so anything the
      name did not spell in the expected way fell out of the filter. Three independent
@@ -448,7 +447,7 @@ function laptopPassesFilters(L){
   if(document.getElementById("fltUpSsd")&&document.getElementById("fltUpSsd").checked&&!L.ssdUpgradeable)return false;
   if(document.getElementById("fltTB")&&document.getElementById("fltTB").checked&&!L.thunderbolt&&!L.usb4)return false;
   if(!laptopMatchesUse(L,luc))return false;
-  return true;
+  return laptopSpecPass(L);
 }
 /* rev 8 -- "best fit" ranks on capability, so an unbounded list opens with the most
    expensive machine on the page. "Value" is the mirror failure: value_for_money is
@@ -462,7 +461,7 @@ function laptopOverallScore(L,use,priority){
 }
 /* Speed for the money, so equal dates do not fall back to the alphabet. */
 function laptopAllRound(L){return (scoreValue(L,"value_for_money")||0)+(scoreValue(L,"general_cpu")||0);}
-function sortLaptops(list,sort,use,priority){list.sort(function(a,b){if(sort==="bench_gpu"){var ga=laptopBench(a).gpu,gb=laptopBench(b).gpu;return (gb?gb.score:0)-(ga?ga.score:0)||priceOf(a)-priceOf(b);}if(sort==="recent")return laptopCheckedDate(b).localeCompare(laptopCheckedDate(a))||(b.year||0)-(a.year||0)||laptopAllRound(b)-laptopAllRound(a)||String(a.modelName).localeCompare(String(b.modelName));if(sort==="best_overall")return laptopOverallScore(b,use,priority)-laptopOverallScore(a,use,priority);if(sort==="lowest_price"){var pa=laptopBuyPrice(a),pb=laptopBuyPrice(b);return (pa===null?Infinity:pa)-(pb===null?Infinity:pb);}if(sort==="highest_perf")return scoreValue(b,"gaming")+scoreValue(b,"general_cpu")-scoreValue(a,"gaming")-scoreValue(a,"general_cpu");if(sort==="best_battery")return scoreValue(b,"battery")-scoreValue(a,"battery");if(sort==="best_display")return scoreValue(b,"display")-scoreValue(a,"display");if(sort==="best_value")return scoreValue(b,"value_for_money")-scoreValue(a,"value_for_money");return laptopScoreNormalized(b,use,priority)-laptopScoreNormalized(a,use,priority);});}
+function sortLaptops(list,sort,use,priority){list.sort(function(a,b){if(VALUE_USES[sort])return laptopUseValue(b,sort)-laptopUseValue(a,sort)||priceOf(a)-priceOf(b);if(sort==="bench_gpu"){var ga=laptopBench(a).gpu,gb=laptopBench(b).gpu;return (gb?gb.score:0)-(ga?ga.score:0)||priceOf(a)-priceOf(b);}if(sort==="recent")return laptopCheckedDate(b).localeCompare(laptopCheckedDate(a))||(b.year||0)-(a.year||0)||laptopAllRound(b)-laptopAllRound(a)||String(a.modelName).localeCompare(String(b.modelName));if(sort==="best_overall")return laptopOverallScore(b,use,priority)-laptopOverallScore(a,use,priority);if(sort==="lowest_price"){var pa=laptopBuyPrice(a),pb=laptopBuyPrice(b);return (pa===null?Infinity:pa)-(pb===null?Infinity:pb);}if(sort==="highest_perf")return scoreValue(b,"gaming")+scoreValue(b,"general_cpu")-scoreValue(a,"gaming")-scoreValue(a,"general_cpu");if(sort==="best_battery")return scoreValue(b,"battery")-scoreValue(a,"battery");if(sort==="best_display")return scoreValue(b,"display")-scoreValue(a,"display");if(sort==="best_value")return scoreValue(b,"value_for_money")-scoreValue(a,"value_for_money");return laptopScoreNormalized(b,use,priority)-laptopScoreNormalized(a,use,priority);});}
 /* §4/§47 — THE canonical laptop price. Only a verified, in-stock, exact-SKU, working
    product-page observation may decide budget fit. Indicative and estimated figures are
    informational and must never move a laptop into the in-budget group. */
@@ -533,6 +532,7 @@ function laptopFinderGrouped(budget,LAPTOPS,use,priority,sort){
     if(p===null){if(mode==="catalogue"&&lbudgetAll)inBudget.push(L);return;}
     if(p>=band.min&&(band.maxInclusive?p<=band.max:p<band.max))inBudget.push(L);
   });
+  if(VALUE_USES[sort])inBudget=inBudget.filter(function(L){return laptopUseValue(L,sort)!==null;});
   sortLaptops(inBudget,sort,uses,priorities);
   return {inBudget:inBudget,stretch:[],unverifiedWithin:[],unverifiedOther:[],unverified:[],band:band};
 }

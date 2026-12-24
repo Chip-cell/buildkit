@@ -544,7 +544,8 @@
    "tgp": 100,
    "ramSlots": 2,
    "ramSoldered": false,
-   "graphicsSwitch": "Advanced Optimus"
+   "graphicsSwitch": "Advanced Optimus",
+   "dispSize": 15.6
   },
   "fieldEvidence": {
    "tgp": {
@@ -566,6 +567,12 @@
     "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
    },
    "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "dispSize": {
     "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
     "checkedAt": "2026-12-25",
     "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",

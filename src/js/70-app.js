@@ -362,6 +362,7 @@ function switchTab(name,focus,skipHash){
   if(name==="laptop"&&dirty.laptop){renderLaptops();dirty.laptop=false;}
   if(name==="compare"&&dirty.compare){fillCompare();dirty.compare=false;}
   if(name==="benchmarks")renderBenchmarks();
+  if(name==="prices")renderPrices();
   updateGuideProgress();
 }
 /* §32 reading progress — deliberately a plain scroll fraction of the whole document while
@@ -393,7 +394,7 @@ function isShareHash(){
 }
 function routeFromHash(){
   var h=(location.hash||"").replace("#","").split("?")[0];
-  var valid=["home","build","laptop","quiz","compare","benchmarks","guide"];
+  var valid=["home","build","laptop","quiz","compare","benchmarks","prices","guide"];
   if(valid.indexOf(h)>=0){switchTab(h,false,true);return;}
   /* Shared comparisons need the data, so they open on the second call, once it has loaded. */
   var q=new URLSearchParams((location.hash||"").slice(1)),name=q.has("cmp")?"compare":q.has("lab")||q.has("play")?"benchmarks":"";
@@ -468,7 +469,7 @@ function persist(){try{localStorage.setItem("buildkit_state",JSON.stringify(buil
 var DESKTOP_USES=["esports","aaa","creator"];
 var DESKTOP_RES=[1080,1440,2160];
 var LAPTOP_USES=["all","gaming","study","creator","2in1"];
-var LAPTOP_SORTS=["recent","best_overall","best_fit","lowest_price","highest_perf","best_battery","best_display","best_value","bench_gpu"];
+var LAPTOP_SORTS=["recent","best_overall","best_fit","lowest_price","highest_perf","best_battery","best_display","best_value","bench_gpu","value_games","value_render","value_video","value_study"];
 var PART_SLOTS=["cpu","mobo","gpu","ram","ssd","cool","kase","psu"];
 function safeEnum(v,allowed,fallback){ return allowed.indexOf(v)>=0 ? v : fallback; }
 function safeNum(v,allowed,fallback){ var n=Number(v); return allowed.indexOf(n)>=0 ? n : fallback; }
@@ -1069,7 +1070,7 @@ function laptopVerifiedFacts(L,compact){
   facts.push(["Memory / storage",[L.ram,L.ramType,L.ssd].filter(Boolean).join(" · ")]);
   var carry=[Number.isFinite(L.batteryWh)?L.batteryWh+"Wh":null,Number.isFinite(L.weight)?L.weight+"kg":null].filter(Boolean).join(" · ");
   facts.push(["Battery / weight",carry]);
-  if(!compact){facts.push(["Ports",L.ports]);facts.push(["Wireless",L.wifi]);facts.push(["Webcam",L.webcam]);facts.push(["Warranty",L.warranty]);}
+  if(!compact){facts.push(["Memory slots",Number.isFinite(L.ramSlots)?(L.ramSlots===1?"1 slot":L.ramSlots+" slots")+(L.ramSoldered?" plus soldered memory":""):L.ramSoldered===true?"None, the memory is soldered":""]);facts.push(["Graphics switch",L.graphicsSwitch]);facts.push(["Ports",L.ports]);facts.push(["Wireless",L.wifi]);facts.push(["Webcam",L.webcam]);facts.push(["Warranty",L.warranty]);}
   return facts.map(function(x){return verifiedFact(x[0],x[1]);}).join("");
 }
 /* §5 — advanced-filter definitions used both to evaluate the filter (laptopPassesFilters,
@@ -1087,7 +1088,6 @@ var LAPTOP_FILTER_DEFS=[
        know about was mislabelled rather than shown as-is. A lookup cannot fall through. */
     return {small:"13–14″ display",med:"15–16″ display",large:"17″+ display",aio:"24–25″ AIO"}[v]||v;
   }},
-  {id:"fltWeight",type:"select",def:"any",label:function(v){return "Under "+v+"kg";}},
   {id:"fltRam",type:"select",def:"any",label:function(v){return v+"GB+ RAM";}},
   {id:"fltGpuTier",type:"select",def:"any",label:function(v){return {dedicated:"Dedicated GPU",mainstream:"Mainstream gaming GPU",strong:"Strong gaming GPU",highend:"High-end gaming GPU"}[v]||v;}},
   {id:"fltGpu",type:"check",label:"Dedicated GPU (RTX/RX/Arc)"},
@@ -1098,7 +1098,7 @@ var LAPTOP_FILTER_DEFS=[
   {id:"fltUpRam",type:"check",label:"Upgradeable RAM"},
   {id:"fltUpSsd",type:"check",label:"Upgradeable SSD"},
   {id:"fltTB",type:"check",label:"USB4 / Thunderbolt"}
-];
+].concat(SPEC_FILTERS.map(function(f){return {id:f.id,type:"select",def:"any",label:function(v){return specLabel(f,v);}};}));
 function activeLaptopFilters(){
   return LAPTOP_FILTER_DEFS.map(function(f){
     var el=byId(f.id);if(!el)return null;
@@ -1154,99 +1154,6 @@ cmpSlots=laptopCompareSel.concat(["","","",""]).slice(0,4);fillCompare();switchT
     laptopCompareSel=[];renderCompareTray();
   });
 }
-function renderLaptopCard(L,badge){
-  var status=laptopPriceStatus(L),p=laptopBuyPrice(L),over=(p===null)?null:p-lbudget,warning=laptopValueWarning(L),valueBadge=warning?"":laptopValueBadge(L),up=laptopUpgradeability(L);
-  var labels=(LBEST[L.id]||[]).map(function(x){return "<span class='bestat'>"+esc(x)+"</span>";}).join("");
-  var cb=L.catalogueStatus||"CURRENT_2026",ct=cb==="CURRENT_2026"?"2026 CURRENT":cb==="CURRENT_2025"?"2025 CURRENT":cb==="VALUE_OLDER_MODEL"?"VALUE · OLDER MODEL":cb==="OUT_OF_STOCK"?"OUT OF STOCK":cb.replaceAll("_"," "),cc=cb.indexOf("CURRENT")===0?"current":cb==="VALUE_OLDER_MODEL"?"value":"oos",catalogueBadge="<span class='catalogue-badge "+cc+"'>"+esc(ct)+"</span>";
-  var storeCount=(L.offers||[]).filter(function(o){return offerTrust(o)==="TRUSTED";}).length;
-  /* rev 5 — the card carries a badge, not a paragraph. The full sentence ("read from the
-     listing, not confirmed on the product page…") still appears in the details modal and in
-     the data-sources box; repeating it on every card cost three lines and said the same
-     thing thirty times per screen. The badge keeps the DISTINCTION, which is the part that
-     matters — a store-verified price and a listing price are not the same claim. */
-  var evBadge=
-    status.kind==="VERIFIED" ? "<span class='ev-badge ev-ok' title='"+esc(status.detail)+"'>\u2713 Price checked "+esc(snapshotDateLabel(laptopPriceDate(L)))+"</span>" :
-    status.kind==="LISTING"  ? "<span class='ev-badge ev-listing' title='"+esc(status.detail)+"'>Not confirmed on the store page</span>" :
-    status.kind==="OPERATOR" ? "<span class='ev-badge ev-operator' title='"+esc(status.detail)+"'>Not confirmed on the store page</span>" :
-    (status.kind==="STALE"||status.kind==="CONFLICT") ? "<span class='ev-badge ev-stale' title='"+esc(status.detail)+"'>\u21BB "+esc(status.headline==="PRICE CONFLICT"?"Stores disagree":"Price may be stale")+"</span>" :
-    "";
-  var est=laptopPriceIsEst(L);
-  if(est&&status.kind==="VERIFIED")evBadge="<span class='ev-badge ev-listing'>Not confirmed on the store page</span>";
-  var priceBlock=status.kind==="VERIFIED"
-    ?"<span class='amt'>"+estMoney(status.price,est)+"</span>"+evBadge
-    /* rev 2 — a listing price is shown as a price, because one was genuinely observed and
-       dated, but under its own heading so nobody reads it as a product-page verification. */
-    :(status.kind==="LISTING"||status.kind==="OPERATOR")
-    ?"<span class='amt'>"+estMoney(status.price,est)+"</span>"+evBadge
-    /* rev 2 — STALE and CONFLICT both carry a real observed price and a headline that says
-       what is wrong with it. The card used to drop them into the "PRICE NOT VERIFIED" branch,
-       throwing away a price we genuinely hold and telling the buyer less than we know. That
-       never showed while every offer was fresh; it appeared the moment the snapshot aged. */
-    :(status.kind==="STALE"||status.kind==="CONFLICT")&&Number.isFinite(status.price)
-    ?"<span class='amt'>"+estMoney(status.price,est)+"</span>"+evBadge
-    :status.kind==="REFERENCE"&&Number.isFinite(status.price)
-    ?"<span class='amt'>"+estMoney(status.price,est)+"</span><span class='ev-badge ev-stale'>"+(L.offers.some(function(o){return o.p===status.price&&o.inStock===false;})?"Sold out":"Stock not confirmed")+"</span><span class='conf-note'>"+esc(status.detail)+"</span>"
-    :(status.kind==="RECHECK"||status.kind==="INDICATIVE")&&Number.isFinite(status.price)
-    ?"<span class='amt'>"+estMoney(status.price,true)+"</span><span class='conf-note'>"+esc(status.detail)+"</span>"
-    :"<span class='amt none'>No confirmed price</span><span class='conf-note'>"+esc(status.detail)+"</span>";
-  /* §6/§10 — "why it fits" is up to 2 published strengths; "trade-off" is exactly one
-     published downside. Both come straight from the exact-model record, never invented. */
-  var fits=(L.strengths||[]).slice(0,2),tradeoff=(L.downsides||[])[0],recordIssues=laptopRecordIssues(L);
-  /* One line each, clipped, with the full sentence on hover and in the modal. Two
-     multi-line boxes made every card a different height and the grid rows ragged. */
-  var fitBlock=
-    (fits.length?"<p class='fit-line' title='"+esc(fits.join(" \u00B7 "))+"'><b>Fits</b> "+esc(fits[0])+"</p>":"")+
-    (tradeoff?"<p class='fit-line trade' title='"+esc(tradeoff)+"'><b>Trade-off</b> "+esc(tradeoff)+"</p>":"");
-  var best=(typeof buyLinksFor==="function"?buyLinksFor(L):[]).filter(function(x){return x.buyable&&x.url;})[0];
-  var inCompare=(typeof laptopCompareSel!=="undefined"&&laptopCompareSel.indexOf(L.id)>=0);
-  /* The buy button names the retailer it actually goes to. 103 records are sourced from
-     Apple / MD Computers / PrimeABGB rather than Flipkart, and sending someone to an Apple
-     Store page under a "View on Flipkart" label is the kind of small lie that costs trust. */
-  /* Retailer names in the feed carry boilerplate suffixes — "ASUS India Store",
-     "Apple Store Online" — which wrapped the CTA onto two lines in a three-up grid.
-     Trimming the suffix leaves the part that identifies the shop. */
-  var buyRetailer=((best&&best.offer&&best.offer.retailer)||"Flipkart")
-    .replace(/\s+Online$/i,"").replace(/(\s+(Store|India))+$/i,"").trim()||"Flipkart";
-  var actions="<div class='lcard-actions'>"+
-    "<button type='button' class='lca-details' data-laptop='"+esc(L.id)+"'>View details</button>"+
-    "<button type='button' class='lca-compare"+(inCompare?" active":"")+"' data-compare='"+esc(L.id)+"' aria-pressed='"+(inCompare?"true":"false")+"'>"+(inCompare?"✓ Compare":"+ Compare")+"</button>"+
-    /* rev 2 — the CTA never renders as nothing. With a live product link it goes
-       straight there; without one it falls back to a retailer search for this exact
-       model, labelled so nobody thinks they are clicking a confirmed price. */
-    (best
-      ? "<a class='buy-btn' href='"+esc(buildAffiliateUrl(best.url))+"' target='_blank' rel='"+BUY_REL+"'>View at "+esc(buyRetailer)+" ↗</a>"
-      : (normalizeExternalUrl(L.specSource)
-          ? "<a class='buy-btn fallback' href='"+esc(buildAffiliateUrl(normalizeExternalUrl(L.specSource)))+"' target='_blank' rel='"+BUY_REL+"'>View source ↗</a>"
-          : retailerSearchUrl(L)
-          ? "<a class='buy-btn fallback' href='"+esc(retailerSearchUrl(L))+"' target='_blank' rel='"+BUY_REL+"'>Search retailer ↗</a>"
-          : ""))+
-    "</div>";
-  /* Inline upgradeability meter. The old four-line box repeated the same sentence on
-     roughly every card because almost no listing publishes RAM/SSD serviceability, so it
-     carried no information while taking the most vertical space on the card. Five glyphs
-     say the same thing; the sentence still lives in the details modal for the few records
-     that do have upgrade points. */
-  var upgradeMeter=up.parts.length?"<p class='upgrade-meter'>You can upgrade: <span class='meter-num'>"+esc(up.parts.join(", "))+"</span></p>":"";
-
-  return "<article class='lcard"+(badge==="TOP PICK"?" best":badge==="STRETCH"?" stretch":"")+"'>"+
-    "<div class='rank'><span>"+esc(L.brand)+" · "+esc(L.family||"")+"</span>"+(badge?"<span>"+esc(badge)+(badge==="STRETCH"&&over>0?" · "+fmt(over)+" over budget":"")+"</span>":"")+"</div>"+
-    (labels?"<div class='bestat-row'>"+labels+"</div>":"")+
-    "<h4 class='lcard-title'>"+esc(L.modelName)+"</h4>"+
-    /* Price is the first thing under the title now: it is the single figure every visitor
-       is scanning for, and it used to sit below four blocks of prose at the card foot. */
-    "<div class='lcard-price'>"+priceBlock+"</div>"+
-    "<div class='lcard-meta'>"+(laptopModelNo(L)?"<span class='pn'>Model: "+esc(laptopModelNo(L))+"</span>":"")+catalogueBadge+"</div>"+
-    (recordIssues.length?"<p class='record-note'>"+esc(recordIssues.join(" · "))+". Excluded from purchase recommendations.</p>":"")+
-    "<ul class='mini-list specs'>"+laptopVerifiedFacts(L,true)+"</ul>"+
-    (evBadge.indexOf(esc(snapshotDateLabel(laptopPriceDate(L))))<0&&laptopCheckedDate(L)?"<p class='card-date'>Checked "+esc(snapshotDateLabel(laptopCheckedDate(L)))+"</p>":"")+
-    upgradeMeter+
-    fitBlock+
-    laptopBenchLine(L)+
-    (warning?"<p class='value-warning'>"+esc(warning)+"</p>":"")+
-    (valueBadge?"<p class='value-badge'>"+esc(valueBadge)+"</p>":"")+
-    sourceBox(L)+actions+"</article>";
-}
-
 /* §16 — labels are computed against the CURRENT filtered shortlist only, never claimed
    as market-wide superlatives, and only awarded when the underlying value is known. */
 function bestAtLabels(list){
@@ -1256,8 +1163,8 @@ function bestAtLabels(list){
     if(known.length<2||known[0].value===known[1].value)return;
     (labels[known[0].id]=labels[known[0].id]||[]).push(label);
   }
-  award("LOWEST OBSERVED PRICE IN THIS LIST",function(L){return laptopBuyPrice(L);});
-  award("LIGHTEST RECORDED IN THIS LIST",function(L){return L.weight;});
+  award("Lowest price in this list",function(L){return laptopBuyPrice(L);});
+  award("Lightest in this list",function(L){return L.weight;});
   return labels;
 }
 var LBEST={};
@@ -1427,7 +1334,7 @@ function activeLaptopFilterDiagnosis(){
   var el=function(id){return document.getElementById(id);};
   var saved={luc:luc,lsize:lsize,lbudgetAll:lbudgetAll,lbudgetRange:lbudgetRange,
              lbudget:lbudget,searchQuery:searchQuery};
-  var ctrls=["fltBrand","fltOS","fltRam","fltWeight","fltGpuTier","fltSize","fltOtherBrands"];
+  var ctrls=["fltBrand","fltOS","fltRam","fltGpuTier","fltSize","fltOtherBrands"].concat(SPEC_FILTERS.map(function(f){return f.id;}));
   var checks=["fltGpu","fltOled","flt120","fltTouch","flt2in1","fltUpRam","fltUpSsd","fltTB"];
   var savedVals={},savedChecks={};
   ctrls.forEach(function(id){var e=el(id);if(e)savedVals[id]=e.value;});
@@ -1458,7 +1365,7 @@ function activeLaptopFilterDiagnosis(){
   if(luc==="2in1")             probe("2-in-1 hardware",function(){luc="all";},function(){luc=saved.luc;});
   ctrls.forEach(function(id){
     var e=el(id); if(!e||!savedVals[id]||savedVals[id]==="any")return;
-    probe(FILTER_LABEL[id]||id,function(){e.value="any";},function(){e.value=savedVals[id];});
+    probe(FILTER_LABEL[id]||(SPEC_FILTERS.filter(function(f){return f.id===id;})[0]||{name:id}).name,function(){e.value="any";},function(){e.value=savedVals[id];});
   });
   checks.forEach(function(id){
     var e=el(id); if(!e||!savedChecks[id])return;
@@ -1512,7 +1419,8 @@ function renderNoMatches(container){
 var laptopVisibleLimit=30;
 function renderLaptops(showMore){
   if(showMore!==true)laptopVisibleLimit=30;
-  if(!BRAND_BAR_BUILT)renderBrandBar();
+  if(!READY.laptops){byId("lresults").innerHTML="<div class='load-cards' role='status'><span class='sr-only'>Loading laptops</span>"+"<div class='load-card' aria-hidden='true'></div>".repeat(6)+"</div>";needLaptops();return;}
+  if(!BRAND_BAR_BUILT)renderBrandBar();fillSpecFilters();needHistory().catch(function(){});
   var band=laptopPriceBand(lbudget);
   byId("lbudget").value=String(lbudget);byId("lbudgetOut").textContent=fmt(lbudget);
   byId("lbudget").setAttribute("aria-valuetext",fmt(lbudget));
@@ -1520,6 +1428,7 @@ function renderLaptops(showMore){
   syncSizeChips();   /* before filtering: it drops a restored size bucket that has no laptops */
   var g=laptopFinderGrouped(lbudget,LAPTOPS,luc,lpri,effectiveLaptopSort());band=g.band;
   LBEST=laptopEvidenceMode()==="catalogue"?{}:bestAtLabels(g.inBudget);
+  var unknown=0;if(SPEC_FILTERS.some(specValue)&&!SPEC_LOOSE){SPEC_LOOSE=true;unknown=laptopFinderGrouped(lbudget,LAPTOPS,luc,lpri,effectiveLaptopSort()).inBudget.length-g.inBudget.length;SPEC_LOOSE=false;}
   var top=g.inBudget.slice(0,3),other=g.inBudget.slice(3,laptopVisibleLimit),html="";
   var catStatusEl=byId("laptopCatalogueStatus");
   if(catStatusEl){
@@ -1543,6 +1452,7 @@ function renderLaptops(showMore){
   }
   syncSizeChips(); syncBudgetPills(); syncUseChips();
   renderLaptopFilterChips();
+  var on=activeLaptopFilters().length+(luc!=="all"?1:0)+(lsize!=="all"?1:0)+(lbudgetAll?0:1),ft=byId("filterToggle");if(ft)ft.lastChild.textContent=on?" ("+on+" on)":"";
   /* Announced to assistive tech on every filter/sort/brand change. Deliberately short and
      atomic: what is being shown, how many, and under which brand — nothing else. */
   var statusEl=byId("lresultsStatus");
@@ -1553,9 +1463,9 @@ function renderLaptops(showMore){
       (laptopEvidenceMode()==="catalogue"?" · Laptops without a price appear only with All Budgets.":" · Check stock at the store before you buy.");
   }
   /* The band + count line moved into the merged status banner above. */
-  function section(title,list,badge){if(!list.length)return "";return "<div class='lsection-title'>"+title+"</div><div class='lgrid'>"+list.map(function(L){return renderLaptopCard(L,badge||"");}).join("")+"</div>";}
+  function section(title,list,badge){if(!list.length)return "";return "<h3 class='lsection-title'>"+title+"</h3><div class='lgrid'>"+list.map(function(L){return renderLaptopCard(L,badge||"");}).join("")+"</div>";}
   var ranked=laptopEvidenceMode()!=="catalogue"&&["best_fit","best_overall","best_value"].indexOf(effectiveLaptopSort())>=0;
-  html+=section(ranked?"YOUR SHORTLIST":"MATCHING CONFIGURATIONS",top,ranked?"SHORTLIST":"")+section("MORE MATCHES",other,"");
+  html+=ranked?section("Your shortlist",g.inBudget.slice(0,4),"SHORTLIST")+section("More matches",g.inBudget.slice(4,laptopVisibleLimit),""):section("Matching laptops",g.inBudget.slice(0,laptopVisibleLimit),"");
   if(!g.inBudget.length){
     renderNoMatches(byId("lresults"));
   }else{
@@ -1581,8 +1491,9 @@ function renderLaptops(showMore){
     g.inBudget.length+" option"+(g.inBudget.length===1?"":"s")+
     /* Laptop prices carry their own date (10 Sep) -- this used to print the component
        snapshot date (3 Sep), which is a different section of the data. */
-    " <span class='sb-sep'>·</span> Each card shows when its price was checked"+
-    cheaperBit+"</p>";
+    cheaperBit+"</p>"+(VALUE_USES[effectiveLaptopSort()]?"<p class='sort-say'>"+evTag(VALUE_USES[effectiveLaptopSort()].ev)+" "+esc(VALUE_USES[effectiveLaptopSort()].say)+"</p>":"")+
+    (unknown>0||SPEC_LOOSE&&SPEC_FILTERS.some(specValue)?"<p class='sort-say'>"+(SPEC_LOOSE?"Laptops that don't publish what you filtered on are included. Check with the seller.":"<b>"+unknown.toLocaleString("en-IN")+" more</b> could match, but their maker or store doesn't publish what you filtered on.")+" <button type='button' class='bm-link' id='specLoose'>"+(SPEC_LOOSE?"Hide them":"Show them too")+"</button></p>":"");
+  var loose=byId("specLoose");if(loose)loose.addEventListener("click",function(){SPEC_LOOSE=!SPEC_LOOSE;renderLaptops();var n=byId("specLoose");if(n)n.focus({preventScroll:true});});
   byId("stepupContainer").innerHTML=banner;
   document.querySelectorAll("[data-luc]").forEach(function(b){b.setAttribute("aria-pressed",(luc.indexOf(b.dataset.luc)>=0).toString());});
   var activeScreenSize=lpri.indexOf("size14")>=0?"size14":lpri.indexOf("size16")>=0?"size16":null;
@@ -1595,8 +1506,11 @@ function renderLaptops(showMore){
 }
 var lastModalTrigger=null,lastModalLaptopId=null;
 function openLaptop(id){
-  lastModalTrigger=document.activeElement;lastModalLaptopId=id;
-  var L=LAPTOPS.find(function(x){return x.id===id;});if(!L)return;var mstatus=laptopPriceStatus(L),conf=confOf(L),p=laptopBuyPrice(L),priced=LAPTOPS.filter(function(x){return laptopBuyPrice(x)!==null&&x.id!==L.id;});
+  if(!byId("laptopModal").classList.contains("open"))lastModalTrigger=document.activeElement;lastModalLaptopId=id;
+  var L=LAPTOPS.find(function(x){return x.id===id;});if(!L)return;
+  if(!detailsReady)needDetails().then(function(){if(lastModalLaptopId===id&&byId("laptopModal").classList.contains("open"))openLaptop(id);}).catch(function(){});
+  if(!HISTORY)needHistory().then(function(){var h=byId("modalTrail");if(h&&lastModalLaptopId===id)h.innerHTML=trailChart("laptops",id);}).catch(function(){});
+  var mstatus=laptopPriceStatus(L),conf=confOf(L),p=laptopBuyPrice(L),priced=LAPTOPS.filter(function(x){return laptopBuyPrice(x)!==null&&x.id!==L.id;});
   /* Sorted by priceOf() while filtered by laptopBuyPrice() -- two different prices -- and
      with no minimum saving, so the "cheaper alternative" was routinely a weaker machine
      that saved a few hundred rupees. Same price throughout now, and the same ₹5,000
@@ -1624,24 +1538,22 @@ function openLaptop(id){
     return "<li>"+head+"<br><span class='fineprint'>Not shown as a buy link: "+esc(why.join("; ")||"unverified")+"</span></li>";
   }).join("")||"<li>No price today</li>";
   var best=links.filter(function(x){return x.buyable&&x.url;})[0];
-  var buyAction=best
-    ? "<p><a class='btn' href='"+esc(buildAffiliateUrl(best.url))+"' target='_blank' rel='"+BUY_REL+"'>View best current store \u2192</a></p>"
-    : "<p class='fineprint'><b>NO VERIFIED BUY LINK.</b> The recorded price, stock or link evidence does not meet the purchase-offer checks. Review the observations above and confirm the exact SKU with the retailer.</p>";
   var up=laptopUpgradeability(L);
-  byId("modalContent").innerHTML="<div class='eyebrow'>"+esc(L.brand)+" · exact configuration</div><h2 id='modalTitle'>"+esc(L.modelName)+"</h2>"+(laptopModelNo(L)?"<div class='pn'>Model number: "+esc(laptopModelNo(L))+"</div>":"")+"<div class='modal-grid'><div><h4>Published specifications</h4><ul class='mini-list'>"+laptopVerifiedFacts(L,false)+"</ul><div class='upgrade-score'><b>UPGRADES</b><span>"+esc(up.summary)+"</span></div><p class='verified-facts-note'>Only facts published for this exact configuration are shown. Fields absent from the manufacturer page are omitted.</p>"+benchModal(L)+"<h4>Prices</h4><ul class='mini-list'>"+offers+"</ul>"+buyAction+"</div><div><h4>Strengths</h4><div class='side-note'>"+(L.strengths||[]).map(function(x){return "• "+esc(x);}).join("<br>")+"</div><h4>Downsides</h4><div class='mistake'>"+(L.downsides||[]).map(function(x){return "• "+esc(x);}).join("<br>")+"</div><h4>Who should buy it</h4><p>"+esc(uses)+".</p><h4>Who should skip it</h4><p>Skip it if this trade-off matters: "+esc(skip)+".</p><div class='priceblk'><span class='amt'>"+estMoney(mstatus.price,laptopPriceIsEst(L))+"</span>"+
-      "<span class='conf-line'>"+esc(mstatus.headline)+"</span>"+
-      "<span class='conf-note'>"+esc(mstatus.detail)+"</span>"+
-      "<details class='srcbox'><summary>What does this mean?</summary><dl>"+
-        "<dt>Price verified at 1 store</dt><dd>Confirmed on one exact-SKU product page.</dd>"+
-        "<dt>Price verified at 2+ stores</dt><dd>Confirmed across multiple exact-SKU pages that agree.</dd>"+
-        "<dt>est. ₹</dt><dd>We could not confirm this price on the store's own page for this laptop. Check it before you buy.</dd>"+
-        "<dt>Price not verified</dt><dd>BuildKit has no trustworthy live purchase price for this configuration.</dd>"+
-      "</dl></details></div><div class='stepup-box'><b>Cheaper alternative:</b> "+(cheaper?esc(laptopFullName(cheaper))+" saves "+estMoney(p-laptopBuyPrice(cheaper),laptopPriceIsEst(L)||laptopPriceIsEst(cheaper))+".":"Nothing cheaper in our list comes close to it in speed and memory.")+"</div><div class='stepup-box'><b>Better option for more:</b> "+(better?esc(laptopFullName(better))+" costs "+estMoney(laptopBuyPrice(better)-p,laptopPriceIsEst(L)||laptopPriceIsEst(better))+" more.":"No assessed upgrade is established within ₹25,000.")+"</div></div></div>";
+  var ps=priceState(L),two=nameParts(L),shown=best?"<a class='btn' href='"+esc(buildAffiliateUrl(best.url))+"' target='_blank' rel='"+BUY_REL+"'>View at "+esc(storeName(best.offer))+" \u2197</a>":"";
+  byId("modalContent").innerHTML="<div class='modal-top'><div class='lc-pic'>"+laptopPicture(L)+"</div><div class='modal-id'><h2 id='modalTitle'>"+esc(two[0])+"</h2><p class='lc-config'>"+esc(two[1])+"</p>"+(laptopModelNo(L)?"<p class='pn'>Model number: "+esc(laptopModelNo(L))+"</p>":"")+
+      "<div class='lcard-price'><span class='amt'>"+(ps.price===null?"No price today":estMoney(ps.price,ps.est))+"</span>"+stateChip(ps)+"<span class='ps-note'>"+esc(ps.note)+"</span></div>"+
+      "<div class='modal-acts'>"+shown+watchButton("laptop",L.id,laptopFullName(L))+"<button type='button' class='lca-compare"+(laptopCompareSel.indexOf(L.id)>=0?" active":"")+"' data-compare-one='"+esc(L.id)+"' aria-pressed='"+(laptopCompareSel.indexOf(L.id)>=0)+"'>"+(laptopCompareSel.indexOf(L.id)>=0?"✓ Compare":"+ Compare")+"</button></div>"+
+      (shown?"":"<p class='fineprint'>No store link here: the price, the stock or the exact model could not be confirmed.</p>")+"</div></div>"+
+    "<div class='modal-grid'><div><h3>Specifications</h3><ul class='mini-list specs'>"+laptopVerifiedFacts(L,false)+"</ul><p class='verified-facts-note'>Only facts published for this configuration are listed. Upgrades: "+esc(up.summary)+"</p>"+benchModal(L)+"</div>"+
+    "<div><h3>Price history</h3><div id='modalTrail'>"+(HISTORY?trailChart("laptops",L.id):"<p class='fineprint'>Loading readings.</p>")+"</div><h4>Stores we checked</h4><ul class='mini-list'>"+offers+"</ul>"+
+      "<details class='bm-method'><summary>What the price labels mean</summary>"+PRICE_STATES+"</details>"+
+      "<h3>Is it right for you?</h3><h4>Good for</h4><ul class='mini-list'>"+(L.strengths||[]).map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul><h4>Trade-offs</h4><ul class='mini-list trade-list'>"+(L.downsides||[]).map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul><p><b>Suits:</b> "+esc(uses)+".</p><p><b>Skip it if</b> this matters to you: "+esc(skip)+".</p>"+
+      "<div class='stepup-box'><b>Cheaper alternative:</b> "+(cheaper?esc(laptopFullName(cheaper))+" saves "+estMoney(p-laptopBuyPrice(cheaper),laptopPriceIsEst(L)||laptopPriceIsEst(cheaper))+". <button type='button' class='bm-link' data-open-laptop='"+esc(cheaper.id)+"'>Open it</button>":"Nothing cheaper in our list comes close to it in speed and memory.")+"</div><div class='stepup-box'><b>Better option for more:</b> "+(better?esc(laptopFullName(better))+" costs "+estMoney(laptopBuyPrice(better)-p,laptopPriceIsEst(L)||laptopPriceIsEst(better))+" more. <button type='button' class='bm-link' data-open-laptop='"+esc(better.id)+"'>Open it</button>":"No assessed upgrade is established within ₹25,000.")+"</div>"+sourceBox(L)+"</div></div>";
   byId("laptopModal").classList.add("open");
   byId("laptopModal").setAttribute("aria-hidden","false");
   ["main","footer","header.site"].forEach(function(sel){var x=document.querySelector(sel);if(x&&!x.contains(byId("laptopModal")))x.setAttribute("inert","");});
   document.body.style.overflow="hidden";
-  var cb=byId("modalCloseBtn");if(cb)cb.focus();
+  var cb=byId("modalCloseBtn");if(cb&&!byId("laptopModal").contains(document.activeElement))cb.focus();
 }
 
 var QUIZ=[
@@ -1857,10 +1769,6 @@ function bind(){
     var name=button.dataset.lesson;
     document.querySelectorAll(".lesson-panel").forEach(function(panel){panel.hidden=panel.id!=="lesson-"+name;});
   });
-  bindHomeTabs("[data-workspace]",function(button){
-    var laptop=button.dataset.workspace==="laptop";
-    byId("homeDesktopWorkspace").hidden=laptop;byId("homeLaptopWorkspace").hidden=!laptop;
-  });
   byId("laptopEvidence").addEventListener("change",function(){
     var mode=laptopEvidenceMode();
     byId("evidenceHelp").textContent=mode==="catalogue"?"Laptops without a price appear when the budget is set to All Budgets.":mode==="verified"?"Leaves out prices that come from Flipkart's laptop list.":"Prices can change after the date shown.";
@@ -1879,7 +1787,7 @@ window.addEventListener("scroll",updateGuideProgress,{passive:true});
        manual change can wrongly treat that fresh, non-owned part as a hard-held owned constraint. */
     manual={};lockedMap={};ownedMap={};BK_ESTIMATE_POOL=false;clearRepairState();renderDesktop();});});document.querySelectorAll("[data-res]").forEach(function(b){b.addEventListener("click",function(){res=+b.dataset.res;manual={};lockedMap={};ownedMap={};BK_ESTIMATE_POOL=false;clearRepairState();renderDesktop();});});document.querySelectorAll("[data-aside]").forEach(function(b){b.addEventListener("change",function(){aside[b.dataset.aside]=b.value;aside=safeAside(aside);renderDesktop();});});byId("goals").addEventListener("click",function(e){var b=e.target.closest("[data-goal]");if(!b)return;goal=b.dataset.goal;renderDesktop();var again=document.querySelector("[data-goal='"+goal+"']");if(again)again.focus({preventScroll:true});});byId("wifiReq").addEventListener("change",function(e){wifiReq=e.target.checked;renderDesktop();});byId("windowsReq").addEventListener("change",function(e){includeWindows=e.target.checked;renderDesktop();});
   var repairNoteEl=byId("repairNote");if(repairNoteEl)repairNoteEl.addEventListener("click",function(e){var btn=e.target.closest("[data-repair-unlock]");if(!btn)return;btn.dataset.repairUnlock.split(",").forEach(function(s){if(lockedMap[s]){lockedMap[s]=false;if(!ownedMap[s])delete manual[s];}});resolveManualSelectionChange(btn.dataset.repairRetrySlot,+btn.dataset.repairRetryIndex);});
-  byId("saveBuildBtn").addEventListener("click",function(){persist();byId("saveBuildBtn").textContent="Saved";setTimeout(function(){byId("saveBuildBtn").textContent="Save";},1200);});byId("resetBuildBtn").addEventListener("click",function(){budget=100000;uc="aaa";res=1080;goal="balanced";aside=safeAside();includeWindows=false;wifiReq=false;manual={};lockedMap={};ownedMap={};BK_ESTIMATE_POOL=false;clearRepairState();
+  byId("saveBuildBtn").addEventListener("click",function(){persist();saveBuild();bkSay("Build saved. It is on the Prices page.");byId("saveBuildBtn").textContent="Saved";setTimeout(function(){byId("saveBuildBtn").textContent="Save";},1200);});byId("resetBuildBtn").addEventListener("click",function(){budget=100000;uc="aaa";res=1080;goal="balanced";aside=safeAside();includeWindows=false;wifiReq=false;manual={};lockedMap={};ownedMap={};BK_ESTIMATE_POOL=false;clearRepairState();
     /* Storage can be blocked (privacy settings); a throw here used to abandon the reset
        half-way with the old build still on screen. persist() already guards the same way. */
     try{localStorage.removeItem("buildkit_state");}catch(ignore){}
@@ -2077,14 +1985,7 @@ function derivePrices(){
   });});
   return counts;
 }
-function renderCataloguePulse(){
-  var el=byId("cataloguePulse");if(!el)return;
-  var priced=LAPTOPS.filter(function(L){return laptopBuyPrice(L)!==null;}).length;
-  var brands=new Set(LAPTOPS.map(function(L){return L.brand;})).size;
-  el.innerHTML="<span><b>"+LAPTOPS.length+"</b> catalogue records</span><span><b>"+brands+"</b> brands on record</span><span><b>"+priced+"</b> with observed store prices</span><span class='pulse-note'>Independent shortlist · Dated prices · Check before buying</span>";
-}
 function buildIndexes(){
-  renderCataloguePulse();
   IDX={componentsById:{},laptopsById:{},byCategory:{},priceById:{}};
   Object.keys(CAT).forEach(function(k){IDX.byCategory[k]=CAT[k];CAT[k].forEach(function(it,i){IDX.componentsById[it.id]={item:it,cat:k,i:i};});});
   LAPTOPS.forEach(function(L,i){IDX.laptopsById[L.id]={item:L,i:i};});
@@ -2145,43 +2046,6 @@ function hydratePrices(){
     checkedFields:o.checkedFields||null, downgradeReason:o.downgradeReason||null
   };});});
 }
-function renderHomeLive(){
-  byId("homeBudget").value=homeBudget;byId("homeBudgetOut").textContent=fmt(homeBudget);document.querySelectorAll("[data-home-uc]").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.homeUc===homeUc).toString());});document.querySelectorAll("[data-home-res]").forEach(function(b){b.setAttribute("aria-pressed",(+b.dataset.homeRes===homeRes).toString());});
-  var s=optimizeDesktop(homeBudget,homeUc,homeRes,{},{},{},CAT,0,false);
-  if(!s){
-    /* §36 — no compatible verified build at this budget: say so instead of dereferencing null. */
-    byId("homeBuildPreview").innerHTML="<div class='home-preview-title'>No complete verified build at "+fmt(homeBudget)+"</div>"+
-      "<div class='home-preview-why'>The recorded offers do not support a complete configuration for this selection. Try another workload or inspect the available parts in the full builder. A larger budget may not resolve a missing compatible part.</div>";
-    return;
-  }
-  var total=buildCost(s,{},CAT,0),cpu=CAT.cpu[s.cpu]||{n:"\u2014"},gpu=CAT.gpu[s.gpu]||{n:"\u2014"},ram=CAT.ram[s.ram]||{n:"\u2014"},ssd=CAT.ssd[s.ssd]||{n:"\u2014"};
-  var remaining=homeBudget-total;
-  var gpuShare=gpu.price&&total?gpu.price/total:0,cpuShare=cpu.price&&total?cpu.price/total:0;
-  /* §4 — a plain-language status, never an invented score out of 100. */
-  var integrated=gpu.includedWithCpu===true;
-  var status=integrated?"Ready for a graphics card":Math.round(gpuShare*100)+"% of the money is in graphics";
-  var o=gameOutlook(cpu,gpu,ram,homeUc==="creator"?homeRes:homeRes),why=integrated?"The graphics are built into the processor. Good for everyday work and light games. Add a graphics card later for new AAA games.":homeUc==="esports"?s.__why.parts.cpu||"":"New games at "+(homeRes===2160?"4K":homeRes+"p")+": "+o[1];
-  var checks=compatChecks(s,CAT,false);
-  var n=compatCount(checks),compat=n.fail?"Parts clash":n.verify?n.verify+(n.verify===1?" detail":" details")+" to check":"All parts confirmed";
-  byId("homeBuildPreview").innerHTML="<div class='home-preview-title'>Your "+fmt(homeBudget)+" build \u00B7 "+(homeRes===2160?"4K":homeRes+"p")+" \u00B7 "+(homeUc==="creator"?"Gaming + editing":homeUc==="esports"?"Esports":"AAA gaming")+"</div>"+
-    "<div class='home-preview-cell'><div class='k'>CPU</div><div class='v'>"+esc(cpu.n)+"</div></div>"+
-    "<div class='home-preview-cell'><div class='k'>GPU</div><div class='v'>"+esc(gpu.n)+"</div></div>"+
-    "<div class='home-preview-cell'><div class='k'>Memory</div><div class='v'>"+esc(ram.n)+"</div></div>"+
-    "<div class='home-preview-cell'><div class='k'>Storage</div><div class='v'>"+esc(ssd.n)+"</div></div>"+
-    "<div class='home-preview-cell'><div class='k'>Total</div><div class='v'>"+money(total)+"</div></div>"+
-    "<div class='home-preview-cell'><div class='k'>"+(remaining<0?"Over budget":"Remaining")+"</div><div class='v'>"+money(Math.abs(remaining))+"</div></div>"+
-    "<div class='home-preview-why'>"+esc(why)+
-      "<span class='home-tags'><span class='home-tag'>"+status+"</span><span class='home-tag'>"+compat+"</span></span></div>";
-  if(window.bkHomeBuild)window.bkHomeBuild();
-  persist();
-}
-function renderHomeFeatured(){
-  var shelf=byId("homeLaptopShelf");if(!shelf)return;
-  var sourced=LAPTOPS.filter(function(L){return L.specCheckedAt&&L.exact===true&&L.generationStatus!=="LEGACY"&&L.ramGB>=16&&!laptopRecordIssues(L).length;}).slice().sort(function(a,b){return laptopCheckedDate(b).localeCompare(laptopCheckedDate(a))||(laptopPriceStatus(a).price||Infinity)-(laptopPriceStatus(b).price||Infinity);});
-  var seen={},choices=sourced.filter(function(L){if(seen[L.brand])return false;seen[L.brand]=true;return true;}).slice(0,3);
-  shelf.innerHTML=choices.map(function(L){var status=laptopPriceStatus(L),buy=laptopBuyPrice(L);return "<article class='home-laptop-card'><div class='shelf-brand'>"+esc(L.brand)+"<span>"+esc(L.family||"Laptop")+"</span></div><h4>"+esc(L.modelName)+"</h4><div class='shelf-price'>"+estMoney(status.price,laptopPriceIsEst(L))+"</div><p class='shelf-evidence'>"+(buy===null?"Reference only · stock not confirmed":"Observed store price · confirm checkout")+"</p><p class='shelf-tradeoff'><b>Check:</b> "+esc((L.downsides||[])[0]||"Confirm the exact configuration before purchase.")+"</p><dl><div><dt>Model</dt><dd>"+esc(L.pn)+"</dd></div><div><dt>Memory / SSD</dt><dd>"+esc(L.ram)+" · "+esc(L.ssd)+"</dd></div><div><dt>Source recorded</dt><dd>"+esc(snapshotDateLabel(L.specCheckedAt))+"</dd></div></dl><button type='button' class='text-link' data-home-laptop='"+esc(L.id)+"'>Understand this configuration →</button></article>";}).join("")||"<p>Open the laptop finder to explore the recorded configurations.</p>";
-  shelf.querySelectorAll("[data-home-laptop]").forEach(function(button){button.addEventListener("click",function(){openLaptop(button.dataset.homeLaptop);});});
-}
 /* §86/§104 — desktop quick-budget bar. Ends with ₹5L+ / ₹10L+ (the flagship tier); no
    ₹6L/₹7L/₹8L/₹9L buttons. ₹10L+ sets the budget to DESKTOP_BUDGET_MAX (₹10,00,000) --
    the "+" is a tier label, not a promise of unlimited spend: the optimizer still never
@@ -2193,7 +2057,7 @@ function dbudgetLabel(v){
   return shortBudget(v);
 }
 function renderQuickLinks(){
-  var db=[30000,40000,50000,60000,70000,80000,100000,125000,150000,200000,250000,300000,400000,500000,DESKTOP_BUDGET_MAX];
+  var db=[60000,75000,100000,150000,200000,300000,500000,DESKTOP_BUDGET_MAX];
   byId("qbudgets").innerHTML=db.map(function(v){return "<button class='qb' type='button' data-dbudget='"+v+"'>"+dbudgetLabel(v)+"</button>";}).join("");
   document.querySelectorAll("[data-dbudget]").forEach(function(b){b.addEventListener("click",function(){homeBudget=+b.dataset.dbudget;renderHomeLive();byId("homeBudget").focus();});});
   var lb=[["25-50","₹25K–₹50K"],["50-100","₹50K–₹1L"],["100-150","₹1L–₹1.5L"],["150-200","₹1.5L–₹2L"],["200-300","₹2L–₹3L"],["300-500","₹3L–₹5L"],["500-plus","₹5L+"]];
@@ -2440,7 +2304,7 @@ function init(){
   bkFile("parts").then(function(file){
     try{
       bkApplyParts(file);
-      resolveRestoredManual();validateRestoredDesktopBuild();bind();bindTabKeys();renderQuickLinks();renderHomeLive();
+      resolveRestoredManual();validateRestoredDesktopBuild();byId("specFilters").innerHTML=specFilterMarkup();byId("filterToggle").addEventListener("click",function(){var o=this.getAttribute("aria-expanded")!=="true";this.setAttribute("aria-expanded",String(o));byId("filterBody").classList.toggle("open",o);});bind();bindHome();bindTabKeys();renderQuickLinks();renderHomeLive();renderHome();
       renderDesktop();renderDesktopRepairNote();renderLaptops();renderQuiz();fillCompare();renderGuidePicks();initSearch();initDataPanel();syncBudgetRangeLabels();startAutoRefresh();
       routeFromHash();renderFreshBand();hideLoadingScreen(false);
       /* The rest can wait for a quiet moment, unless this visit started somewhere that needs it. */
@@ -2473,7 +2337,7 @@ function needLaptops(){
   if(laptopWait)return laptopWait;
   return laptopWait=Promise.all([bkFile("laptops"),bkFile("scores")]).then(function(x){
     bkApplyLaptops(x[0],x[1]);
-    dirty.laptop=dirty.compare=true;renderHomeFeatured();renderFreshBand();
+    dirty.laptop=dirty.compare=true;renderFreshBand();
     if(currentTab==="laptop"){renderLaptops();dirty.laptop=false;}
     fillCompare();dirty.compare=false;if(currentTab==="benchmarks")renderBenchmarks();
     /* A shared comparison or test link could not open until now. */
@@ -2482,12 +2346,13 @@ function needLaptops(){
   }).catch(function(err){laptopWait=null;bkLog.error(err);if(currentTab!=="home"&&currentTab!=="build"&&currentTab!=="guide")bkLoadError("BuildKit could not load "+((err&&err.__bkFile)||"the laptop list")+".","Check your connection, then try again.");throw err;});
 }
 /* Notes and evidence for the detail view. They join the records already on the page. */
-var detailsWait=null;
+var detailsWait=null,detailsReady=false;
 function needDetails(){
   if(detailsWait)return detailsWait;
   return detailsWait=bkFile("details").then(bkApplyDetails).catch(function(err){detailsWait=null;throw err;});
 }
 function bkApplyDetails(file){
+  detailsReady=true;
   LAPTOPS.forEach(function(L){
     var more=file[L.id];if(!more)return;
     Object.keys(more).forEach(function(k){if(k!=="notes")L[k]=more[k];});
@@ -2535,11 +2400,9 @@ function bkApplyDetails(file){
     placeLine(true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placeLine(true);});
     window.addEventListener("resize",function(){placeLine(true);});
     if(still())return;
-    var root=document.documentElement,chip=document.querySelector(".config-band-chip"),path=document.querySelector(".buying-path"),pulse=byId("cataloguePulse");
+    var root=document.documentElement,pulse=byId("cataloguePulse");
     if(currentTab==="home"){root.classList.add("bk-go");setTimeout(function(){root.classList.remove("bk-go");},2600);}
-    if(chip&&window.IntersectionObserver)setTimeout(function(){new IntersectionObserver(function(l){chip.classList.toggle("run",l[l.length-1].isIntersecting);},{threshold:.2}).observe(chip);},2400);
     once(pulse,.6,function(){[].forEach.call(pulse.querySelectorAll("b"),function(b,i){countUp(b,900,i*120);});});
-    once(path,.8,function(){[].forEach.call(path.children,function(step,i){play(step,[{opacity:.15,transform:"translateX(-14px)"},{opacity:1,transform:"none"}],420,i*260);});});
   };
   /* Parts that changed click into place; parts that stayed do not move. */
   function clickIn(key,now,els){
@@ -2550,7 +2413,7 @@ function bkApplyDetails(file){
     });
   }
   window.bkHomeBuild=function(){
-    var v=[].slice.call(document.querySelectorAll("#homeBuildPreview .home-preview-cell .v")).slice(0,4);
+    var v=[].slice.call(document.querySelectorAll("#homeBuildPreview .home-preview-cell .v"));
     if(v.length)clickIn("home",v.map(function(x){return x.textContent;}),v);
   };
   window.bkSlots=function(){

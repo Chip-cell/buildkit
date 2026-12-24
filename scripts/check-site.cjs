@@ -78,11 +78,19 @@ context.BRAND_BAR_BUILT=true;context.lsort='recent';context.renderLaptops();
 assert(nodes.lresults.innerHTML.includes('Showing 30 of'));
 context.laptopVisibleLimit=60;context.renderLaptops(true);assert(nodes.lresults.innerHTML.includes('Showing 60 of'));
 assert(!context.renderLaptopCard(context.LAPTOPS.find(x=>x.id==='lap_asus_x1607ca_mb350ws'),'').includes('View Deal'));
-for(const id of ['homeBudget','homeBudgetOut','homeBuildPreview'])nodes[id]=element();
+for(const id of ['homeBudget','homeBudgetOut','homeBuildPreview','rigArt','rigSplit'])nodes[id]=element();
 const optimize=context.optimizeDesktop;context.optimizeDesktop=()=>null;context.homeBudget=220000;context.renderHomeLive();
 assert.equal(nodes.homeBudget.value,220000);assert.equal(nodes.homeBudgetOut.textContent,'₹2,20,000');
-assert(nodes.homeBuildPreview.innerHTML.includes('missing compatible part'));
+assert(nodes.homeBuildPreview.innerHTML.includes("don't add up to a full PC"));
 context.optimizeDesktop=optimize;
+// The homepage PC: the parts, the split and the drawing all come from the same build, and the total is the builder's total.
+for(const b of [30000,50000,75000,100000,150000,250000,500000,1000000])for(const u of ['esports','aaa','creator']){
+  context.homeBudget=b;context.homeUc=u;context.homeRes=b>200000?2160:1080;context.renderHomeLive();const s=optimize(b,u,context.homeRes,{},{},{},context.CAT,0,false),h=nodes.homeBuildPreview.innerHTML;if(!s)continue;
+  const it=context.homeParts(s),total=context.buildCost(s,{},context.CAT,0);assert(h.includes(context.fmt(total))&&(total<=b||s.__noFit===true&&/No complete PC fits/.test(h)),'home total at '+b);for(const k of Object.keys(it))assert(h.includes(context.esc(it[k].n)),k+' is listed at '+b);
+  const shares=[...nodes.rigSplit.innerHTML.matchAll(/flex-grow:([\d.]+)/g)].reduce((n,m)=>n+Number(m[1]),0);assert(Math.abs(shares-100)<0.5,'split adds up to '+shares);
+  const art=nodes.rigArt.innerHTML;assert(!/NaN|undefined|Infinity/.test(art+h),'drawing at '+b+' '+u);
+  if(!it.gpu.includedWithCpu)assert(Number.isFinite(it.gpu.lengthMm)?art.includes(it.gpu.lengthMm+'mm card')&&!/rig-card rig-guess/.test(art):/length not published/.test(art)&&/rig-card rig-guess/.test(art),'a card without a published length is drawn dashed');
+}
 const newModels=additions.map(x=>x.laptop.id);
 const comparison=context.buildCompareTable([newModels[0],newModels[1]],context.LAPTOPS,context.CAT,{},100000,1080,'aaa');
 assert(comparison.includes('It is not a game frame rate')&&comparison.includes('Nobody has tested these exact machines'));
@@ -93,7 +101,32 @@ const cellsOf=(html,label)=>{const m=html.match(new RegExp("scope='row'>"+label+
 assert(!mixedComparison.includes('Your PC build</td>')&&cellsOf(mixedComparison,'Weight').includes('Stays on a desk'));
 assert(!/<td role='cell' class='best'>Stays on a desk/.test(mixedComparison),'A desktop has no weight to win with');
 nodes.homeLaptopShelf=element();context.renderHomeFeatured();
-assert.equal((nodes.homeLaptopShelf.innerHTML.match(/data-home-laptop=/g)||[]).length,3);
+assert.equal((nodes.homeLaptopShelf.innerHTML.match(/data-open-laptop=/g)||[]).length,3);
+for(const x of context.homeLaptopPicks()){assert(context.laptopBuyPrice(x.L)!==null&&!context.laptopValueWarning(x.L),x.t);}
+// Laptop filters: a missing fact is never a match, and a match always comes from the record.
+{
+  const L=context.LAPTOPS,val={},was=context.document.getElementById;context.document.getElementById=id=>id in val?{value:val[id],options:[],checked:false}:was(id);
+  const by=(id,v)=>{for(const k in val)delete val[k];val[id]=v;return L.filter(x=>context.laptopSpecPass(x));};
+  assert(by('fltTgp','100').length>5&&by('fltTgp','100').every(x=>x.tgp>=100));assert(by('fltBright','400').every(x=>x.brightness>=400));assert(by('fltBattery','70').every(x=>x.batteryWh>=70));assert(by('fltWeight','1.5').every(x=>x.weight<=1.5&&x.weight>0));
+  assert(by('fltVram','8').every(x=>x.vram>=8));assert(by('fltPanel','oled').every(x=>x.oled||/OLED/i.test(x.panelType)));assert(by('fltGamut','srgb').length>0&&by('fltGamut','srgb').every(x=>/100%/.test(context.screenText(x))));assert(by('fltUpg','two').every(x=>x.ramSlots>=2));
+  for(const f of context.SPEC_FILTERS)for(const [v] of typeof f.opts==='function'?f.opts():f.opts){const strict=by(f.id,v).length;context.SPEC_LOOSE=true;const loose=by(f.id,v);context.SPEC_LOOSE=false;assert(loose.length>=strict);assert(loose.every(x=>f.test(x,v)!==false),f.id);assert(context.specLabel(f,v).length>2);}
+  for(const x of L)for(const f of context.SPEC_FILTERS)for(const [v] of typeof f.opts==='function'?[]:f.opts)assert([true,false,null].includes(f.test(x,v)),x.id+' '+f.id);
+  context.document.getElementById=was;
+  // Value rankings: each uses its own number and a confirmed price; a laptop without the number is left out.
+  for(const sort of Object.keys(context.VALUE_USES)){assert(context.LAPTOP_SORTS.includes(sort));const l=L.filter(x=>context.laptopUseValue(x,sort)!==null);assert(l.length>5,sort+' '+l.length);assert(l.every(x=>context.laptopBuyPrice(x)!==null));}
+  const games=L.filter(x=>context.laptopUseValue(x,'value_games')!==null);assert(games.every(x=>context.laptopGameTests(x,'cyberpunk').length),'value for games needs a game test of the chip');
+  assert(L.filter(x=>context.laptopUseValue(x,'value_study')!==null).every(x=>x.ramGB>=16&&x.weight<=1.8));
+}
+// Price labels: "In stock" only for a price and stock read on the store page; anything else says what is missing.
+for(const L of context.LAPTOPS){const s=context.priceState(L),h=context.renderLaptopCard(L);assert.equal(s.k==='live',context.laptopBuyPrice(L)!==null&&!context.laptopPriceIsEst(L),L.id+' '+s.k);assert(h.includes(context.esc(s.label))&&!/undefined|NaN/.test(h),L.id);if(s.price!==null&&s.k!=='live')assert(s.est||/Sold out|Stock not known/.test(s.label),L.id);
+  assert(!L.photo&&(Number.isFinite(L.dispSize)?/not a photo/.test(h):/not published/.test(h)),L.id+' picture');}
+// Price history: every point was recorded, one store at a time, and a change is never worked out across stores.
+{
+  const H=JSON.parse(JSON.stringify(require('./build-site.cjs').shape(catalogue).history));context.HISTORY=H;let n=0;
+  for(const kind of ['laptops','parts'])for(const id of Object.keys(H[kind])){const t=context.priceTrail(kind,id),rows=H[kind][id].filter(r=>H.stores[r[1]]===t.store);assert.equal(t.points.length,rows.length);const m=context.trailMove(t);if(m&&m.diff)n++;}
+  const moves=context.priceMoves();assert(moves.length>20&&moves.every(x=>x.n.live&&x.m.now===x.n.now),'price changes list only what is in stock at that price');assert(!/undefined|NaN/.test(moves.map(x=>context.moveRow(x)).join('')));
+  console.log('PASS: '+moves.length+' price changes at the same store; laptop filters, value rankings and price labels follow the records.');context.HISTORY=null;
+}
 assert(!nodes.homeLaptopShelf.innerHTML.includes('3200U'),'Legacy examples should not be promoted on the landing page');
 const controls=[0,1,2].map(index=>({attrs:{},handlers:{},dataset:{lesson:String(index)},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,fn){this.handlers[k]=fn;},focus(){this.focused=true;}}));
 const query=context.document.querySelectorAll;context.document.querySelectorAll=()=>controls;

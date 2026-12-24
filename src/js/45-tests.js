@@ -28,7 +28,7 @@ function poolMetric(){return BM_METRIC==="single"?"render":BM_METRIC;}
 function benchBase(kind,metric){var n=BM_BASE[kind+"|"+metric],t=n&&benchRows(kind,metric);return t?t.byKey[n]||t.byName[n]||null:null;}
 function against(a,b){var p=Math.round((a/b-1)*100);return p===0?"level with it":Math.abs(p)+"% "+(p>0?"above":"below")+" it";}
 function metricLabel(kind,m){return {render:isGraphics(kind)?"3D rendering":"Multi-core",single:"Single-core",game:"Games",rt:"Ray tracing",watt:"Efficiency",play:"Cyberpunk 2077 tests"}[m];}
-function baseLine(kind,metric){var b=benchBase(kind,metric);return metric==="play"?"Average frame rate at 1080p, Ultra settings, no upscaling. Thin line: slowest to fastest laptop.":b?b.name.replace(/ \d+GB$/,"")+" is 100."+(metric==="watt"?" Higher does more for each watt.":" Not a frame rate."):"";}
+function baseLine(kind,metric){var b=benchBase(kind,metric);return metric==="play"?"Average frame rate at 1080p, Ultra settings, no upscaling. Thin line: slowest to fastest laptop.":b?b.name.replace(/ \d+GB$/,"")+" is 100, the upright mark."+(metric==="watt"?" Higher does more for each watt.":" Not a frame rate."):"";}
 function metricEvidence(r){return r.metric==="game"?r.tested?"calc":"est":BM_INFO[r.metric].ev;}
 function metricRows(kind,metric){
   var d=benchData(),copy=function(r,o){var x={};Object.keys(r).forEach(function(k){x[k]=r[k];});Object.keys(o).forEach(function(k){x[k]=o[k];});x.metric=metric;x.lo=o.lo||x.score;x.hi=o.hi||x.score;x.ver=0;x.low=0;return x;};
