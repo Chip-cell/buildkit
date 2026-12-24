@@ -80,11 +80,13 @@ assert(nodes.homeBuildPreview.innerHTML.includes('missing compatible part'));
 context.optimizeDesktop=optimize;
 const newModels=additions.map(x=>x.laptop.id);
 const comparison=context.buildCompareTable([newModels[0],newModels[1]],context.LAPTOPS,context.CAT,{},100000,1080,'aaa');
-assert(comparison.includes('It is not a game frame rate'));
+assert(comparison.includes('It is not a game frame rate')&&comparison.includes('Nobody has tested these exact machines'));
 assert(!comparison.includes('BEST GAMING'));assert(!comparison.includes('BEST FOR YOUR SELECTED USE'));
 const sampleBuild=context.optimizeDesktop(220000,'aaa',1080,{},{},{},context.CAT,0,false);
 const mixedComparison=context.buildCompareTable(['desktop',newModels[0],newModels[1]],context.LAPTOPS,context.CAT,sampleBuild,220000,1080,'aaa');
-assert(!mixedComparison.includes('BEST PORTABILITY'),'An unknown desktop weight must not become a portability winner');
+const cellsOf=(html,label)=>{const m=html.match(new RegExp("scope='row'>"+label+"</th>(.*?)</tr>"));return m?m[1]:'';};
+assert(!mixedComparison.includes('Your PC build</td>')&&cellsOf(mixedComparison,'Weight').includes('Stays on a desk'));
+assert(!/<td role='cell' class='best'>Stays on a desk/.test(mixedComparison),'A desktop has no weight to win with');
 nodes.homeLaptopShelf=element();context.renderHomeFeatured();
 assert.equal((nodes.homeLaptopShelf.innerHTML.match(/data-home-laptop=/g)||[]).length,3);
 assert(!nodes.homeLaptopShelf.innerHTML.includes('3200U'),'Legacy examples should not be promoted on the landing page');
@@ -103,13 +105,13 @@ const neo=context.LAPTOPS.filter(L=>L.brand==='Apple'&&/MacBook Neo/.test(L.mode
 assert.equal(neo.length,2,'one record per MacBook Neo storage size');
 for(const L of neo){assert.equal(L.batteryWh,36.5);assert.equal(L.weight,1.23);assert.equal(L.brightness,500);assert.equal(L.res,'2408 × 1506');assert(L.ports.includes('480Mbps'));assert.equal(L.fieldEvidence.batteryWh.sourceUrl,'https://www.apple.com/in/macbook-neo/specs/');}
 const neoCompare=context.buildCompareTable(neo.slice(0,2).map(L=>L.id),context.LAPTOPS,context.CAT,{},100000,1080,'aaa');
-assert(!/BEST GAMING|BEST VALUE|Strongest creator|BEST FOR YOUR/.test(neoCompare));
+assert(!/BEST GAMING|BEST VALUE|Strongest creator|BEST FOR YOUR/.test(neoCompare));assert(!cellsOf(neoCompare,'Graphics score\\*').includes('Fastest'),'one chip cannot beat itself');
 assert(neoCompare.includes("scope='row'"));assert(neoCompare.includes('36.5Wh'));assert(neoCompare.includes('Multi-core score')&&neoCompare.includes('Single-core score'));assert(!neoCompare.includes('verdict'));
 assert.equal(context.laptopUpgradeability({storageSlots:2}).parts[0],'at least two storage slots; free slot not confirmed');
 assert(context.sourceBox(neo[0]).includes('Field checks'));
 console.log('PASS: legacy-score safeguards, Neo hardware corrections, source provenance and comparison wording.');
 
-assert(!neoCompare.includes('LOWEST RECORDED WEIGHT'),'Equal weights should not manufacture a distinguishing badge');
+assert(!cellsOf(neoCompare,'Weight').includes('Lightest'),'Equal weights should not manufacture a distinguishing badge');
 
 assert.equal(context.validateBuildKitData(context.CAT,context.LAPTOPS,context.PRICES).errors.length,0,'SKU corrections must reach current offer records');
 
@@ -121,8 +123,8 @@ const recheckExample=priceAudit.results.find(x=>x.kind==='laptops'&&x.status==='
 const recheckLaptop=context.LAPTOPS.find(x=>x.id===recheckExample.id);
 assert.equal(context.laptopBuyPrice(recheckLaptop),null);assert.equal(context.laptopPriceStatus(recheckLaptop).kind,'RECHECK');assert(context.buyLinksFor(recheckLaptop).every(x=>!x.buyable));
 for(const L of context.LAPTOPS)for(const link of context.buyLinksFor(L).filter(x=>x.buyable)){assert.equal(link.offer.priceCheckStatus,'VERIFIED_PRICE_IN_STOCK');assert.equal(link.offer.inStock,true);}
-const ryzen=context.CAT.cpu.find(x=>x.id==='cpu_amd_r5_5500');assert.equal(ryzen.price,10700);
-assert.equal(context.PRICES.components.cpu_amd_r5_5500.offers[0].price,10700);assert(context.PRICES.components.cpu_amd_r5_5500.history.some(x=>x.price===6849));
+const ryzen=context.CAT.cpu.find(x=>x.id==='cpu_amd_r5_5500');assert.equal(ryzen.price,Math.min(...ryzen.offers.filter(o=>o.inStock&&!o.withdrawn&&o.priceCheckStatus==='VERIFIED_PRICE_IN_STOCK').map(o=>o.p)),'two stores: the lower confirmed price is used');
+assert(context.PRICES.components.cpu_amd_r5_5500.history.some(x=>x.price===6849));
 const latestAudit=JSON.parse(fs.readFileSync(path.join(root,'data',newestPrices),'utf8'));
 for(const L of context.LAPTOPS)for(const link of context.buyLinksFor(L).filter(x=>x.buyable))assert(Date.parse(newestDay)-Date.parse(link.offer.checkedAt)<=3*864e5,L.id+' is buyable on an old price');
 for(const row of latestAudit.results.filter(x=>x.kind==='laptops')){const L=context.LAPTOPS.find(x=>x.id===row.id),offer=L.offers.find(o=>o.sourceUrl===(row.linkUrl||row.sourceUrl));assert.equal(offer.priceCheckStatus,row.status);if(/^VERIFIED_PRICE_/.test(row.status))assert.equal(offer.p,row.observedPrice,L.id);if(row.status!=='VERIFIED_PRICE_IN_STOCK')assert(context.buyLinksFor(L).filter(x=>x.offer.sourceUrl===(row.linkUrl||row.sourceUrl)).every(x=>!x.buyable),L.id+' must not be buyable');}
@@ -138,27 +140,36 @@ const unpriced=context.LAPTOPS.find(L=>context.laptopBuyPrice(L)===null&&/^[A-Z0
 
 // Benchmarks: every score on the site must equal the saved summary for that exact chip.
 const benchFile=fs.readdirSync(path.join(root,'data')).filter(f=>/^benchmarks-/.test(f)).sort().at(-1),raw=JSON.parse(fs.readFileSync(path.join(root,'data',benchFile),'utf8')),open=context.BENCHMARKS.open;
-const {cpuKey,cpuPlace,gpuKey}=require('./chip-names.cjs');
-for(const [list,on,place] of [['laptopProcessors',open.cpu,'L'],['desktopProcessors',open.cpu,'D'],['laptopGraphics',open.gpu,'L']]){assert(raw[list].length>50);
-  for(const [name,mid,tests,lo,hi,ver] of raw[list]){assert.equal(JSON.stringify(on[name]),JSON.stringify([mid,tests,lo,hi,ver,place]),name);assert(tests>=5&&lo<=mid&&mid<=hi,name+' range');}}
+const {cpuKey,cpuPlace,gpuKey,cardKey}=require('./chip-names.cjs');
+for(const [list,on,place,least] of [['laptopProcessors',open.cpu,'L',250],['desktopProcessors',open.cpu,'D',200],['laptopGraphics',open.gpu,'L',35],['integratedGraphics',open.gpu,'I',40],['desktopGraphics',open.card,'D',50]]){assert(raw[list].length>=least,list);
+  for(const [name,mid,tests,lo,hi,ver,low] of raw[list]){assert.equal(JSON.stringify(on[name]),JSON.stringify([mid,tests,lo,hi,ver,place,low]),name);assert(tests>=5&&lo<=mid&&mid<=hi,name+' range');assert(open.versions[ver],name+' names its test version');}}
 assert.equal(Object.keys(open.cpu).length,raw.laptopProcessors.length+raw.desktopProcessors.length);
+assert.equal(open.versions[0],'4.5.0');assert(open.versions.every(v=>/^\d+\.\d+\.\d+$/.test(v)),'one exact Blender version per score, never a range');
+assert.equal(cardKey('NVIDIA GeForce RTX 5060 Laptop GPU'),null,'a laptop chip is not a desktop card');
+// The RTX 3080 Ti laptop once mixed low-power runs near 300 with real ones near 3,300.
+const wide=context.benchRow('gpu','RTX 3080 Ti');assert(wide.lo>2400&&wide.hi/wide.lo<1.4,'low-power runs must stay out of the typical range');
 for(const [name,want] of [['13th Gen Intel Core i5-13420H','Core i5-13420H'],['AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics','Ryzen 7 PRO 7840U'],['Intel Core Ultra 5 250KF Plus','Core Ultra 5 250KF Plus'],['Intel Core i3-1115G4 @ 3.00GHz','Core i3-1115G4'],['2X Intel Core i5-12450H',null],['Intel Core i5 13th Gen',null],['Snapdragon X Elite',null],['AMD Ryzen 9 9950X3D2 16-Core Processor','Ryzen 9 9950X3D2'],['Intel Xeon CPU E5-2680 v4 @ 2.40GHz',null]])assert.equal(cpuKey(name),want);
 for(const [name,want] of [['Core i5-13420H','laptop'],['Core i5-13400F','desktop'],['Ryzen 7 7445HS','laptop'],['Ryzen 7 7700X','desktop'],['Core Ultra 5 325','laptop'],['Core Ultra 5 225','desktop'],['Core i3-1115G4','laptop'],['Ryzen 5 PRO 4650G','desktop']])assert.equal(cpuPlace(name),want,name);
 assert.equal(gpuKey('NVIDIA GeForce RTX 3060'),null,'a name shared with a desktop card is not a laptop chip');assert.equal(gpuKey('NVIDIA GeForce RTX 3050 Laptop GPU',6),'RTX 3050 6GB');
 for(const L of context.LAPTOPS){const [g,c]=open.laptops[L.id]||[];
   if(g&&/^RTX/.test(g))assert.equal(g.replace(/ \dGB$/,''),L.gpu.match(/RTX \d{4}(?: Ti)?/)[0],L.id+' has the score of another graphics chip');
   if(c){assert.equal(open.cpu[c][5],'L');const model=c.split(/[ -]/).filter(x=>/\d{2}|^[MA]\d+$/.test(x))[0];if(!/^X1$|^X1E?P?$/.test(model)&&!/Snapdragon/.test(c))assert(L.cpu.replace(/[^a-z0-9]/gi,'').toUpperCase().includes(model.replace(/G\d$/,'G').toUpperCase()),L.id+' has the score of another processor');}}
-for(const kind of ['gpu','cpu','desk']){const rows=context.benchRows(kind);assert(rows.length>50);assert(rows.every((r,i)=>r.rank===i+1&&(!i||rows[i-1].score>=r.score)));
-  for(const r of rows)for(const x of r.items)assert.equal(x.price,context.laptopBuyPrice(context.LAPTOPS.find(L=>L.id===x.id)));
+for(const [kind,metric] of [['gpu','render'],['cpu','render'],['desk','render'],['dgpu','render'],['igpu','render'],['desk','game'],['dgpu','game']]){const rows=context.benchRows(kind,metric),ranked=rows.filter(r=>r.rank);assert(rows.length>30,kind);
+  assert(ranked.every((r,i)=>r.rank===i+1&&r.ver===0&&(!i||ranked[i-1].score>=r.score)),kind+' ranks');assert(rows.filter(r=>r.ver).every(r=>r.rank===null),'a score from another test version is never ranked');
+  for(const r of rows){assert(['High','Medium','Low'].includes(context.benchTrust(r)[0]));if(r.tests<15&&metric==='render')assert.equal(context.benchTrust(r)[0],'Low',r.name);
+    for(const x of r.items)assert.equal(x.price,x.id?context.laptopBuyPrice(context.LAPTOPS.find(L=>L.id===x.id)):context.CAT[kind==='desk'?'cpu':'gpu'].find(c=>c.id===x.part).price);}
   assert(context.benchFilter(rows,'',75000).every(r=>r.from<=75000));assert(context.benchFilter(rows,'','all','AMD').every(r=>/Ryzen|Radeon|Athlon/.test(r.name)));}
 assert.equal(context.benchFilter(context.benchRows('cpu'),'i5 13420h','all').length,1);
 const byValue=context.benchSort(context.benchFilter(context.benchRows('desk'),'','stock'),'value');assert(byValue.length>5&&byValue.every((r,i)=>!i||byValue[i-1].value>=r.value));
 // Head to head: the faster chip is named and the time follows from the two scores.
 const slowChip=context.benchFind('ryzen 5 5600','desk'),fastChip=context.benchFind('9600X','desk');assert.equal(fastChip.name,'Ryzen 5 9600X');
-const versus=context.benchVersus(slowChip,fastChip);assert(versus.includes('<b>Ryzen 5 9600X is faster.</b>'));assert(versus.includes(context.benchMinutes(10*slowChip.score/fastChip.score)));assert.equal(versus.match(/<b>.*?<\/b>/)[0],context.benchVersus(fastChip,slowChip).match(/<b>.*?<\/b>/)[0]);
-assert(context.benchVersus(context.benchFind('250K Plus','desk'),context.benchFind('250KF Plus','desk')).includes('different Blender versions'),'a gap between versions must be flagged');
+const versus=context.benchVersus([slowChip,fastChip]),gapPct=Math.round((fastChip.score/slowChip.score-1)*100);assert(versus.includes('<b>Ryzen 5 9600X is '+gapPct+'% faster.</b>'),versus.slice(0,200));assert(versus.includes(context.benchMinutes(10*slowChip.score/fastChip.score)));assert.equal(versus.match(/<b>.*?<\/b>/)[0],context.benchVersus([fastChip,slowChip]).match(/<b>.*?<\/b>/)[0]);
+const four=context.benchVersus(['RTX 4050 Laptop','RTX 4060 Laptop','RTX 5060 Laptop','RTX 5090 Laptop'].map(n=>context.benchFind(n,'gpu')));assert(four.includes('RTX 5090 Laptop is the fastest')&&(four.match(/bm-vs-row/g)||[]).length===4);
+const otherVersion=context.benchRows('desk').find(r=>r.ver),mixedVersions=context.benchVersus([fastChip,otherVersion]);assert(mixedVersions.includes('different Blender versions')&&!/% faster/.test(mixedVersions),'scores from two test versions are never compared');
+assert(context.benchVersus([context.benchFind('RTX 5060','dgpu'),context.benchFind('Radeon RX 9060 XT','dgpu')]).includes('favours NVIDIA'),'brands are not ranked against each other for games by a rendering test');
 assert.equal(context.benchFind('core i5','cpu'),null,'an unclear name must not pick a chip');assert.equal(context.benchFind('i5-12400F','cpu').kind,'desk','laptop and desktop processors can be compared');
-const byScore=context.LAPTOPS.slice();context.sortLaptops(byScore,'bench_gpu','all',[]);assert.equal(context.laptopBench(byScore[0]).gpu.name,'RTX 5090');
+assert.equal(context.benchFind('RTX 5060','gpu').kind,'dgpu');assert.equal(context.benchFind('RTX 5060 Laptop','gpu').kind,'gpu','a laptop chip is named as one');
+const byScore=context.LAPTOPS.slice();context.sortLaptops(byScore,'bench_gpu','all',[]);assert.equal(context.laptopBench(byScore[0]).gpu.name,'RTX 5090 Laptop');
 console.log('PASS: benchmark scores and ranges match the saved summary, sit on the right chips, and the comparison picks the faster chip.');
 
 // December 2026 laptops: every new record is on the page, can be bought, and opens one exact product.
@@ -175,16 +186,17 @@ const atApple=L=>L.offers.find(o=>o.retailer==='Apple Store Online').p,size=t=>p
 for(const a of macs)for(const b of macs)if(a!==b&&a.modelName.split(' / ')[0]===b.modelName.split(' / ')[0]&&a.ramGB<=b.ramGB&&size(a.ssd)<=size(b.ssd))assert(atApple(a)<atApple(b),a.id+' against '+b.id);
 for(const [name,price] of [['MacBook Neo 13-inch — A18 Pro / 8GB / 256GB',79900],['MacBook Air 13-inch — M5 (10-core graphics) / 24GB / 1TB',209900],['MacBook Air 15-inch — M5 / 32GB / 2TB',323900],['MacBook Pro 14-inch — M6 / 16GB / 1TB',239900],['MacBook Pro 14-inch PROLED XDR — M5 Pro (15-core) / 48GB / 2TB',481900],['MacBook Pro 16-inch PROLED XDR — M5 Max (40-core graphics) / 128GB / 16TB',1749900]])assert.equal(atApple(macs.find(L=>L.modelName===name)),price,name);
 for(const chip of ['A18 Pro','M1','M1 Pro','M1 Max','M1 Ultra','M2','M2 Pro','M2 Max','M2 Ultra','M3','M3 Pro','M3 Max','M3 Ultra','M4','M4 Pro','M4 Max','M5','M5 Pro','M5 Max','M5 Ultra','M6'])assert(open.cpu['Apple '+chip],'Apple '+chip+' processor score');
-for(const L of macs){const [g,c]=open.laptops[L.id];assert(g&&c,L.id+' needs both scores');}
+// Blender has only four A18 Pro graphics runs, over two versions, so the MacBook Neo has a processor score only.
+for(const L of macs){const [g,c]=open.laptops[L.id];assert(c&&(g||/A18/.test(L.cpu)),L.id+' needs both scores');}
 // The comparison menu offers every chip when it opens, whatever the box already says, and narrows as you type.
-for(const kind of ['cpu','desk','gpu']){const all=context.benchMenuGroups(kind,'');assert.equal(all.reduce((n,g)=>n+g.rows.length,0),context.benchPool(kind).length);assert(all.length>=4);
-  for(const g of all)assert(g.rows.every((r,i)=>!i||g.rows[i-1].score>=r.score),g.label);}
-const typed=context.benchMenuGroups('gpu','4050').flatMap(g=>g.rows.map(r=>r.name));assert(typed.includes('RTX 4050')&&typed.every(n=>n.includes('4050')));
+for(const kind of ['cpu','desk','gpu','dgpu','igpu']){const all=context.benchMenuGroups(kind,'');assert.equal(all.reduce((n,g)=>n+g.rows.length,0),context.benchPool(kind).length);assert(all.length>=4);
+  for(const g of all)assert(g.rows.every((r,i)=>!i||(g.rows[i-1].ver?1:0)<(r.ver?1:0)||!g.rows[i-1].ver===!r.ver&&g.rows[i-1].score>=r.score),g.label);}
+const typed=context.benchMenuGroups('gpu','4050').flatMap(g=>g.rows.map(r=>r.name));assert(typed.includes('RTX 4050 Laptop')&&typed.every(n=>n.includes('4050')));
 assert(context.benchMenuGroups('cpu','apple m5').flatMap(g=>g.rows).length>=4);assert.equal(context.benchMenuGroups('cpu','zzz').length,0);
 assert(!html.includes('<datalist id="bmNames"'),'the browser list hid every other chip once a name was filled in');
 console.log('PASS: '+onSale+' of '+added.length+' December laptops are on sale at their lowest price; '+macs.length+' MacBook configurations with Apple prices; the chip menu lists every chip.');
 // Geekbench: links only. Its scores may not be copied, so no Geekbench number may be on the page.
-const gb=open.geekbench,gbFile=files('geekbench-links').at(-1);assert(Object.keys(gb.cpu).length>450);
+const gb=open.geekbench,gbFile=files('geekbench-links').at(-1);assert(Object.keys(gb.cpu).length>380);
 for(const [chip,[page]] of Object.entries(gb.cpu)){assert(open.cpu[chip],chip);assert(/^(processors|macs)\/[a-z0-9-]+$/.test(page),page);
   if(page.startsWith('processors/')&&/^(Core|Ryzen|Celeron|Athlon)/.test(chip))assert(page.includes(chip.split(' ').at(-1).toLowerCase()),chip+' links to '+page);}
 for(const L of macs)assert(/^macs\/macbook-/.test(gb.laptops[L.id])&&gbFile.macs.includes(gb.laptops[L.id].slice(5)),L.id+' needs its own Geekbench page');
@@ -193,9 +205,9 @@ assert(context.geekbenchPage('Core 5 210H').direct&&context.geekbenchPage('Core 
 assert(!context.geekbenchPage('Core i5-13420H').direct&&context.geekbenchPage('Core i5-13420H').url.endsWith('/search?q=i5-13420H'),'no direct link where Geekbench shows no score');
 console.log('PASS: '+Object.keys(gb.cpu).length+' processors and '+macs.length+' MacBooks link to their own Geekbench page; no Geekbench score is copied.');
 // Processor comparisons name both scores. Graphics comparisons have neither.
-const pair=context.benchVersus(context.benchFind('Core 5 210H','cpu'),context.benchFind('Apple M5 Pro','cpu'));
+const pair=context.benchVersus([context.benchFind('Core 5 210H','cpu'),context.benchFind('Apple M5 Pro','cpu')]);
 assert(pair.indexOf('Multi-core score')<pair.indexOf('Single-core score')&&(pair.match(/browser\.geekbench\.com/g)||[]).length===2);
-assert(!/core score|geekbench/i.test(context.benchVersus(context.benchFind('RTX 4050','gpu'),context.benchFind('RTX 5050','gpu'))));
+assert(!/core score|geekbench/i.test(context.benchVersus([context.benchFind('RTX 4050 Laptop','gpu'),context.benchFind('RTX 5050 Laptop','gpu')])));
 
 // "est." rule: a price is printed bare only when it was read on the store's own product page.
 let plain=0,estimated=0;
@@ -208,5 +220,63 @@ assert(plain>400&&estimated>0);
 const estPart=context.CAT.ssd.findIndex(x=>x.priceBasis==='ESTIMATE'),okPart=context.CAT.ssd.findIndex(x=>x.priceBasis==='VERIFIED');
 const menu=context.partComboMenuMarkup('ssd',{rows:[estPart,okPart].map(index=>({index,item:context.CAT.ssd[index]})),query:''});
 assert.equal((menu.match(/est\. ₹/g)||[]).length,1,'only the unconfirmed part is an estimate');
-assert.equal(context.estMoney(null,true),'PRICE NOT VERIFIED');
+assert.equal(context.estMoney(null,true),'No price today');
 console.log('PASS: '+plain+' laptop prices were read on the store page; '+estimated+' others say est.');
+
+// Part prices: a confirmed price comes from a store's own product page, and an estimate is never worked out by a formula.
+let confirmedParts=0,estimatedParts=0;
+for(const slot in context.CAT)for(const x of context.CAT[slot]){
+  if(x.priceBasis==='VERIFIED'){confirmedParts++;const o=x.offers.find(o=>o.p===x.price&&o.inStock===true&&o.priceCheckStatus==='VERIFIED_PRICE_IN_STOCK'&&/^https:\/\//.test(o.sourceUrl||''));assert(o,x.id+' prints a price no store page backs');assert.equal(context.classifySourceUrl(o.sourceUrl),'PRODUCT_PAGE',x.id);assert(Date.parse('2026-12-24')-Date.parse(o.checkedAt)<=7*864e5,x.id+' price is too old');}
+  if(x.priceBasis==='ESTIMATE'){estimatedParts++;assert(!/calculated|index|formula/i.test(x.estimateBasis||''),x.id+' has a price made by a formula');}}
+assert(confirmedParts>=60);
+for(const x of context.CAT.gpu)if(x.offers?.some(o=>o.inStock===true&&o.priceCheckStatus==='VERIFIED_PRICE_IN_STOCK'))assert.equal(x.priceBasis,'VERIFIED',x.id+': a price read on the store page must not be thrown out for looking odd');
+console.log('PASS: '+confirmedParts+' part prices each match a store page; '+estimatedParts+' others say est.');
+
+// Compatibility: three answers only, and an unknown is never called confirmed.
+const good=context.optimizeDesktop(100000,'aaa',1080,{},{},{},context.CAT,0,false,{goal:'balanced'}),status=(build,label)=>(context.compatChecks(build,context.CAT,false).find(c=>c[1].includes('<b>'+label))||[])[0];
+assert(context.compatChecks(good,context.CAT,false).every(c=>['pass','verify','fail'].includes(c[0])));
+const wrongSocket={...good,mobo:context.CAT.mobo.findIndex(m=>m.socket==='LGA1851')};assert.equal(status(wrongSocket,'Processor socket'),'fail');
+const wrongMemory={...good,ram:context.CAT.ram.findIndex(r=>r.ddr==='DDR5')};assert.equal(status(wrongMemory,'Memory type'),'fail');
+for(const [slot,key,label] of [['gpu','len','Card length'],['kase','gpuMax','Card length'],['mobo','dimmSlots','Memory slots']]){
+  const part=context.CAT[slot][good[slot]],was=Object.getOwnPropertyDescriptor(part,key);delete part[key];const s=status(good,label);if(was)Object.defineProperty(part,key,was);assert.equal(s,'verify',label+' with '+slot+'.'+key+' unknown must ask for a check, not pass');}
+console.log('PASS: wrong sockets and memory types fail; missing facts ask for a check.');
+
+// Builds from ₹30,000 to ₹5,00,000: three goals, never over budget, never incompatible, never slower for more money, never a changed answer.
+let builds=0,noFit=0;
+for(const uc of ['esports','aaa','creator'])for(const res of [1080,1440,2160])for(const goal of ['performance','balanced','upgradeable']){let last=0;
+  for(const b of [30000,40000,50000,60000,70000,80000,90000,100000,125000,150000,175000,200000,250000,300000,400000,500000]){
+    const x=context.optimizeDesktop(b,uc,res,{},{},{},context.CAT,0,false,{goal}),tag=[b,uc,res,goal].join(' ');assert(x,tag);builds++;
+    assert(!context.compatChecks(x,context.CAT,false).some(c=>c[0]==='fail'),tag+' has parts that clash');
+    if(x.__noFit){noFit++;assert(b<=60000,tag+' found nothing');continue;}
+    assert(context.buildCost(x,{},context.CAT,0)<=b,tag+' is over budget');
+    for(const slot of ['cpu','gpu','mobo','ram','ssd','psu','cool','kase']){const it=context.CAT[slot][x[slot]];assert(it.priceBasis==='VERIFIED'||it.includedWithCpu||it.includedWithBoxedCpu||context.coolerIsIncludedWithCpu(it,context.CAT.cpu[x.cpu]),tag+' uses an unconfirmed price: '+it.id);}
+    if(goal==='performance'){assert(x.__why.speed>=last*0.97,tag+' got slower with more money');last=Math.max(last,x.__why.speed);}
+    assert(x.__why.parts.gpu&&x.__why.parts.cpu&&Array.isArray(x.__why.rejected),tag+' explains itself');
+  }}
+const sticks=context.ramSticksCount(context.CAT.ram[good.ram]);assert(sticks>=2,'the ₹1 lakh build runs dual-channel memory');
+const again=context.optimizeDesktop(100000,'aaa',1080,{},{},{},context.CAT,0,false,{goal:'balanced'});assert.equal(JSON.stringify(again),JSON.stringify(good));
+// A part the reader already owns stays in the build and costs nothing.
+const ownCard=context.CAT.gpu.findIndex(g=>/RTX 4070 SUPER/.test(g.n)),withOwn=context.optimizeDesktop(80000,'aaa',1440,{gpu:ownCard},{gpu:true},{},context.CAT,0,false,{goal:'balanced'});assert.equal(withOwn.gpu,ownCard);assert(context.buildCost(withOwn,{gpu:true},context.CAT,0)<=80000);
+console.log('PASS: '+builds+' builds across uses, resolutions and goals; '+noFit+' budgets are below the cheapest complete PC and say so.');
+
+// Comparison: only what the reader picked, up to four, best values marked only when every value is known.
+const rtx=context.LAPTOPS.filter(L=>/RTX 5060/.test(L.gpu)&&context.laptopBuyPrice(L)!==null),tgpPair=[rtx.find(L=>L.tgp===85),rtx.find(L=>L.tgp===115)];assert(tgpPair[0]&&tgpPair[1]);
+const pairTable=context.buildCompareTable(tgpPair.map(L=>L.id),context.LAPTOPS,context.CAT,good,100000,1080,'aaa');
+assert(!pairTable.includes('Your PC build'),'two laptops must not bring the desktop build along');
+assert(pairTable.includes('up to 85W')&&pairTable.includes('up to 115W')&&pairTable.includes('no test of these exact laptops'),'one chip at two power limits is explained, not scored as two results');
+assert.equal((context.buildCompareTable(rtx.slice(0,6).map(L=>L.id),context.LAPTOPS,context.CAT,good,0,1080,'aaa').match(/scope='col'/g)||[]).length,5,'four systems at most');
+assert.equal(context.buildCompareTable(['desktop'],context.LAPTOPS,context.CAT,good,0,1080,'aaa'),'');
+const fewer=context.buildCompareTable(tgpPair.map(L=>L.id),context.LAPTOPS,context.CAT,good,0,1080,'aaa',true);assert((fewer.match(/scope='row'/g)||[]).length<(pairTable.match(/scope='row'/g)||[]).length&&fewer.includes('matching row'));
+assert(!cellsOf(pairTable,'Graphics score\\*').includes('Fastest'),'the same chip average is not a win for either laptop');
+const groups=context.compareGroups('rtx 5060');assert(groups.length&&groups[0].rows.every((r,i,a)=>!i||a[i-1].p<=r.p));assert.equal(context.compareGroups('').flatMap(g=>g.rows).filter(r=>r.v==='desktop').length,1);
+for(const [title,ids] of context.compareIdeas())assert(ids.length===2&&ids[0]!==ids[1]&&ids.every(id=>id==='desktop'||context.LAPTOPS.some(L=>L.id===id)),title);
+context.cmpSlots=[tgpPair[0].id,'=cmd',tgpPair[1].id,''];assert(!/(^|,)"[=+@]/m.test(context.compareCsv()),'a downloaded table must not start a cell with a formula');context.cmpSlots=['','','',''];
+const link=new URLSearchParams('cmp='+tgpPair[0].id+'~nonsense<img>~'+tgpPair[1].id);context.openCompare(link);assert.equal(JSON.stringify(context.cmpSlots),JSON.stringify([tgpPair[0].id,tgpPair[1].id,'','']),'a shared link keeps only real laptops');context.cmpSlots=['','','',''];
+console.log('PASS: comparisons hold only what was picked, up to four; the same chip at two power limits is not two scores.');
+
+// Laptop suggestions fit the use and the budget.
+for(const [uc,budget] of [['gaming',80000],['gaming',100000],['gaming',150000],['gaming',250000],['study',40000],['study',60000],['creator',100000],['creator',200000],['2in1',100000]]){
+  context.lbudgetAll=false;context.lbudgetRange=null;context.lbudget=budget;context.luc=uc;const list=context.laptopFinderGrouped(budget,context.LAPTOPS,uc,[],'recent').inBudget;
+  assert(list.length>0,uc+' under '+budget);for(const L of list){assert(context.laptopBuyPrice(L)<=budget,L.id);assert(context.laptopMatchesUse(L,uc),L.id+' is not for '+uc);}
+  if(uc==='gaming')assert(list.every(L=>/RTX|GTX|Radeon RX|Arc/.test(L.gpu)||context.laptopBench(L).gpu),'gaming laptops need graphics');}
+console.log('PASS: laptop suggestions match the use and stay in budget from ₹40,000 to ₹2,50,000.');

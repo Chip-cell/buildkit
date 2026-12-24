@@ -1,0 +1,343 @@
+{
+ "readOn": "2026-12-24",
+ "scale": "Gaming index. RTX 5060 = 100. Processors use the same scale at their own ceiling, so a Ryzen 7 9800X3D is 244.",
+ "basis": {
+  "TESTED": "Set from the order and gaps in published game tests, rounded by BuildKit.",
+  "ESTIMATE": "BuildKit's own estimate from chips with the same design. Not backed by a test of this exact part."
+ },
+ "sources": [
+  {
+   "what": "Graphics cards",
+   "name": "Tom's Hardware GPU benchmarks hierarchy, June 2026: 11 games without upscaling, Ryzen 7 9800X3D test PC",
+   "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html"
+  },
+  {
+   "what": "Processors",
+   "name": "Tom's Hardware CPU benchmarks hierarchy, October 2026: 17 games at 1080p on an RTX 5090",
+   "url": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+  }
+ ],
+ "note": "The index is for choosing parts. It is never shown as a frame rate or a measured score.",
+ "parts": {
+  "cpu_amd_r5_9600x": {
+   "pi": 181,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r7_7700x": {
+   "pi": 177,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r9_9900x": {
+   "pi": 186,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r9_9950x": {
+   "pi": 193,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r7_9800x3d": {
+   "pi": 244,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r9_9900x3d": {
+   "pi": 218,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r9_9950x3d": {
+   "pi": 241,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r7_7800x3d": {
+   "pi": 215,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r7_9850x3d": {
+   "pi": 251,
+   "basis": "TESTED"
+  },
+  "cpu_intel_cu5_245k": {
+   "pi": 169,
+   "basis": "TESTED"
+  },
+  "cpu_intel_cu7_265k": {
+   "pi": 177,
+   "basis": "TESTED"
+  },
+  "cpu_intel_cu9_285k": {
+   "pi": 181,
+   "basis": "TESTED"
+  },
+  "cpu_intel_cu5_250k_plus": {
+   "pi": 184,
+   "basis": "TESTED"
+  },
+  "cpu_intel_cu7_270k_plus": {
+   "pi": 195,
+   "basis": "TESTED"
+  },
+  "cpu_intel_i5_14600k": {
+   "pi": 183,
+   "basis": "TESTED"
+  },
+  "cpu_intel_i7_14700k": {
+   "pi": 192,
+   "basis": "TESTED"
+  },
+  "cpu_intel_i5_13600k": {
+   "pi": 178,
+   "basis": "TESTED"
+  },
+  "cpu_intel_i9_14900k": {
+   "pi": 197,
+   "basis": "TESTED"
+  },
+  "cpu_amd_r5_5500": {
+   "pi": 108,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r5_5600": {
+   "pi": 126,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r5_7600": {
+   "pi": 160,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r7_9700x": {
+   "pi": 187,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r9_9950x3d2": {
+   "pi": 245,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_cu5_250kf_plus": {
+   "pi": 184,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r7_5700x": {
+   "pi": 134,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r7_5700x3d": {
+   "pi": 166,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r5_7500f": {
+   "pi": 155,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r7_7700": {
+   "pi": 174,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r9_7900": {
+   "pi": 178,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r9_7950x": {
+   "pi": 186,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r5_9500f": {
+   "pi": 170,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r5_9600": {
+   "pi": 177,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r7_9700f": {
+   "pi": 183,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_i3_12100f": {
+   "pi": 98,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_i5_12400f": {
+   "pi": 126,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_i5_13400f": {
+   "pi": 143,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_i5_14400f": {
+   "pi": 146,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_cu5_225f": {
+   "pi": 146,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_cu5_235": {
+   "pi": 158,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_cu5_245": {
+   "pi": 165,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_cu5_245kf": {
+   "pi": 169,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_cu7_265": {
+   "pi": 174,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_cu7_265kf": {
+   "pi": 177,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r5_5600gt": {
+   "pi": 110,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_i7_14700f": {
+   "pi": 187,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_i7_14700": {
+   "pi": 187,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_i5_14500": {
+   "pi": 158,
+   "basis": "ESTIMATE"
+  },
+  "cpu_intel_i3_14100f": {
+   "pi": 104,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r5_7600x": {
+   "pi": 168,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r5_8600g": {
+   "pi": 140,
+   "basis": "ESTIMATE"
+  },
+  "cpu_amd_r7_8700g": {
+   "pi": 148,
+   "basis": "ESTIMATE"
+  },
+  "gpu_rx6600_8g": {
+   "pi": 58,
+   "basis": "TESTED"
+  },
+  "gpu_rtx5060_8g": {
+   "pi": 100,
+   "basis": "TESTED"
+  },
+  "gpu_rtx5060ti_8g": {
+   "pi": 114,
+   "basis": "TESTED"
+  },
+  "gpu_rtx5060ti_16g": {
+   "pi": 121,
+   "basis": "TESTED"
+  },
+  "gpu_rtx5070_12g": {
+   "pi": 158,
+   "basis": "TESTED"
+  },
+  "gpu_rtx5070ti_16g": {
+   "pi": 192,
+   "basis": "TESTED"
+  },
+  "gpu_rtx5080_16g": {
+   "pi": 220,
+   "basis": "TESTED"
+  },
+  "gpu_rtx5090_32g": {
+   "pi": 290,
+   "basis": "TESTED"
+  },
+  "gpu_rx9060xt_8g": {
+   "pi": 105,
+   "basis": "TESTED"
+  },
+  "gpu_rx9060xt_16g": {
+   "pi": 112,
+   "basis": "TESTED"
+  },
+  "gpu_rx9070gre_12g": {
+   "pi": 147,
+   "basis": "TESTED"
+  },
+  "gpu_rx9070_16g": {
+   "pi": 170,
+   "basis": "TESTED"
+  },
+  "gpu_rx9070xt_16g": {
+   "pi": 196,
+   "basis": "TESTED"
+  },
+  "gpu_rtx4060_8g": {
+   "pi": 80,
+   "basis": "TESTED"
+  },
+  "gpu_rx7600_8g": {
+   "pi": 78,
+   "basis": "TESTED"
+  },
+  "gpu_zotac_rtx5080_solidcoreoc": {
+   "pi": 220,
+   "basis": "TESTED"
+  },
+  "gpu_msi_rtx5080_inspire3xoc": {
+   "pi": 220,
+   "basis": "TESTED"
+  },
+  "gpu_rx9070xt_steel_legend_16g": {
+   "pi": 196,
+   "basis": "TESTED"
+  },
+  "gpu_rx9070gre_prime_evo_12g": {
+   "pi": 147,
+   "basis": "TESTED"
+  },
+  "gpu_arc_b580_12g": {
+   "pi": 84,
+   "basis": "TESTED"
+  },
+  "gpu_arc_b570_10g": {
+   "pi": 73,
+   "basis": "TESTED"
+  },
+  "gpu_asus_rx7600_dual_evo_oc_8g": {
+   "pi": 78,
+   "basis": "TESTED"
+  },
+  "gpu_inno3d_rtx5060_twinx2_white_8g": {
+   "pi": 100,
+   "basis": "TESTED"
+  },
+  "gpu_asus_rtx5060_dual_oc_8g": {
+   "pi": 100,
+   "basis": "TESTED"
+  },
+  "gpu_powercolor_rx9060xt_reaper_8g": {
+   "pi": 105,
+   "basis": "TESTED"
+  },
+  "gpu_gigabyte_rtx5060ti_wf2max_8g": {
+   "pi": 114,
+   "basis": "TESTED"
+  },
+  "gpu_gigabyte_rtx3060_wf2oc_12g": {
+   "pi": 70,
+   "basis": "TESTED"
+  },
+  "gpu_galax_rtx5070ti_1click_16g": {
+   "pi": 192,
+   "basis": "TESTED"
+  },
+  "gpu_msi_rtx3050_ventus2x_6g": {
+   "pi": 40,
+   "basis": "ESTIMATE"
+  }
+ }
+}

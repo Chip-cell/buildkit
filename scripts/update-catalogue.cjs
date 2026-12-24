@@ -37,6 +37,24 @@ for(const [from,to] of Object.entries(merges)){if(merged(from))continue;
   if(!/_nano_/.test(from))target.history=onlyOnce([...target.history||[],...past]); // nano-texture glass costs more, so its prices stay out
   data.laptops=data.laptops.filter(x=>x.id!==from);delete data.prices.laptops[from];
 }
+// data/component-offers-*.json: the same part at another store. One offer per store and page; the older price moves to the history.
+for(const {rows} of dated('component-offers'))for(const {id,offer} of rows){
+  const record=data.prices.components[id];if(!record)throw Error('Missing part '+id);
+  const at=record.offers.findIndex(o=>o.sourceUrl===offer.sourceUrl);
+  if(at<0)record.offers.push(offer);else if(!(record.offers[at].priceAttemptedAt>offer.priceAttemptedAt))record.offers[at]=offer;
+  record.history=onlyOnce([...record.history||[],{observedAt:offer.checkedAt,retailer:offer.retailer,sku:offer.sku,price:offer.price,stock:offer.stock,sourceUrl:offer.sourceUrl}]);
+}
+// data/component-corrections-*.json: facts to change on a part, and prices no store ever showed.
+const calculated=/^(Derived estimate|Derived from 2026|Indian retail tracking)/;
+for(const {rows} of dated('component-corrections')){
+  if(rows.removeCalculatedEstimates)for(const list of Object.values(data.components))for(const item of list)if(calculated.test(item.estimateBasis||'')&&item.includedWithBoxedCpu!==true){item.representativeEstimate=null;item.estimateBasis='No store price on record.';}
+  for(const [id,{set,dropUnsourcedOffers}] of Object.entries(rows.parts)){
+    const item=Object.values(data.components).flat().find(x=>x.id===id);if(!item)throw Error('Missing part '+id);Object.assign(item,set);
+    if(dropUnsourcedOffers)for(const o of data.prices.components[id]?.offers||[])if(!o.sourceUrl)o.withdrawn=true; // no page to check it on, so it is never shown again
+  }
+}
+// data/performance-index-*.json: the gaming index and whether published tests back it.
+for(const {rows} of dated('performance-index'))for(const [id,{pi,basis}] of Object.entries(rows.parts)){const item=[...data.components.cpu,...data.components.gpu].find(x=>x.id===id);if(!item)throw Error('Missing part '+id);item.pi=pi;item.piBasis=basis;}
 const ids=new Set();
 for(const L of data.laptops){if(ids.has(L.id))throw new Error('Duplicate id '+L.id);ids.add(L.id);}
 const offers=Object.values(data.prices.laptops).flatMap(x=>x.offers||[]);

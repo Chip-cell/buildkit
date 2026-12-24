@@ -1,0 +1,1674 @@
+[
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_asus_rx7600_dual_evo_oc_8g",
+   "n": "ASUS Dual Radeon RX 7600 EVO OC 8GB",
+   "status": "VALUE",
+   "tdp": 165,
+   "len": null,
+   "slots": 2.5,
+   "conn": "8-pin",
+   "pi": 78,
+   "exact": true,
+   "vram": 8,
+   "rec": 550,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "Radeon RX 7600 8GB",
+   "boardModel": "ASUS Dual Radeon RX 7600 EVO OC 8GB",
+   "lengthMm": null,
+   "thicknessSlots": 2.5,
+   "powerConnector": "8-pin",
+   "exactPhysicalData": false,
+   "specSource": "https://mdcomputers.in/product/asus-dual-graphics-card-rx7600-o8g-evo",
+   "specSourceNote": "Store page: 2.5 slots, one 8-pin connector, 550W supply. Length is not stated."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "DUAL-RX7600-O8G-EVO",
+     "price": 41422,
+     "mrp": 66750,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://mdcomputers.in/product/asus-dual-graphics-card-rx7600-o8g-evo",
+     "canonicalUrl": "https://mdcomputers.in/product/asus-dual-graphics-card-rx7600-o8g-evo",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "MDComputers",
+     "sku": "DUAL-RX7600-O8G-EVO",
+     "price": 41422,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/asus-dual-graphics-card-rx7600-o8g-evo"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_inno3d_rtx5060_twinx2_white_8g",
+   "n": "INNO3D GeForce RTX 5060 Twin X2 OC White 8GB",
+   "status": "CURRENT",
+   "tdp": 145,
+   "len": null,
+   "slots": 2,
+   "conn": "8-pin",
+   "pi": 100,
+   "exact": true,
+   "vram": 8,
+   "rec": 550,
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "GeForce RTX 5060 8GB",
+   "boardModel": "INNO3D GeForce RTX 5060 Twin X2 OC White 8GB",
+   "lengthMm": null,
+   "thicknessSlots": 2,
+   "powerConnector": "8-pin",
+   "exactPhysicalData": false,
+   "specSource": "https://mdcomputers.in/product/inno3d-rtx5060-twin-x2-oc-graphics-card-n50602-08d7x-195070w",
+   "specSourceNote": "Store page: 2 slots, one 8-pin connector, 550W supply. Length is not stated."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "N50602-08D7X-195070W",
+     "price": 55866,
+     "mrp": 70000,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://mdcomputers.in/product/inno3d-rtx5060-twin-x2-oc-graphics-card-n50602-08d7x-195070w",
+     "canonicalUrl": "https://mdcomputers.in/product/inno3d-rtx5060-twin-x2-oc-graphics-card-n50602-08d7x-195070w",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "MDComputers",
+     "sku": "N50602-08D7X-195070W",
+     "price": 55866,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/inno3d-rtx5060-twin-x2-oc-graphics-card-n50602-08d7x-195070w"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_asus_rtx5060_dual_oc_8g",
+   "n": "ASUS Dual GeForce RTX 5060 OC 8GB",
+   "status": "CURRENT",
+   "tdp": 145,
+   "len": 228,
+   "slots": 2.5,
+   "conn": "8-pin",
+   "pi": 100,
+   "exact": true,
+   "vram": 8,
+   "rec": 550,
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "GeForce RTX 5060 8GB",
+   "boardModel": "ASUS Dual GeForce RTX 5060 OC 8GB",
+   "lengthMm": 228,
+   "thicknessSlots": 2.5,
+   "powerConnector": "8-pin",
+   "exactPhysicalData": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/asus-dual-geforce-rtx-5060-8gb-gddr7-oc-edition-graphic-card-dual-rtx5060-o8g/",
+   "specSourceNote": "Store page: 228 x 123 x 50 mm, one 8-pin connector, 550W supply. 50 mm is 2.5 slots."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "DUAL-RTX5060-O8G",
+     "price": 60660,
+     "mrp": 100696,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-dual-geforce-rtx-5060-8gb-gddr7-oc-edition-graphic-card-dual-rtx5060-o8g/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-dual-geforce-rtx-5060-8gb-gddr7-oc-edition-graphic-card-dual-rtx5060-o8g/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "DUAL-RTX5060-O8G",
+     "price": 60660,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-dual-geforce-rtx-5060-8gb-gddr7-oc-edition-graphic-card-dual-rtx5060-o8g/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_powercolor_rx9060xt_reaper_8g",
+   "n": "PowerColor Reaper Radeon RX 9060 XT 8GB",
+   "status": "CURRENT",
+   "tdp": 150,
+   "len": null,
+   "slots": null,
+   "conn": "8-pin",
+   "pi": 105,
+   "exact": true,
+   "vram": 8,
+   "rec": 500,
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "Radeon RX 9060 XT 8GB",
+   "boardModel": "PowerColor Reaper Radeon RX 9060 XT 8GB",
+   "lengthMm": null,
+   "thicknessSlots": null,
+   "powerConnector": "8-pin",
+   "exactPhysicalData": false,
+   "specSource": "https://mdcomputers.in/product/power-color-reaper-graphics-card-rx9060xt-8g-a",
+   "specSourceNote": "Store page: one 8-pin connector, 500W supply. Length and thickness are not stated."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "RX9060XT-8G-A",
+     "price": 54300,
+     "mrp": null,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://mdcomputers.in/product/power-color-reaper-graphics-card-rx9060xt-8g-a",
+     "canonicalUrl": "https://mdcomputers.in/product/power-color-reaper-graphics-card-rx9060xt-8g-a",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Read on this part's own store page on 23 December. The store's list showed the same price on 24 December.",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "MDComputers",
+     "sku": "RX9060XT-8G-A",
+     "price": 54300,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/power-color-reaper-graphics-card-rx9060xt-8g-a"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_gigabyte_rtx5060ti_wf2max_8g",
+   "n": "Gigabyte GeForce RTX 5060 Ti Windforce Max OC 8GB",
+   "status": "CURRENT",
+   "tdp": 180,
+   "len": 208,
+   "slots": null,
+   "conn": "8-pin",
+   "pi": 114,
+   "exact": true,
+   "vram": 8,
+   "rec": 650,
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "GeForce RTX 5060 Ti 8GB",
+   "boardModel": "Gigabyte GeForce RTX 5060 Ti Windforce Max OC 8GB",
+   "lengthMm": 208,
+   "thicknessSlots": null,
+   "powerConnector": "8-pin",
+   "exactPhysicalData": false,
+   "specSource": "https://mdcomputers.in/product/gigabyte-rtx-5060-ti-windforce-gpu-gv-n506twf2max-oc-8gd",
+   "specSourceNote": "Store page: 208 mm long, one 8-pin connector, 650W supply. Slot count is not stated."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "GV-N506TWF2MAX-OC-8GD",
+     "price": 58273,
+     "mrp": 156750,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://mdcomputers.in/product/gigabyte-rtx-5060-ti-windforce-gpu-gv-n506twf2max-oc-8gd",
+     "canonicalUrl": "https://mdcomputers.in/product/gigabyte-rtx-5060-ti-windforce-gpu-gv-n506twf2max-oc-8gd",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Read on this part's own store page on 23 December. The store's list showed the same price on 24 December.",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "MDComputers",
+     "sku": "GV-N506TWF2MAX-OC-8GD",
+     "price": 58273,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/gigabyte-rtx-5060-ti-windforce-gpu-gv-n506twf2max-oc-8gd"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_msi_rtx3050_ventus2x_6g",
+   "n": "MSI GeForce RTX 3050 Ventus 2X E 6GB OC",
+   "status": "VALUE",
+   "tdp": 70,
+   "len": null,
+   "slots": null,
+   "conn": null,
+   "pi": 40,
+   "exact": true,
+   "vram": 6,
+   "rec": 300,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "GeForce RTX 3050 6GB",
+   "boardModel": "MSI GeForce RTX 3050 Ventus 2X E 6GB OC",
+   "lengthMm": null,
+   "thicknessSlots": null,
+   "powerConnector": null,
+   "exactPhysicalData": false,
+   "specSource": "https://mdcomputers.in/product/msi-ventus-graphics-card-rtx-3050-2x-e-6gb-oc",
+   "specSourceNote": "Store page: 6GB, 96-bit, 300W supply. Length, thickness and power connector are not stated."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "RTX-3050-VENTUS-2X-E-6G-OC",
+     "price": 27581,
+     "mrp": 33999,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://mdcomputers.in/product/msi-ventus-graphics-card-rtx-3050-2x-e-6gb-oc",
+     "canonicalUrl": "https://mdcomputers.in/product/msi-ventus-graphics-card-rtx-3050-2x-e-6gb-oc",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "MDComputers",
+     "sku": "RTX-3050-VENTUS-2X-E-6G-OC",
+     "price": 27581,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/msi-ventus-graphics-card-rtx-3050-2x-e-6gb-oc"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_gigabyte_rtx3060_wf2oc_12g",
+   "n": "Gigabyte GeForce RTX 3060 Windforce OC 12GB",
+   "status": "VALUE",
+   "tdp": 170,
+   "len": 198,
+   "slots": 2,
+   "conn": "8-pin",
+   "pi": 70,
+   "exact": true,
+   "vram": 12,
+   "rec": 550,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "GeForce RTX 3060 12GB",
+   "boardModel": "Gigabyte GeForce RTX 3060 Windforce OC 12GB",
+   "lengthMm": 198,
+   "thicknessSlots": 2,
+   "powerConnector": "8-pin",
+   "exactPhysicalData": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/gigabyte-geforce-rtx-3060-windforce-oc-12gb-gddr6-graphic-card-gv-n3060wf2oc-12gd/",
+   "specSourceNote": "Store page: 198 x 121 x 39 mm, one 8-pin connector, 550W supply. 39 mm is 2 slots."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "GV-N3060WF2OC-12GD",
+     "price": 51658,
+     "mrp": 85753,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/gigabyte-geforce-rtx-3060-windforce-oc-12gb-gddr6-graphic-card-gv-n3060wf2oc-12gd/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/gigabyte-geforce-rtx-3060-windforce-oc-12gb-gddr6-graphic-card-gv-n3060wf2oc-12gd/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "GV-N3060WF2OC-12GD",
+     "price": 51658,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/gigabyte-geforce-rtx-3060-windforce-oc-12gb-gddr6-graphic-card-gv-n3060wf2oc-12gd/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "gpu",
+  "component": {
+   "id": "gpu_galax_rtx5070ti_1click_16g",
+   "n": "GALAX GeForce RTX 5070 Ti 1-Click OC EX Gamer 16GB",
+   "status": "CURRENT",
+   "tdp": 300,
+   "len": 334,
+   "slots": 2.6,
+   "conn": "16-pin",
+   "pi": 192,
+   "exact": true,
+   "vram": 16,
+   "rec": 750,
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "gpuChip": "GeForce RTX 5070 Ti 16GB",
+   "boardModel": "GALAX GeForce RTX 5070 Ti 1-Click OC EX Gamer 16GB",
+   "lengthMm": 334,
+   "thicknessSlots": 2.6,
+   "powerConnector": "16-pin",
+   "exactPhysicalData": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/galax-geforce-rtx-5070-ti-1-click-oc-ex-gamer-rgb-black-16gb-gddr7-graphic-card/",
+   "specSourceNote": "Store page: 334 x 144 x 52 mm with bracket, 16-pin connector with a 2x8-pin adapter. 750W follows NVIDIA's figure for this chip."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "57IZN6MDBUEX",
+     "price": 167400,
+     "mrp": 199999,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/galax-geforce-rtx-5070-ti-1-click-oc-ex-gamer-rgb-black-16gb-gddr7-graphic-card/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/galax-geforce-rtx-5070-ti-1-click-oc-ex-gamer-rgb-black-16gb-gddr7-graphic-card/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "57IZN6MDBUEX",
+     "price": 167400,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/galax-geforce-rtx-5070-ti-1-click-oc-ex-gamer-rgb-black-16gb-gddr7-graphic-card/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "ram",
+  "component": {
+   "id": "ram_crucial_16_ddr4_2x8_cb8gu3200",
+   "n": "Crucial 16GB (2×8GB) DDR4-3200 CL22",
+   "status": "VALUE",
+   "gb": 16,
+   "ddr": "DDR4",
+   "mts": 3200,
+   "exact": true,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "capacityGB": 16,
+   "sticks": 2,
+   "modules": 2,
+   "casLatency": 22,
+   "expo": null,
+   "xmp": null,
+   "heightMm": null,
+   "model": "CB8GU3200",
+   "specSource": "https://mdcomputers.in/product/crucial-ram-cb8gu3200",
+   "specSourceNote": "Two of the same single stick, priced as two. Not a factory-matched kit."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "MDComputers",
+     "sku": "CB8GU3200",
+     "price": 11198,
+     "mrp": 36800,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://mdcomputers.in/product/crucial-ram-cb8gu3200",
+     "canonicalUrl": "https://mdcomputers.in/product/crucial-ram-cb8gu3200",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Read on this part's own store page on 23 December. The store's list showed the same price on 24 December. Price is for two.",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE",
+     "unitPrice": 5599,
+     "quantity": 2
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "MDComputers",
+     "sku": "CB8GU3200",
+     "price": 11198,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://mdcomputers.in/product/crucial-ram-cb8gu3200"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "ram",
+  "component": {
+   "id": "ram_adata_32_ddr4_2x16_premier",
+   "n": "ADATA Premier 32GB (2×16GB) DDR4-3200 CL22",
+   "status": "VALUE",
+   "gb": 32,
+   "ddr": "DDR4",
+   "mts": 3200,
+   "exact": true,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "capacityGB": 32,
+   "sticks": 2,
+   "modules": 2,
+   "casLatency": 22,
+   "expo": null,
+   "xmp": null,
+   "heightMm": null,
+   "model": "AD4U320016G22-SGN",
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/adata-premier-16gb-16gbx1-ddr4-3200mhz-desktop-memory-ad4u320016g22-sgn/",
+   "specSourceNote": "Two of the same single stick, priced as two. Not a factory-matched kit."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "AD4U320016G22-SGN",
+     "price": 26998,
+     "mrp": 44818,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-premier-16gb-16gbx1-ddr4-3200mhz-desktop-memory-ad4u320016g22-sgn/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-premier-16gb-16gbx1-ddr4-3200mhz-desktop-memory-ad4u320016g22-sgn/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE",
+     "unitPrice": 13499,
+     "quantity": 2
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "AD4U320016G22-SGN",
+     "price": 26998,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-premier-16gb-16gbx1-ddr4-3200mhz-desktop-memory-ad4u320016g22-sgn/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "ram",
+  "component": {
+   "id": "ram_adata_16_ddr5_4800",
+   "n": "ADATA 16GB (1×16GB) DDR5-4800",
+   "status": "VALUE",
+   "gb": 16,
+   "ddr": "DDR5",
+   "mts": 4800,
+   "exact": true,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "capacityGB": 16,
+   "sticks": 1,
+   "modules": 1,
+   "casLatency": null,
+   "expo": null,
+   "xmp": null,
+   "heightMm": null,
+   "model": "AD5U480016G-S",
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/adata-16gb-ddr5-4800mhz-dektop-memory-ad5u480016g-s/",
+   "specSourceNote": "One stick. Add a second later for dual-channel."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "AD5U480016G-S",
+     "price": 22940,
+     "mrp": 35000,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-16gb-ddr5-4800mhz-dektop-memory-ad5u480016g-s/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-16gb-ddr5-4800mhz-dektop-memory-ad5u480016g-s/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "AD5U480016G-S",
+     "price": 22940,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-16gb-ddr5-4800mhz-dektop-memory-ad5u480016g-s/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "ram",
+  "component": {
+   "id": "ram_adata_32_ddr5_2x16_4800",
+   "n": "ADATA 32GB (2×16GB) DDR5-4800",
+   "status": "VALUE",
+   "gb": 32,
+   "ddr": "DDR5",
+   "mts": 4800,
+   "exact": true,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "capacityGB": 32,
+   "sticks": 2,
+   "modules": 2,
+   "casLatency": null,
+   "expo": null,
+   "xmp": null,
+   "heightMm": null,
+   "model": "AD5U480016G-S",
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/adata-16gb-ddr5-4800mhz-dektop-memory-ad5u480016g-s/",
+   "specSourceNote": "Two of the same single stick, priced as two. Not a factory-matched kit."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "AD5U480016G-S",
+     "price": 45880,
+     "mrp": 70000,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-16gb-ddr5-4800mhz-dektop-memory-ad5u480016g-s/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-16gb-ddr5-4800mhz-dektop-memory-ad5u480016g-s/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE",
+     "unitPrice": 22940,
+     "quantity": 2
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "AD5U480016G-S",
+     "price": 45880,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-16gb-ddr5-4800mhz-dektop-memory-ad5u480016g-s/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "mobo",
+  "component": {
+   "id": "mb_asrock_b550m_wifi_se",
+   "n": "ASRock B550M WiFi SE",
+   "status": "VALUE",
+   "socket": "AM4",
+   "chipset": "B550",
+   "ddr": "DDR4",
+   "ff": "mATX",
+   "wifi": true,
+   "bluetooth": true,
+   "m2": 1,
+   "pcieGen": 4,
+   "usbcHeader": null,
+   "vrm": null,
+   "exact": true,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "frontUsbcHeader": null,
+   "dimmSlots": 4,
+   "sata": 4,
+   "maxRamGB": null,
+   "lanGbps": 1,
+   "rearUsbc": null,
+   "biosFlashback": null,
+   "supportedCpuGenerations": [
+    "ZEN3"
+   ],
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/asrock-b550m-wifi-se-amd-motherboard/",
+   "specSourceNote": "Store page: 4 DDR4 slots, one M.2 drive slot, Wi-Fi 5, Bluetooth 4.2, gigabit LAN, Ryzen 5000 (Vermeer) supported."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "B550M WiFi SE",
+     "price": 9672,
+     "mrp": 13500,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/asrock-b550m-wifi-se-amd-motherboard/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/asrock-b550m-wifi-se-amd-motherboard/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "B550M WiFi SE",
+     "price": 9672,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/asrock-b550m-wifi-se-amd-motherboard/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "mobo",
+  "component": {
+   "id": "mb_asus_b650m_ayw_wifi",
+   "n": "ASUS B650M-AYW WiFi",
+   "status": "VALUE",
+   "socket": "AM5",
+   "chipset": "B650",
+   "ddr": "DDR5",
+   "ff": "mATX",
+   "wifi": true,
+   "bluetooth": true,
+   "m2": 2,
+   "pcieGen": 4,
+   "usbcHeader": true,
+   "vrm": null,
+   "exact": true,
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "frontUsbcHeader": true,
+   "dimmSlots": 2,
+   "sata": 4,
+   "maxRamGB": 96,
+   "lanGbps": 2.5,
+   "rearUsbc": true,
+   "biosFlashback": null,
+   "supportedCpuGenerations": [
+    "ZEN4",
+    "ZEN5"
+   ],
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/asus-b650m-ayw-wifi-b650-ddr5-m-atx-motherboard/",
+   "specSourceNote": "Store page: DDR5 up to 96GB, two M.2 drive slots, 2.5Gb LAN, Wi-Fi 6, front USB-C header, Ryzen 7000, 8000 and 9000 supported."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "B650M-AYW WIFI",
+     "price": 10676,
+     "mrp": 17323,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-b650m-ayw-wifi-b650-ddr5-m-atx-motherboard/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-b650m-ayw-wifi-b650-ddr5-m-atx-motherboard/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "B650M-AYW WIFI",
+     "price": 10676,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-b650m-ayw-wifi-b650-ddr5-m-atx-motherboard/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "cool",
+  "component": {
+   "id": "cool_cm_hyper212_3dhp",
+   "n": "Cooler Master Hyper 212 3DHP ARGB",
+   "status": "CURRENT",
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "suitabilityTier": 2,
+   "cls": 2,
+   "heightMm": null,
+   "coolH": null,
+   "radiatorSize": null,
+   "aioRad": null,
+   "socketSupport": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "exact": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/cooler-master-hyper-212-3dhp-argb-120mm-cpu-air-cooler-may-t2hp-217pa-r1/",
+   "specSourceNote": "Store page lists AM4, AM5, LGA1700 and LGA1851. Height is not stated."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "MAY-T2HP-217PA-R1",
+     "price": 2725,
+     "mrp": 4999,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/cooler-master-hyper-212-3dhp-argb-120mm-cpu-air-cooler-may-t2hp-217pa-r1/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/cooler-master-hyper-212-3dhp-argb-120mm-cpu-air-cooler-may-t2hp-217pa-r1/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "MAY-T2HP-217PA-R1",
+     "price": 2725,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/cooler-master-hyper-212-3dhp-argb-120mm-cpu-air-cooler-may-t2hp-217pa-r1/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "cool",
+  "component": {
+   "id": "cool_deepcool_ak400_digital_se",
+   "n": "DeepCool AK400 Digital SE",
+   "status": "CURRENT",
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "suitabilityTier": 2,
+   "cls": 2,
+   "heightMm": 157,
+   "coolH": 157,
+   "radiatorSize": null,
+   "aioRad": null,
+   "socketSupport": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "exact": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/deepcool-ak400-digital-se-cpu-air-cooler-r-ak400-bkadmn-gjd/",
+   "specSourceNote": "Store page: 126 x 97 x 157 mm, single tower."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "R-AK400-BKADMN-GJD",
+     "price": 2976,
+     "mrp": 5999,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-ak400-digital-se-cpu-air-cooler-r-ak400-bkadmn-gjd/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-ak400-digital-se-cpu-air-cooler-r-ak400-bkadmn-gjd/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "R-AK400-BKADMN-GJD",
+     "price": 2976,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-ak400-digital-se-cpu-air-cooler-r-ak400-bkadmn-gjd/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "cool",
+  "component": {
+   "id": "cool_deepcool_le240_v2",
+   "n": "DeepCool LE240 V2 ARGB 240mm",
+   "status": "CURRENT",
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "suitabilityTier": 3,
+   "cls": 3,
+   "heightMm": null,
+   "coolH": null,
+   "radiatorSize": 240,
+   "aioRad": 240,
+   "socketSupport": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "exact": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/deepcool-le240-v2-argb-240mm-cpu-liquid-cooler-r-le240-bkammc-g-2/",
+   "specSourceNote": "Store page: 240mm radiator. Lists AM4, AM5, LGA1700 and LGA1851."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "R-LE240-BKAMMC-G-2",
+     "price": 5208,
+     "mrp": 9999,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-le240-v2-argb-240mm-cpu-liquid-cooler-r-le240-bkammc-g-2/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-le240-v2-argb-240mm-cpu-liquid-cooler-r-le240-bkammc-g-2/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "R-LE240-BKAMMC-G-2",
+     "price": 5208,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-le240-v2-argb-240mm-cpu-liquid-cooler-r-le240-bkammc-g-2/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "cool",
+  "component": {
+   "id": "cool_deepcool_le360_v2_wh",
+   "n": "DeepCool LE360 V2 ARGB 360mm White",
+   "status": "CURRENT",
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming",
+    "office"
+   ],
+   "suitabilityTier": 4,
+   "cls": 4,
+   "heightMm": null,
+   "coolH": null,
+   "radiatorSize": 360,
+   "aioRad": 360,
+   "socketSupport": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "exact": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/deepcool-le360-wh-v2-argb-360mm-cpu-liquid-cooler-r-le360-whammn-g-2/",
+   "specSourceNote": "Store page: 360mm radiator. Lists AM4, AM5, LGA1700 and LGA1851."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "R-LE360-WHAMMN-G-2",
+     "price": 6634,
+     "mrp": 9999,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-le360-wh-v2-argb-360mm-cpu-liquid-cooler-r-le360-whammn-g-2/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-le360-wh-v2-argb-360mm-cpu-liquid-cooler-r-le360-whammn-g-2/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "R-LE360-WHAMMN-G-2",
+     "price": 6634,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/deepcool-le360-wh-v2-argb-360mm-cpu-liquid-cooler-r-le360-whammn-g-2/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "kase",
+  "component": {
+   "id": "case_cm_cmp520",
+   "n": "Cooler Master CMP520 ARGB",
+   "status": "CURRENT",
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "formFactors": [
+    "ATX",
+    "mATX",
+    "Mini-ITX"
+   ],
+   "ff": "ATX",
+   "gpuClearanceMm": 325,
+   "clr": 325,
+   "maxGpuSlots": null,
+   "maxCoolerHeightMm": 161,
+   "maxCoolH": 161,
+   "maxPsuLengthMm": 160,
+   "radiatorFront": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "radiatorTop": [
+    120,
+    240
+   ],
+   "aioSupport": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "includedFans": 3,
+   "fans": 3,
+   "frontMesh": null,
+   "frontUsbc": false,
+   "exact": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/cooler-master-cmp-520-atx-mid-tower-cabinet-black-cp520-kgnn-s00/",
+   "specSourceNote": "Store page: 350mm card room without front fans, counted here as 325mm with them. 161mm cooler, 160mm supply, three fans."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "CP520-KGNN-S00",
+     "price": 4800,
+     "mrp": 7200,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/cooler-master-cmp-520-atx-mid-tower-cabinet-black-cp520-kgnn-s00/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/cooler-master-cmp-520-atx-mid-tower-cabinet-black-cp520-kgnn-s00/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "CP520-KGNN-S00",
+     "price": 4800,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/cooler-master-cmp-520-atx-mid-tower-cabinet-black-cp520-kgnn-s00/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "kase",
+  "component": {
+   "id": "case_corsair_3000d_rgb",
+   "n": "Corsair 3000D RGB Airflow",
+   "status": "CURRENT",
+   "generationStatus": "CURRENT",
+   "recommendedUses": [
+    "gaming"
+   ],
+   "formFactors": [
+    "ATX",
+    "mATX",
+    "Mini-ITX"
+   ],
+   "ff": "ATX",
+   "gpuClearanceMm": 360,
+   "clr": 360,
+   "maxGpuSlots": null,
+   "maxCoolerHeightMm": 170,
+   "maxCoolH": 170,
+   "maxPsuLengthMm": 220,
+   "radiatorFront": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "radiatorTop": [
+    120,
+    140,
+    240
+   ],
+   "aioSupport": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "includedFans": 3,
+   "fans": 3,
+   "frontMesh": true,
+   "frontUsbc": null,
+   "exact": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/corsair-3000d-rgb-airflow-mid-tower-atx-cabinet-black-cc-9011255-ww/",
+   "specSourceNote": "Store page: 360mm card, 170mm cooler, 220mm supply."
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "CC-9011255-WW",
+     "price": 9238,
+     "mrp": 13500,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/corsair-3000d-rgb-airflow-mid-tower-atx-cabinet-black-cc-9011255-ww/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/corsair-3000d-rgb-airflow-mid-tower-atx-cabinet-black-cc-9011255-ww/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "CC-9011255-WW",
+     "price": 9238,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/corsair-3000d-rgb-airflow-mid-tower-atx-cabinet-black-cc-9011255-ww/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "ssd",
+  "component": {
+   "id": "ssd_adata_su650_512_sata",
+   "n": "ADATA Ultimate SU650 512GB SATA",
+   "status": "VALUE",
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "budget",
+    "office"
+   ],
+   "tb": 0.5,
+   "capacityGB": 500,
+   "gen": 0,
+   "interface": "SATA",
+   "exact": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/adata-ultimate-su650-512gb-sata-iii-internal-solid-state-drive-asu650ss-512gt-r/"
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "ASU650SS-512GT-R",
+     "price": 7854,
+     "mrp": 13038,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-ultimate-su650-512gb-sata-iii-internal-solid-state-drive-asu650ss-512gt-r/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-ultimate-su650-512gb-sata-iii-internal-solid-state-drive-asu650ss-512gt-r/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "ASU650SS-512GT-R",
+     "price": 7854,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/adata-ultimate-su650-512gb-sata-iii-internal-solid-state-drive-asu650ss-512gt-r/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ },
+ {
+  "group": "ssd",
+  "component": {
+   "id": "ssd_asus_jogeek_p4x4_512",
+   "n": "ASUS Jogeek P4X4 512GB NVMe Gen4",
+   "status": "VALUE",
+   "generationStatus": "VALUE",
+   "recommendedUses": [
+    "budget",
+    "office"
+   ],
+   "tb": 0.5,
+   "capacityGB": 500,
+   "gen": 4,
+   "interface": "NVME",
+   "exact": true,
+   "specSource": "https://www.primeabgb.com/online-price-reviews-india/asus-jogeek-p4x4-gen4-512gb-m-2-2280-nvme-ssd-ssd-512gb-2280-nvme/"
+  },
+  "priceRecord": {
+   "offers": [
+    {
+     "retailer": "PrimeABGB",
+     "sku": "SSD-512GB-2280-NVME",
+     "price": 10478,
+     "mrp": 14500,
+     "inStock": true,
+     "stock": "IN_STOCK",
+     "checkedAt": "2026-12-24",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-jogeek-p4x4-gen4-512gb-m-2-2280-nvme-ssd-ssd-512gb-2280-nvme/",
+     "canonicalUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-jogeek-p4x4-gen4-512gb-m-2-2280-nvme-ssd-ssd-512gb-2280-nvme/",
+     "region": "India",
+     "offerType": "ONLINE",
+     "exactSkuMatch": true,
+     "linkStatus": "VERIFIED",
+     "linkCheckedAt": "2026-12-24",
+     "skuSource": "Matched against the exact retailer product page on 2026-12-24.",
+     "priceCheckStatus": "VERIFIED_PRICE_IN_STOCK",
+     "priceAttemptedAt": "2026-12-24",
+     "priceCheckNote": "Price and stock on this part's own store page",
+     "configurationVerified": true,
+     "httpStatus": 200,
+     "sourceQuality": "PRODUCT_PAGE",
+     "listingSourced": false,
+     "operatorSupplied": false,
+     "checkedFields": [
+      "sku",
+      "price",
+      "stock"
+     ],
+     "priceEvidenceMethod": "PRODUCT_PAGE"
+    }
+   ],
+   "history": [
+    {
+     "observedAt": "2026-12-24",
+     "retailer": "PrimeABGB",
+     "sku": "SSD-512GB-2280-NVME",
+     "price": 10478,
+     "stock": "IN_STOCK",
+     "sourceUrl": "https://www.primeabgb.com/online-price-reviews-india/asus-jogeek-p4x4-gen4-512gb-m-2-2280-nvme-ssd-ssd-512gb-2280-nvme/"
+    }
+   ],
+   "verifiedAt": "2026-12-24"
+  }
+ }
+]

@@ -49,4 +49,14 @@ function gpuKey(name,vram){const s=clean(name);let m;
   if(m=s.match(/Arc (A\d{3}M)\b/i))return 'Intel Arc '+up(m[1]);
   if(m=s.match(/^Apple (M\d(?: Pro| Max)?|A1\d Pro) \(GPU - (\d+) cores?\)$/i))return 'Apple '+m[1]+' ('+m[2]+'-core graphics)';
   return null;}
-module.exports={clean,cpuKey,cpuPlace,gpuKey};
+// Desktop graphics cards only. Kept to families whose laptop chips always say so in their name (RTX 30 and newer, Radeon RX 5000 and
+// newer, Arc A and B). Older GeForce names such as "RTX 2060" can be either, and "RTX 3050" covers a 6GB and an 8GB card, so both are skipped.
+function cardKey(name){const s=clean(name);let m;
+  if(/laptop|max-q|mobile|\bPRO\b|quadro|zluda|\bada\b|RTX A|OEM|5090 D|4090 D/i.test(s))return null;
+  if(m=s.match(/^(?:NVIDIA )?(?:GeForce )?RTX ([345]0[5-9]0)( Ti SUPER| SUPER| Ti)?(?: \d+GB)?$/i)){if(m[1]==='3050')return null;return 'RTX '+m[1]+({' ti super':' Ti SUPER',' super':' SUPER',' ti':' Ti'}[(m[2]||'').toLowerCase()]||'');}
+  if(m=s.match(/^(?:AMD )?Radeon RX (\d{4})( XTX| XT| GRE)?(?: \d+GB)?$/i))return Number(m[1])>=5000?'Radeon RX '+m[1]+up(m[2]||''):null;
+  if(m=s.match(/^(?:Intel )?Arc ([AB]\d{3})(?: Graphics)?(?: \d+GB)?$/i))return 'Intel Arc '+up(m[1]);
+  return null;}
+// Graphics built into a processor. Everything else in a laptop is a separate graphics chip.
+const integrated=key=>/^Apple |^Radeon \d{3,4}M$|^Intel Arc (1[34]0|B3[79]0)/.test(key);
+module.exports={clean,cpuKey,cpuPlace,gpuKey,cardKey,integrated};

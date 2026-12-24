@@ -1,0 +1,101 @@
+{
+ "readOn": "2026-12-24",
+ "removeCalculatedEstimates": true,
+ "why": "132 part prices came from a formula fitted in August 2026, and 11 from overseas price tracking. No store ever showed them. Graphics and memory prices have since risen far above them.",
+ "parts": {
+  "gpu_rtx5060_8g": {
+   "set": {
+    "representativeEstimate": 55866,
+    "estimateBasis": "Lowest price for an RTX 5060 8GB in the MDComputers list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rtx5060ti_8g": {
+   "set": {
+    "representativeEstimate": 58273,
+    "estimateBasis": "Lowest price for an RTX 5060 Ti 8GB in the MDComputers list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rtx5060ti_16g": {
+   "set": {
+    "representativeEstimate": 99195,
+    "estimateBasis": "Lowest price for an RTX 5060 Ti 16GB in the MDComputers list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rtx5070_12g": {
+   "set": {
+    "representativeEstimate": 107620,
+    "estimateBasis": "Lowest price for an RTX 5070 in the MDComputers list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rx9060xt_8g": {
+   "set": {
+    "representativeEstimate": 54300,
+    "estimateBasis": "Lowest price for an RX 9060 XT 8GB in the MDComputers list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rx9070gre_12g": {
+   "set": {
+    "representativeEstimate": 70999,
+    "estimateBasis": "Lowest price for an RX 9070 GRE in the MDComputers list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rtx4060_8g": {
+   "set": {
+    "representativeEstimate": 53000,
+    "estimateBasis": "Lowest price for an RTX 4060 in the MDComputers list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rx7900xt_20g": {
+   "set": {
+    "representativeEstimate": 93499,
+    "estimateBasis": "Lowest price for an RX 7900 XT in the MDComputers list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rtx5070ti_16g": {
+   "set": {
+    "representativeEstimate": 167400,
+    "estimateBasis": "Lowest price for an RTX 5070 Ti in the PrimeABGB list on 24 December 2026. The class entry is not a product you can buy."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "gpu_rx6600_8g": {
+   "set": {
+    "representativeEstimate": null,
+    "estimateBasis": "Not in the MDComputers or PrimeABGB lists on 24 December 2026."
+   },
+   "dropUnsourcedOffers": true
+  },
+  "cpu_amd_r5_7600x": {
+   "set": {
+    "box": false,
+    "boxNote": "Sold without a cooler."
+   }
+  },
+  "cpu_amd_r7_7700x": {
+   "set": {
+    "box": false,
+    "boxNote": "Sold without a cooler."
+   }
+  },
+  "cpu_intel_i5_13600k": {
+   "set": {
+    "box": false,
+    "boxNote": "Sold without a cooler."
+   }
+  },
+  "cpu_intel_i9_14900k": {
+   "set": {
+    "box": false,
+    "boxNote": "Sold without a cooler."
+   }
+  }
+ }
+}
