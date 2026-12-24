@@ -14,6 +14,14 @@ node scripts/check-site.cjs
 
 The check loads the actual inline application code, validates the sourced additions, checks price-evidence boundaries and unknown stock, exercises search and pagination, and checks desktop configurations across nine use/resolution combinations at ₹2,20,000. It is a regression check, not a replacement for browser testing or retailer verification.
 
+## Build engine, Performance Lab and comparison
+
+- `docs/platform-upgrade.md` holds the gap analysis, the plan, the assumptions and the known limits.
+- The builder makes three builds per budget. Only parts with a confirmed store price can be chosen, and a missing fact is shown as **Requires verification**.
+- `data/component-additions-*.json`, `component-offers-*.json`, `component-corrections-*.json` and `performance-index-*.json` feed `node scripts/update-catalogue.cjs`.
+- Benchmark scores come from `node scripts/summarise-blender.cjs <runs.json> <YYYY-MM-DD>`. One score never mixes Blender versions. Only the main version is ranked.
+- `python3 scripts/build_guides.py` rebuilds the guides. The ₹1 lakh PC guide must match the builder, and `check-site.cjs` tests this.
+
 ## Maintain sourced laptop additions
 
 The 29 sourced configurations recorded on 24 October 2026 are in `data/laptop-additions-2026-10-24.json`: 28 additions and one refreshed existing Nitro 5 Pro record. They span Acer Aspire, Swift, Nitro and Predator, ASUS Vivobook, TUF, ROG Strix, Zephyrus and ProArt, and HP Victus and HyperX OMEN. Each includes an exact SKU, a first-party India store URL, the observed date, and explicit unknown fields. Read the linked product page before changing a record. Do not copy specifications from a different SKU or manufacture a product URL.

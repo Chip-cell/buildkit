@@ -5155,7 +5155,7 @@ function renderGoals(){
 }
 function compatMarkup(checks,n){
   var rows=function(k){return checks.filter(function(c){return c[0]===k;}).map(function(c){return "<div class='crow'><div class='badge "+k+"'>"+COMPAT_WORD[k]+"</div><div class='cx'>"+c[1]+"</div></div>";}).join("");};
-  return "<p class='compat-sum'>"+(n.fail?"<b>"+n.fail+(n.fail===1?" part does":" parts do")+" not work together.</b> ":"<b>Nothing here clashes.</b> ")+(n.verify?n.verify+" detail"+(n.verify===1?" is":"s are")+" not in our records, so check "+(n.verify===1?"it":"them")+" before you buy.":"")+"</p>"+rows("fail")+rows("verify")+
+  return "<p class='compat-sum'>"+(n.fail?"<b>"+n.fail+(n.fail===1?" part does":" parts do")+" not work together.</b> ":"<b>Nothing here clashes.</b> ")+(n.verify?n.verify+" thing"+(n.verify===1?"":"s")+" to check before you buy.":"")+"</p>"+rows("fail")+rows("verify")+
     (n.pass?"<details class='compat-ok'><summary>"+n.pass+" confirmed compatible</summary>"+rows("pass")+"</details>":"")+priceLegend();
 }
 var WHY_ORDER=[["gpu","Graphics card"],["cpu","Processor"],["mobo","Motherboard"],["ram","Memory"],["ssd","Storage"],["psu","Power supply"],["cool","Cooler"],["kase","Case"]];
@@ -6732,7 +6732,7 @@ function renderHomeLive(){
   var status=integrated?"Ready for a graphics card":Math.round(gpuShare*100)+"% of the money is in graphics";
   var o=gameOutlook(cpu,gpu,ram,homeUc==="creator"?homeRes:homeRes),why=integrated?"The graphics are built into the processor. Good for everyday work and light games. Add a graphics card later for new AAA games.":homeUc==="esports"?s.__why.parts.cpu||"":"New games at "+(homeRes===2160?"4K":homeRes+"p")+": "+o[1];
   var checks=compatChecks(s,CAT,false);
-  var n=compatCount(checks),compat=n.fail?"Parts clash":n.verify?n.verify+" details to check":"All parts confirmed";
+  var n=compatCount(checks),compat=n.fail?"Parts clash":n.verify?n.verify+(n.verify===1?" detail":" details")+" to check":"All parts confirmed";
   byId("homeBuildPreview").innerHTML="<div class='home-preview-title'>Your "+fmt(homeBudget)+" build \u00B7 "+(homeRes===2160?"4K":homeRes+"p")+" \u00B7 "+(homeUc==="creator"?"Gaming + editing":homeUc==="esports"?"Esports":"AAA gaming")+"</div>"+
     "<div class='home-preview-cell'><div class='k'>CPU</div><div class='v'>"+esc(cpu.n)+"</div></div>"+
     "<div class='home-preview-cell'><div class='k'>GPU</div><div class='v'>"+esc(gpu.n)+"</div></div>"+
