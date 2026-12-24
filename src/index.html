@@ -361,7 +361,7 @@
       <div class="lab-view" role="group" aria-label="What to look at"><button type="button" data-lab="chips" aria-pressed="true">Chip scores</button><button type="button" data-lab="games" aria-pressed="false">Game check</button></div>
       <div id="labGames" hidden>
       <h2>Can your computer run it?</h2>
-      <p class="sec-lead">Game makers publish the parts they say you need for a set frame rate. Pick your parts, and BuildKit checks them against that list.</p>
+      <p class="sec-lead">Pick your parts and a game. BuildKit shows what the game&#39;s maker says you need, then what reviewers measured. The two stay in separate lists.</p>
       <section class="bm-vs gm-box" aria-label="Your computer and game">
         <div class="chips gm-kind" role="group" aria-label="Type of computer"><button type="button" class="chip" data-gmk="pc" aria-pressed="true">Desktop PC</button><button type="button" class="chip" data-gmk="laptop" aria-pressed="false">Laptop</button></div>
         <div class="gm-top"><div><div class="bm-vs-in" id="gmPc"></div>
@@ -381,7 +381,7 @@
       </div>
       <div id="labChips">
       <h2>How fast is each chip?</h2>
-      <p class="sec-lead">Compare processors and graphics chips on the same scale, with the number of computers behind each score. A score is not a game frame rate.</p>
+      <p class="sec-lead">Rank processors and graphics chips by what you will use them for. Every list has one kind of number, and says whether it was measured or worked out.</p>
       <div class="chips bm-kinds" role="group" aria-label="Type of chip">
         <button type="button" class="chip" data-bm="cpu" aria-pressed="true">Laptop processors</button>
         <button type="button" class="chip" data-bm="desk" aria-pressed="false">Desktop processors</button>
@@ -389,10 +389,8 @@
         <button type="button" class="chip" data-bm="dgpu" aria-pressed="false">Desktop graphics</button>
         <button type="button" class="chip" data-bm="igpu" aria-pressed="false">Built-in graphics</button>
       </div>
-      <div class="chips bm-metric" id="bmMetric" role="group" aria-label="What to rank by" hidden>
-        <button type="button" class="chip" data-bmm="game" aria-pressed="false">For games</button>
-        <button type="button" class="chip" data-bmm="render" aria-pressed="true">For video and 3D work</button>
-      </div>
+      <div class="chips bm-metric" id="bmMetric" role="group" aria-label="What to compare"></div>
+      <p class="bm-what" id="bmWhat"></p>
       <section class="bm-vs" aria-labelledby="bmVsTitle">
         <h3 id="bmVsTitle">Compare up to four chips</h3>
         <div class="bm-vs-in" id="bmSlots"></div>

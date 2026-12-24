@@ -1930,7 +1930,7 @@ byId("homeBudget").addEventListener("input",function(e){
   /* Debounced at 120ms: short enough to feel instant, long enough that a fast typist does
      not trigger a 588-record filter pass on every keystroke. */
   document.querySelectorAll("[data-bm]").forEach(function(b){b.addEventListener("click",function(){setBenchKind(b.dataset.bm);});});
-  document.querySelectorAll("[data-bmm]").forEach(function(b){b.addEventListener("click",function(){BM_METRICS[BM_KIND]=b.dataset.bmm;setBenchKind(BM_KIND);});});
+  byId("bmMetric").addEventListener("click",function(e){var b=e.target.closest("[data-bmm]");if(!b)return;BM_METRICS[BM_KIND]=b.dataset.bmm;setBenchKind(BM_KIND);var n=document.querySelector("[data-bmm='"+b.dataset.bmm+"']");if(n)n.focus({preventScroll:true});});
   byId("bmSlots").innerHTML=["First chip","Second chip","Third chip","Fourth chip"].map(function(t,i){return comboMarkup(BM_IDS[i],t,"Choose or type a chip");}).join("");
   byId("cmpSlots").innerHTML=["First","Second","Third","Fourth"].map(function(t,i){return comboMarkup(CMP_IDS[i],t,"Choose or type a laptop");}).join("");
   ["bmPrice","bmBrand","bmGen","bmMem","bmWatt","bmSort"].forEach(function(id){byId(id).addEventListener("change",function(){BM_SHOWN=25;renderBenchmarks();});});
@@ -2047,7 +2047,7 @@ function closeLaptopModal(){
 byId("modalCloseBtn").addEventListener("click",closeLaptopModal);
 byId("modalContent").addEventListener("click",function(e){
   var b=e.target.closest("[data-lapgame]");if(!b)return;var L=LAPTOPS.find(function(x){return x.id===b.dataset.lapgame;}),t=laptopGameTests(L)[0];
-  closeLaptopModal();GM.ready=true;GM.kind="laptop";GM.lap=L.id;GM.game=t.game;LAB_VIEW="games";if(currentTab!=="benchmarks")switchTab("benchmarks",true);setLabView("games");window.scrollTo(0,0);
+  closeLaptopModal();GM.ready=true;GM.kind="laptop";GM.lap=L.id;GM.game=t.t.game;LAB_VIEW="games";if(currentTab!=="benchmarks")switchTab("benchmarks",true);setLabView("games");window.scrollTo(0,0);
 });
 /* expose for programmatic close (§9.5) and automated tests */
 window.closeLaptopModal=closeLaptopModal;

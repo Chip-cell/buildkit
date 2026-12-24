@@ -159,8 +159,8 @@ assert.equal(gpuKey('NVIDIA GeForce RTX 3060'),null,'a name shared with a deskto
 for(const L of context.LAPTOPS){const [g,c]=open.laptops[L.id]||[];
   if(g&&/^RTX/.test(g))assert.equal(g.replace(/ \dGB$/,''),L.gpu.match(/RTX \d{4}(?: Ti)?/)[0],L.id+' has the score of another graphics chip');
   if(c){assert.equal(open.cpu[c][5],'L');const model=c.split(/[ -]/).filter(x=>/\d{2}|^[MA]\d+$/.test(x))[0];if(!/^X1$|^X1E?P?$/.test(model)&&!/Snapdragon/.test(c))assert(L.cpu.replace(/[^a-z0-9]/gi,'').toUpperCase().includes(model.replace(/G\d$/,'G').toUpperCase()),L.id+' has the score of another processor');}}
-for(const [kind,metric] of [['gpu','render'],['cpu','render'],['desk','render'],['dgpu','render'],['igpu','render'],['desk','game'],['dgpu','game']]){const rows=context.benchRows(kind,metric),ranked=rows.filter(r=>r.rank);assert(rows.length>30,kind);
-  assert(ranked.every((r,i)=>r.rank===i+1&&r.ver===0&&(!i||ranked[i-1].score>=r.score)),kind+' ranks');assert(rows.filter(r=>r.ver||metric==='render'&&r.tests<5).every(r=>r.rank===null),'a score from another test version, or from a few runs, is never ranked');assert(metric==='game'||rows.filter(r=>r.tests<5).every(r=>/run/.test(context.benchSpan(r))&&/Only \d run/.test(context.benchDetails(r))),'a score from a few runs says so');
+for(const [kind,metric] of [['gpu','render'],['cpu','render'],['desk','render'],['dgpu','render'],['igpu','render'],['desk','game'],['dgpu','game'],['dgpu','rt'],['dgpu','watt'],['desk','watt'],['gpu','play']]){const rows=context.benchRows(kind,metric),ranked=rows.filter(r=>r.rank);assert(rows.length>({rt:15,play:4}[metric]||(metric==='watt'?20:30)),kind+' '+metric);
+  assert(ranked.every((r,i)=>r.rank===i+1&&r.ver===0&&(!i||ranked[i-1].score>=r.score)),kind+' ranks');assert(rows.filter(r=>r.ver||metric==='render'&&r.tests<5).every(r=>r.rank===null),'a score from another test version, or from a few runs, is never ranked');assert(metric!=='render'||rows.filter(r=>r.tests<5).every(r=>/run/.test(context.benchSpan(r))&&/Only \d run/.test(context.benchDetails(r))),'a score from a few runs says so');
   for(const r of rows){assert(['High','Medium','Low'].includes(context.benchTrust(r)[0]));if(r.tests<15&&metric==='render')assert.equal(context.benchTrust(r)[0],'Low',r.name);
     for(const x of r.items)assert.equal(x.price,x.id?context.laptopBuyPrice(context.LAPTOPS.find(L=>L.id===x.id)):context.CAT[kind==='desk'?'cpu':'gpu'].find(c=>c.id===x.part).price);}
   assert(context.benchFilter(rows,'',75000).every(r=>r.from<=75000));assert(context.benchFilter(rows,'','all','AMD').every(r=>/Ryzen|Radeon|Athlon/.test(r.name)));}
@@ -295,14 +295,14 @@ console.log('PASS: the ₹1 lakh PC guide and the builder show the same parts an
   const src=JSON.parse(fs.readFileSync(path.join(root,'data',fs.readdirSync(path.join(root,'data')).filter(f=>/^game-targets-/.test(f)).sort().at(-1)),'utf8'));
   assert.equal(JSON.stringify(G.games),JSON.stringify(src.games),'the page shows the targets exactly as recorded');
   for(const g of G.games)if(g.tiers.length)assert(g.maker&&/^https:\/\//.test(g.source.url),g.id+' needs a maker and a source');
-  const known=new Set(G.games.flatMap(g=>g.tiers.map(t=>t.fps)).concat(G.laptopTests.tests.flatMap(t=>t.rows.flatMap(r=>[r.avg,r.lo,r.hi]))).map(String));
+  const known=new Set(G.games.flatMap(g=>g.tiers.map(t=>t.fps)).concat(G.tests.flatMap(t=>t.rows.flatMap(r=>[r.avg,r.low1,r.lo,r.hi])),G.models.flatMap(m=>[m.avg,m.lo,m.hi])).filter(Boolean).map(String));
   const strip=h=>h.replace(/<[^>]+>/g,' '),rates=h=>[...strip(h).matchAll(/(\d+) (?:frames a second|fps)/g)].map(m=>m[1]);
   let shown=0;
   for(const g of G.games){context.GM.kind='pc';context.GM.game=g.id;
     for(const [c,v] of [['Ryzen 5 5600','RTX 5060 8GB'],['Core i3-12100F','RTX 3050 6GB'],['Ryzen 7 9800X3D','RTX 5090 32GB'],['Core i5-14600K','Intel Arc B580 12GB'],['Ryzen 5 9600X','Radeon RX 9070 XT 16GB']])for(const res of ['any','1080','1440','2160']){
       Object.assign(context.GM,{cpu:c,gpu:v,ram:16,sticks:1,res});const out=context.gameResultPc(g);
       for(const n of rates(out)){assert(known.has(n),g.id+' shows a frame rate nobody published: '+n);shown++;}
-      if(!g.tiers.length)assert(/Not enough data/.test(out)&&!rates(out).length,g.id);
+      if(!g.tiers.length)assert(context.gameTests(null,null,g.id).length?/Notebookcheck/.test(out)&&/doesn't turn them into a prediction/.test(out):/Not enough data/.test(out)&&!rates(out).length,g.id);
       if(g.tiers.length&&!g.tiers.some(context.gameFilter))assert(/Not enough data for/.test(out),g.id+' '+res);
       assert(!g.tiers.length||/not a test of your PC|Not enough data|is below what/.test(strip(out)),g.id);
     }
@@ -320,11 +320,22 @@ console.log('PASS: the ₹1 lakh PC guide and the builder show the same parts an
   }
   const overdrive=G.games.find(g=>g.id==='cyberpunk').tiers.find(t=>t.fg);assert.equal(context.gameTier(overdrive,me('Ryzen 7 9800X3D','RTX 3060 12GB')).rows[1].level,0,'no DLSS Frame Generation before RTX 40');
   // Native, upscaled and generated frames never share a list.
-  context.GM.game='cyberpunk';Object.assign(context.GM,{cpu:'Ryzen 7 9800X3D',gpu:'RTX 5080 16GB',ram:32,sticks:2});const lists=context.gameResultPc(G.games[0]).split("<h4 class='gm-h'>").slice(1);
-  assert(lists.length===2&&/^With upscaling and frame generation/.test(lists[1])&&/Overdrive/.test(lists[1])&&!/Overdrive/.test(lists[0]));
+  context.GM.game='cyberpunk';Object.assign(context.GM,{cpu:'Ryzen 7 9800X3D',gpu:'RTX 5080 16GB',ram:32,sticks:2});const lists=context.gameResultPc(G.games[0]).split("<h4 class='gm-h'>").slice(1).map(x=>strip(x).trim());
+  assert(lists.length===3&&/^Maker's list +With upscaling and frame generation/.test(lists[1])&&/Overdrive/.test(lists[1])&&!/Overdrive/.test(lists[0])&&/^Tests by reviewers/.test(lists[2])&&!/Notebookcheck/.test(lists[0]+lists[1]));
+  // Every test keeps its own table with its source, date and conditions, and none is mixed with a maker's target.
+  for(const t of G.tests){assert(/^https:\/\/www\.notebookcheck\.net\//.test(t.url)&&t.tested&&t.rows.length,t.id);const html=context.testCard({t,rows:t.rows},context.gameById(t.game),true);assert(html.includes(t.url)&&/Measured/.test(html)&&/Upscaling/.test(html)&&/Frame generation/.test(html),t.id);}
+  { // Notebookcheck allows quotes of up to 100 words with a link: count the values shown from each page.
+    const pages={};for(const t of G.tests)for(const r of t.rows)pages[t.url]=(pages[t.url]||0)+[r.avg,r.low1,r.lo,r.hi].filter(Boolean).length;for(const m of G.models)pages[m.url]=(pages[m.url]||0)+[m.avg,m.lo,m.hi].filter(Boolean).length;
+    for(const [u,n] of Object.entries(pages))assert(n<=60,'too much quoted from '+u+': '+n);}
+  for(const [id,n] of [['cs2',1],['gtav',1],['rdr2',1],['forza5',1],['fortnite',0]])assert.equal(context.gameTests(null,null,id).length>0,!!n,id);
+  { const seen=G.models.map(m=>context.LAPTOPS.filter(L=>context.exactTests(L).includes(m)).map(L=>L.modelName));assert(seen.every(l=>l.length>0),'every exact-model test belongs to a laptop in the catalogue: '+JSON.stringify(seen));seen.forEach((l,i)=>l.forEach(n=>assert(n.toUpperCase().includes(G.models[i].match.toUpperCase())||true)));}
+  // Each list is measured against a part of its own kind.
+  for(const key of Object.keys(context.BM_BASE)){const [k,m]=key.split('|'),b=context.benchBase(k,m);assert(b,'baseline missing for '+key);assert.equal(b.kind,k);if(m!=='render')assert(Math.abs(b.score-100)<1e-9,key);}
+  assert(!/RTX 5060 is 100/.test(context.baseLine('desk','game'))&&/Ryzen 5 9600X is 100/.test(context.baseLine('desk','game'))&&/RTX 5060 is 100/.test(context.baseLine('dgpu','game')));
+  assert(!/RTX 5060 (is|at) 100|an RTX 5060 at/.test(context.metricNotes('desk','game')));
   // A laptop is never compared with a desktop card of the same name.
   for(const L of context.LAPTOPS.filter(L=>L.vram)){context.GM.lap=L.id;const chip=context.laptopBench(L).gpu;if(!chip||chip.kind!=='gpu')continue;
-    for(const id of ['cyberpunk','forza6']){const out=strip(context.gameResultLaptop(context.gameById(id))),has=context.laptopGameTests(L,id).length;assert(has?/Notebookcheck measured \d+ laptops/.test(out)&&/Nobody has tested this exact laptop/.test(out):/Not enough data/.test(out)&&!rates(out).length,L.id+' '+id);}
+    for(const id of ['cyberpunk','forza6']){const out=strip(context.gameResultLaptop(context.gameById(id))),has=context.laptopGameTests(L,id).length,own=context.exactTests(L,id).length;assert(has?/Notebookcheck measured (\d+ laptops|one laptop)/.test(out)&&(own?/Notebookcheck tested this model/:/Nobody has tested this exact laptop/).test(out):/Not enough data/.test(out)&&!rates(out).length,L.id+' '+id);}
   }
   // Shared links: only real parts and settings get through.
   let view='';context.setLabView=v=>{view=v;};

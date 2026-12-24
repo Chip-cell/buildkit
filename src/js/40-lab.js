@@ -1,16 +1,19 @@
 /* ---------- Performance Lab ----------
-   Two measures, never mixed:
-   render  Blender Open Data. Every score is one exact Blender version. Every tested chip keeps its score, with its number of runs.
-           Only chips with five or more runs on the main version get a rank.
-   game    BuildKit's gaming index (RTX 5060 = 100) for desktop parts, set from published game tests. Not a frame rate. */
-var BM_KIND="cpu",BM_METRIC="render",BM_METRICS={desk:"render",dgpu:"game"},BM_CACHE=null,BM_SHOWN=25,BM_READY=false,BM_MENU=null,BM_IDS=["bmA","bmB","bmC","bmD"];
-var BM_PICK={cpu:["Core i5-13420H","Ryzen 7 7445HS"],desk:["Ryzen 5 5600","Ryzen 5 9600X"],gpu:["RTX 4050 Laptop","RTX 5060 Laptop"],dgpu:["RTX 5060","Radeon RX 9060 XT"],igpu:["Radeon 780M","Intel Arc 140V"],"desk|game":["Ryzen 5 5600","Ryzen 5 7500F","Ryzen 7 9800X3D"],"dgpu|game":["Radeon RX 7600 8GB","RTX 5060 8GB","Radeon RX 9060 XT 8GB"]};
+   One measure on screen at a time, never mixed. BM_INFO (45-tests.js) says what each one is, its baseline and its kind of evidence:
+   render  Measured. Blender Open Data, one exact version. Only chips with five or more runs on it get a rank.
+   play    Measured. Cyberpunk 2077 frame rates of laptop chips, from one reviewer at one setting.
+   game    Calculated. BuildKit's gaming index for desktop parts, set from published game tests. Processors use a processor as 100, cards a card.
+   rt      Calculated. The same method on published ray tracing tests.
+   watt    Calculated. Speed for each watt of the maker's rated power.
+   single  Links only: BuildKit has no single-core test it may publish. */
+var BM_KIND="cpu",BM_METRIC="render",BM_METRICS={cpu:"render",desk:"game",gpu:"render",dgpu:"game",igpu:"render"},BM_CACHE=null,BM_SHOWN=25,BM_READY=false,BM_MENU=null,BM_IDS=["bmA","bmB","bmC","bmD"];
+var BM_PICK={cpu:["Core i5-13420H","Ryzen 7 7445HS"],desk:["Ryzen 5 5600","Ryzen 5 9600X"],gpu:["RTX 4050 Laptop","RTX 5060 Laptop"],dgpu:["RTX 5060","Radeon RX 9060 XT"],igpu:["Radeon 780M","Intel Arc 140V"],"desk|game":["Ryzen 5 5600","Ryzen 5 7500F","Ryzen 7 9800X3D"],"dgpu|game":["Radeon RX 7600 8GB","RTX 5060 8GB","Radeon RX 9060 XT 8GB"],"dgpu|rt":["RTX 5060 8GB","Radeon RX 9060 XT 8GB","RTX 5060 Ti 8GB"],"dgpu|watt":["RTX 5060 8GB","Radeon RX 9060 XT 8GB"],"desk|watt":["Ryzen 5 9600X","Ryzen 7 9800X3D"],"gpu|play":["RTX 5050 Laptop","RTX 5060 Laptop"]};
 var BM_WORD={cpu:"laptop processors",desk:"desktop processors",gpu:"laptop graphics chips",dgpu:"desktop graphics cards",igpu:"built-in graphics"};
 var isGraphics=function(k){return k==="gpu"||k==="dgpu"||k==="igpu";},hasPrices=function(k){return k==="desk"||k==="dgpu";};
 function benchData(){return (BENCHMARKS&&BENCHMARKS.open)||{cpu:{},gpu:{},card:{},laptops:{},parts:{},cards:{},versions:[]};}
 function benchScore(n){return Number(n)>=1000?Math.round(n).toLocaleString("en-IN"):String(Math.round(n));}
 /* Fewer than five runs: the score is shown, with the count beside it, and gets no rank. */
-function fewRuns(r){return r.metric!=="game"&&r.tests<5;}
+function fewRuns(r){return r.metric==="render"&&r.tests<5;}
 function runCount(r){return r.tests===1?"1 run":r.tests.toLocaleString("en-IN")+" runs";}
 function benchRange(r){return r.tests===1?"one run only":benchScore(r.lo)+"\u2013"+benchScore(r.hi);}
 function benchSpan(r){return fewRuns(r)?r.tests===1?"from 1 run":"from "+r.tests+" runs, "+benchRange(r):"typical "+benchRange(r);}
@@ -58,16 +61,16 @@ function benchDesign(name,kind){
 }
 /* How far a score can be trusted: how many computers, how closely they agree, and whether the chip has the main test version. */
 function benchTrust(r){
-  if(r.metric==="game")return r.tested?["High","Published game tests cover this part."]:["Low","BuildKit's estimate from parts with the same design. No published test of this one."];
+  if(r.metric!=="render")return metricTrust(r);
   var spread=(r.hi-r.lo)/r.score,main=r.ver===0,n=runCount(r);
   if(r.tests>=50&&spread<=0.25&&main)return ["High",n+" that agree closely."];
   if(r.tests>=50||r.tests>=15&&spread<=0.45)return ["Medium",!main?n+", but on "+benchVersion(r)+" only.":spread>0.25?n+". Results vary from one computer to another.":"Only "+n+"."];
   return ["Low",r.tests<15?"Only "+n+".":"Only "+n+", and they vary widely."];
 }
 function benchRows(kind,metric){
-  metric=metric==="game"&&hasPrices(kind)?"game":"render";
+  metric=metric&&metric!=="single"&&(BM_CHOICES[kind]||[]).indexOf(metric)>=0?metric:"render";
   if(!BM_CACHE)BM_CACHE={};var slot=kind+"|"+metric;if(BM_CACHE[slot])return BM_CACHE[slot];
-  var d=benchData(),out=metric==="game"?gameRows(kind):renderRows(kind,d);
+  var d=benchData(),out=metric==="game"?gameRows(kind):metric==="render"?renderRows(kind,d):metricRows(kind,metric);
   out.sort(function(a,b){return (a.ver?1:0)-(b.ver?1:0)||b.score-a.score||a.name.localeCompare(b.name);});
   var counts=function(r){return !r.ver&&!fewRuns(r);},ranked=out.filter(counts).length,n=0;out.byName={};out.byKey={};
   out.forEach(function(r){r.rank=counts(r)?++n:null;r.of=ranked;r.gen=benchGen(r.name);r.valueFrom=hasPrices(kind)?r.from:r.items.reduce(function(m,x){return x.est||m!==null&&m<=x.price?m:x.price;},null);r.value=r.valueFrom?r.score/r.valueFrom*1000:null;r.design=benchDesign(r.name,kind);r.perWatt=r.watts?r.score/r.watts:null;out.byName[r.name]=r;out.byKey[r.key]=r;});
@@ -100,11 +103,13 @@ function gameRows(kind){
   var by={},d=benchData();
   (CAT[kind==="desk"?"cpu":"gpu"]||[]).forEach(function(c){
     if(!c.pi||c.includedWithCpu)return;var name=kind==="desk"?c.n.replace(/^(AMD|Intel) /,"").replace(" with Radeon Graphics",""):gpuKind(c);
-    var r=by[name]=by[name]||{key:name,name:name,kind:kind,metric:"game",brand:benchBrand(name),score:c.pi,game:c.pi,tested:c.piBasis==="TESTED",lo:c.pi,hi:c.pi,tests:0,ver:0,low:0,items:[],from:null,listed:true,text:"",cores:c.cores,threads:c.threads,watts:kind==="desk"?c.tdpPeak||c.tdpBase:c.tdp,vram:c.vram?[c.vram]:null,render:(kind==="desk"?d.parts:d.cards)[c.id]||null};
+    var r=by[name]=by[name]||{key:name,name:name,kind:kind,metric:"game",brand:benchBrand(name),score:c.pi,game:c.pi,rt:c.rt||null,tested:c.piBasis==="TESTED",lo:c.pi,hi:c.pi,tests:0,ver:0,low:0,items:[],from:null,listed:true,text:"",cores:c.cores,threads:c.threads,watts:kind==="desk"?c.tdpPeak||c.tdpBase:c.tdp,vram:c.vram?[c.vram]:null,render:(kind==="desk"?d.parts:d.cards)[c.id]||null};
     if(c.piBasis==="TESTED")r.tested=true;
     if(c.priceBasis==="VERIFIED"){r.items.push({part:c.id,name:c.n,price:c.price});if(r.from===null||c.price<r.from)r.from=c.price;}
   });
-  return Object.keys(by).map(function(k){by[k].items.sort(function(a,b){return a.price-b.price;});return by[k];});
+  /* Shown against a part of the same kind: a processor for processors, a card for cards. "game" keeps the catalogue's own level. */
+  var base=by[BM_BASE[kind+"|game"]],scale=base?100/base.game:1;
+  return Object.keys(by).map(function(k){var r=by[k];r.items.sort(function(a,b){return a.price-b.price;});r.score=r.lo=r.hi=r.game*scale;return r;});
 }
 function benchWords(q){return String(q||"").toLowerCase().split(/[\s-]+/).filter(Boolean);}
 function benchFilter(rows,query,limit,brand,gen,mem,watt){
@@ -128,10 +133,11 @@ function benchSort(rows,sort){
     return (a.ver?1:0)-(b.ver?1:0)||b.score-a.score;
   });
 }
-function benchBar(r,max,only){
-  if(only)return "<span class='bm-track' aria-hidden='true'><span class='bm-bar' style='width:"+(only/max*100).toFixed(1)+"%'></span></span>";
+function benchBar(r,max,only,base){
+  base=base&&base<=max?"<span class='bm-base' style='left:"+(base/max*100).toFixed(1)+"%'></span>":"";
+  if(only)return "<span class='bm-track' aria-hidden='true'><span class='bm-bar' style='width:"+(only/max*100).toFixed(1)+"%'></span>"+base+"</span>";
   var pc=function(n){return (n/max*100).toFixed(1)+"%";};
-  return "<span class='bm-track' aria-hidden='true'><span class='bm-bar"+(r.ver||r.metric==="game"&&!r.tested?" bm-soft":"")+"' style='width:"+pc(r.score)+"'></span>"+(r.metric==="game"?"":"<span class='bm-range' style='left:"+pc(r.lo)+";width:"+pc(Math.max(0,r.hi-r.lo))+"'></span>")+"</span>";
+  return "<span class='bm-track' aria-hidden='true'><span class='bm-bar"+(r.ver||r.metric==="game"&&!r.tested?" bm-soft":"")+"' style='width:"+pc(r.score)+"'></span>"+(r.lo===r.hi?"":"<span class='bm-range' style='left:"+pc(r.lo)+";width:"+pc(Math.max(0,r.hi-r.lo))+"'></span>")+base+"</span>";
 }
 function benchStock(r){return r.from===null?(r.listed?"No price today":""):hasPrices(r.kind)?"from "+fmt(r.from):r.items.length+" laptop"+(r.items.length===1?"":"s")+" from "+estMoney(r.from,r.est);}
 function benchVersion(r){return "Blender "+(benchData().versions[r.ver]||"4.5.0");}
@@ -146,36 +152,38 @@ function geekbenchPage(name,L){
 function geekbenchLink(name,text,L){var p=geekbenchPage(name,L),t=text||(p.direct?"See on Geekbench"+(p.mac?" ("+p.mac+")":""):"Search Geekbench");return "<a aria-label='"+esc(t+(name?" for "+name:"")+", opens in a new tab")+"' href='"+esc(p.url)+"' target='_blank' rel='noopener noreferrer'>"+esc(t)+" \u2197</a>";}
 /* What a score means for someone buying a computer. */
 function benchMeaning(r){
+  if(r.metric!=="game"&&r.metric!=="render")return metricMeaning(r);
   if(r.metric==="game")return r.kind==="dgpu"?(r.score>=175?"Averages about 60 frames a second or more at 4K with top settings in published tests of new games.":r.score>=100?"Averages about 60 frames a second or more at 1440p with top settings in published tests of new games.":r.score>=68?"Averages about 60 frames a second or more at 1080p with top settings in published tests of new games.":"Below 60 frames a second at 1080p with top settings in new games. Turn settings down or use upscaling.")+(r.tested?"":" This card has no published test here, so treat it as a guide.")
-    :"With a very fast graphics card at 1080p, this processor reaches about "+Math.round(r.score/2.51/5)*5+"% of the fastest gaming processor's speed. With a mid-range card you will see less difference.";
-  var ref=isGraphics(r.kind)?{gpu:"RTX 4050",dgpu:"RTX 5060",igpu:"Radeon 780M"}[r.kind]:r.kind==="desk"?"Ryzen 5 5600":"Core i5-13420H",b=benchRow(r.kind,ref);
+    :"With a very fast graphics card at 1080p, this processor reaches about "+Math.round(r.game/2.51/5)*5+"% of the fastest gaming processor's speed. With a mid-range card you will see less difference.";
+  var b=benchRow(r.kind,BM_BASE[r.kind+"|render"]);
   if(!b||b===r||b.ver!==r.ver)return isGraphics(r.kind)?"A guide to speed in 3D rendering.":"A guide to speed in video export and 3D work.";
   return "A 3D render that takes 10 minutes on "+(/^[AEIOU]|^RTX|^RX/.test(b.name)?"an ":"a ")+b.name+" takes about "+benchMinutes(10*b.score/r.score)+" here.";
 }
 function benchDetails(r,limit){
-  var all=benchRows(r.kind,r.metric),near=all.filter(function(x){return x!==r&&!x.ver===!r.ver;}).sort(function(a,b){return Math.abs(a.score-r.score)-Math.abs(b.score-r.score);}).slice(0,3),t=benchTrust(r),facts=[];
-  if(r.metric==="game")facts.push(["Gaming index",benchScore(r.score)+(r.tested?"":" (estimate)")]);
+  var all=benchRows(r.kind,r.metric),base=benchBase(r.kind,r.metric),near=all.filter(function(x){return x!==r&&!x.ver===!r.ver;}).sort(function(a,b){return Math.abs(a.score-r.score)-Math.abs(b.score-r.score);}).slice(0,3),t=benchTrust(r),facts=[];
+  if(r.metric!=="render")facts=metricFacts(r);
   else if(!isGraphics(r.kind))facts.push(["Multi-core score",benchScore(r.score)],["Single-core score",null]);
-  if(r.metric!=="game")facts.push([fewRuns(r)?"Lowest to highest":"Typical range",benchRange(r)]);
+  if(base&&base!==r&&!base.ver===!r.ver)facts.push(["Against the baseline",base.name+" is the baseline. This is "+against(r.score,base.score)+"."]);
+  if(r.metric==="render")facts.push([fewRuns(r)?"Lowest to highest":"Typical range",benchRange(r)]);
   facts.push(["Rank",r.rank?r.rank+" of "+r.of+" "+BM_WORD[r.kind]:r.ver?"Not ranked: tested on "+benchVersion(r):"Not ranked: only "+runCount(r)]);
-  if(r.metric!=="game")facts.push(["Runs",runCount(r)+", "+benchVersion(r)]);
+  if(r.metric==="render")facts.push(["Runs",runCount(r)+", "+benchVersion(r)]);
   facts.push(["Confidence",t[0]+". "+t[1]]);
   if(r.cores)facts.push(["Cores",r.cores+" cores, "+r.threads+" threads"]);
   if(r.vram)facts.push(["Graphics memory",r.vram.slice().sort(function(a,b){return a-b;}).join("GB or ")+"GB"]);
-  if(r.watts)facts.push([r.kind==="desk"?"Rated peak power":"Rated board power",r.watts+"W"],["Points per watt",r.perWatt.toFixed(r.perWatt<10?2:1)]);
+  if(r.watts)facts.push([r.kind==="desk"?"Rated peak power":"Rated board power",r.watts+"W"]);if(r.watts&&(r.metric==="render"||r.metric==="game"))facts.push(["Points per watt",r.perWatt.toFixed(r.perWatt<10?2:1)]);
   if(r.tgp)facts.push(["Power in our laptops",r.tgp[0]===r.tgp[1]?r.tgp[0]+"W":r.tgp[0]+"W to "+r.tgp[1]+"W"]);
   if(r.design)facts.push(["Design",r.design]);
-  if(r.value)facts.push(["Points per \u20B91,000"+(hasPrices(r.kind)?"":" of the cheapest laptop"),perThousand(r)]);
+  if(r.value&&r.metric!=="watt")facts.push(["Points per \u20B91,000"+(hasPrices(r.kind)?"":" of the cheapest laptop"),perThousand(r)]);
   facts.push(["Similar speed",near.map(function(x){return x.name;}).join(", ")]);
   var items=r.items.filter(function(x){return !limit||limit==="stock"||limit==="all"||x.price<=Number(limit);});
-  return "<div class='bm-more-info'><p class='bm-mean'>"+esc(benchMeaning(r))+"</p><dl class='bm-facts'>"+facts.map(function(f){return "<div><dt>"+esc(f[0])+"</dt><dd>"+(f[1]===null?geekbenchLink(r.key):esc(f[1]))+"</dd></div>";}).join("")+"</dl>"+
+  return "<div class='bm-more-info'><p class='bm-mean'>"+evTag(metricEvidence(r))+" "+esc(benchMeaning(r))+"</p><dl class='bm-facts'>"+facts.map(function(f){return "<div><dt>"+esc(f[0])+"</dt><dd>"+(f[1]===null?geekbenchLink(r.key):esc(f[1]))+"</dd></div>";}).join("")+"</dl>"+
     (r.low?"<p class='bm-note'>"+r.low+" run"+(r.low===1?" was":"s were")+" left out for scoring under 40% of the middle result. That usually means a computer on battery or stuck in a low-power state.</p>":"")+
     "<div class='bm-acts'><button type='button' class='bm-link' data-bmvs='"+esc(r.name)+"'>Compare with another chip</button></div>"+
     (items.length?"<h4>"+(hasPrices(r.kind)?"In stock today":"Cheapest laptops in stock")+"</h4><ul class='bm-laps'>"+items.slice(0,6).map(function(x){return "<li>"+(x.id?"<button type='button' data-bmlap='"+esc(x.id)+"'>"+esc(x.name)+"</button>":"<button type='button' data-bmpart='"+esc(x.part)+"'>"+esc(x.name)+"</button>")+"<b>"+estMoney(x.price,x.est)+"</b></li>";}).join("")+(items.length>6?"<li>And "+(items.length-6)+" more at higher prices.</li>":"")+"</ul>":"")+"</div>";
 }
 /* The chips a comparison box can hold: everything measured on the same scale. */
 function benchPool(kind){
-  if(BM_METRIC==="game"&&hasPrices(kind))return benchRows(kind,"game");
+  if(poolMetric()!=="render")return benchRows(kind,BM_METRIC);
   var fam=isGraphics(kind)?["dgpu","gpu","igpu"]:["cpu","desk"];
   return fam.sort(function(a,b){return (b===kind)-(a===kind);}).reduce(function(l,k){return l.concat(benchRows(k,"render"));},[]);
 }
@@ -189,7 +197,7 @@ function benchMenuGroups(kind,query){
   });
   return order.sort(function(a,b){return b.own-a.own||a.at-b.at;}).map(function(g){return {label:g.label,rows:groups[g.label]};});
 }
-function pickKey(){return BM_KIND+(BM_METRIC==="game"?"|game":"");}
+function pickKey(){var m=poolMetric();return BM_KIND+(m==="render"?"":"|"+m);}
 /* ---------- Searchable pickers ----------
    One menu for the chip boxes (bmA to bmD) and the comparison boxes (cmpA to cmpD). */
 var MENUS={
@@ -266,31 +274,31 @@ function andList(l){return l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and 
 function benchVersus(list){
   list=list.filter(function(r,i){return list.indexOf(r)===i;});
   if(list.length<2)return "<p class='bm-vs-say'>Pick two different chips.</p>";
-  var game=list[0].metric==="game",main=list.filter(function(r){return r.ver===list[0].ver;}),odd=list.filter(function(r){return r.ver!==list[0].ver;}),by=main.slice().sort(function(a,b){return b.score-a.score;}),fast=by[0],slow=by[by.length-1],max=by.reduce(function(m,r){return Math.max(m,r.hi,r.score);},0),gpu=isGraphics(fast.kind),mixed=gpu&&!game&&by.some(function(r){return r.brand!==fast.brand;});
+  var metric=list[0].metric,info=BM_INFO[metric],index=metric!=="render",game=metric==="game",main=list.filter(function(r){return r.ver===list[0].ver;}),odd=list.filter(function(r){return r.ver!==list[0].ver;}),by=main.slice().sort(function(a,b){return b.score-a.score;}),fast=by[0],slow=by[by.length-1],max=by.reduce(function(m,r){return Math.max(m,r.hi,r.score);},0),gpu=isGraphics(fast.kind),mixed=gpu&&!index&&by.some(function(r){return r.brand!==fast.brand;});
   var ahead=function(a,b){return Math.round((a.score/b.score-1)*100);},say;
   if(by.length<2)say="These chips were tested on different Blender versions, so their scores can't be compared.";
   else if(by.length===2){
     var gap=ahead(fast,slow);
-    say=gap<5?"<b>About the same speed.</b> "+(game?"You would not notice the difference.":"The cooling in each computer will matter more than the chip."):"<b>"+esc(fast.name)+" is "+gap+"% faster"+(game?" in games":"")+".</b> "+(game?"":"A render that takes 10 minutes on "+esc(slow.name)+" takes about "+benchMinutes(10*slow.score/fast.score)+" on "+esc(fast.name)+"."+(slow.hi>=fast.lo?" Their typical ranges overlap, so a well-cooled "+esc(slow.name)+" can match a poorly cooled "+esc(fast.name)+".":""));
-  }else say="<b>"+esc(fast.name)+" is the fastest"+(game?" in games":"")+".</b> It is "+andList(by.slice(1).map(function(r){return ahead(fast,r)+"% ahead of "+esc(r.name);}))+".";
+    say=gap<(metric==="play"?10:5)?"<b>About the same"+(metric==="watt"?" efficiency":" speed")+".</b> "+(index?info.same:"The cooling in each computer will matter more than the chip."):"<b>"+esc(fast.name)+" is "+gap+"% "+info.won+".</b> "+(index?"":"A render that takes 10 minutes on "+esc(slow.name)+" takes about "+benchMinutes(10*slow.score/fast.score)+" on "+esc(fast.name)+"."+(slow.hi>=fast.lo?" Their typical ranges overlap, so a well-cooled "+esc(slow.name)+" can match a poorly cooled "+esc(fast.name)+".":""));
+  }else say="<b>"+esc(fast.name)+" is the "+info.best+".</b> It is "+andList(by.slice(1).map(function(r){return ahead(fast,r)+"% ahead of "+esc(r.name);}))+".";
   if(odd.length&&by.length>1)say+=" "+andList(odd.map(function(r){return esc(r.name);}))+(odd.length===1?" was":" were")+" only tested on "+(odd.length===1?benchVersion(odd[0]):"other Blender versions")+", so "+(odd.length===1?"it is":"they are")+" not compared here.";
   var thin=by.length>1?by.filter(fewRuns):[];if(thin.length)say+=" "+andList(thin.map(function(r){return esc(r.name)+" has only "+runCount(r);}))+", so treat "+(thin.length===1?"its score":"those scores")+" as a rough guide.";
-  if(mixed)say+=" This test favours NVIDIA, so across brands use it for 3D rendering only."+(by.every(function(r){return r.kind==="dgpu";})?" For games, switch to the game ranking above.":"");
+  if(mixed)say+=" This test favours NVIDIA, so across brands use it for 3D rendering only."+(by.every(function(r){return r.kind==="dgpu";})?" For games, choose Games above.":"");
   if(game&&fast.kind==="desk")say+=" The gap shrinks with a mid-range graphics card or at 1440p and 4K.";
-  var bar=function(r){return "<div class='bm-vs-row'><span class='bm-name'>"+esc(r.name)+"</span>"+benchBar(r,max)+"<span class='bm-score'>"+benchScore(r.score)+(r===slow?"":"<small>+"+ahead(r,slow)+"%</small>")+"</span></div>";};
+  var base=benchBase(fast.kind,metric),bar=function(r){return "<div class='bm-vs-row'><span class='bm-name'>"+esc(r.name)+"</span>"+benchBar(r,max,null,index&&base?base.score:null)+"<span class='bm-score'>"+benchScore(r.score)+(r===slow?"":"<small>+"+ahead(r,slow)+"%</small>")+"</span></div>";};
   var row=function(name,get){var v=list.map(get);return v.some(function(x){return x!==null&&x!==undefined&&x!=="";})?[[name].concat(v.map(function(x){return x===null||x===undefined||x===""?"Not known":x;}))]:[];};
-  var rows=[].concat(game?[]:row("Typical range",benchRange),game?[]:row("Runs",function(r){return runCount(r)+", "+benchVersion(r);}),row("Confidence",function(r){return benchTrust(r)[0];}),row("Rank",function(r){return r.rank?r.rank+" of "+r.of+" "+BM_WORD[r.kind]:"Not ranked";}),
+  var rows=[].concat(index?[]:row("Typical range",benchRange),index?[]:row("Runs",function(r){return runCount(r)+", "+benchVersion(r);}),row("Confidence",function(r){return benchTrust(r)[0];}),row("Rank",function(r){return r.rank?r.rank+" of "+r.of+" "+BM_WORD[r.kind]:"Not ranked";}),
     row("Cores",function(r){return r.cores?r.cores+" cores, "+r.threads+" threads":null;}),row("Graphics memory",function(r){return r.vram?r.vram.slice().sort(function(a,b){return a-b;}).join("GB or ")+"GB":null;}),row("Design",function(r){return r.design||null;}),row("Rated power",function(r){return r.watts?r.watts+"W":r.tgp?r.tgp[0]+"W to "+r.tgp[1]+"W in our laptops":null;}),
-    row("Price today",function(r){return benchStock(r)||null;}),row("Points per \u20B91,000",function(r){return r.value&&hasPrices(r.kind)?String(perThousand(r)):null;}),row("Points per watt",function(r){return r.perWatt?r.perWatt.toFixed(r.perWatt<10?2:1):null;}));
-  return "<p class='bm-vs-say'>"+say+"</p>"+(by.length>1?"<p class='bm-vs-k'>"+(game?"Gaming index <span>RTX 5060 is 100. Not a frame rate.</span>":gpu?"3D rendering score <span>higher is faster</span>":"Multi-core score <span>all cores together, for video and 3D work</span>")+"</p>"+by.map(bar).join(""):"")+
-    (gpu||game?"":"<p class='bm-vs-k'>Single-core score <span>one core, for browsing, documents and most games</span></p>"+list.map(function(r){return "<div class='bm-vs-sc'><span class='bm-name'>"+esc(r.name)+"</span>"+geekbenchLink(r.key)+"</div>";}).join(""))+
+    row("Price today",function(r){return benchStock(r)||null;}),metric==="watt"?[]:row("Points per \u20B91,000",function(r){return r.value&&hasPrices(r.kind)?String(perThousand(r)):null;}),index&&!game?[]:row("Points per watt",function(r){return r.perWatt?r.perWatt.toFixed(r.perWatt<10?2:1):null;}));
+  return "<p class='bm-vs-say'>"+say+"</p>"+(by.length>1?"<p class='bm-vs-k'>"+evTag(info.ev)+" "+(index?info.title+" <span>"+esc(baseLine(fast.kind,metric))+"</span>":gpu?"3D rendering score <span>higher is faster</span>":"Multi-core score <span>all cores together, for video and 3D work</span>")+"</p>"+by.map(bar).join(""):"")+
+    (gpu||index?"":"<p class='bm-vs-k'>Single-core score <span>one core, for browsing, documents and most games</span></p>"+list.map(function(r){return "<div class='bm-vs-sc'><span class='bm-name'>"+esc(r.name)+"</span>"+geekbenchLink(r.key)+"</div>";}).join(""))+
     "<details class='bm-vs-d'"+(window.matchMedia&&window.matchMedia("(max-width:700px)").matches?"":" open")+"><summary>All details</summary><div class='bm-vs-scroll'><table class='bm-vs-t'><thead><tr><td></td>"+list.map(function(r){return "<th scope='col'>"+esc(r.name)+"</th>";}).join("")+"</tr></thead><tbody>"+rows.map(function(r){return "<tr><th scope='row'>"+esc(r[0])+"</th>"+r.slice(1).map(function(c){return "<td>"+esc(c)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody></table></div></details>"+
     "<div class='bm-acts'><button type='button' class='bm-link' id='bmShare'>Copy a link to this comparison</button></div>";
 }
-function labHash(){return "lab="+BM_KIND+(BM_METRIC==="game"?"&m=game":"")+"&c="+BM_PICK[pickKey()].map(encodeURIComponent).join("~");}
+function labHash(){return "lab="+BM_KIND+"&m="+BM_METRIC+"&c="+BM_PICK[pickKey()].map(encodeURIComponent).join("~");}
 function openLab(params){
   var kind=params.get("lab");if(!BM_WORD[kind])return;
-  BM_READY=true;BM_KIND=kind;if(hasPrices(kind))BM_METRICS[kind]=params.get("m")==="game"?"game":"render";BM_METRIC=hasPrices(kind)?BM_METRICS[kind]:"render";
+  BM_READY=true;BM_KIND=kind;BM_METRICS[kind]=BM_CHOICES[kind].indexOf(params.get("m"))>=0?params.get("m"):"render";BM_METRIC=BM_METRICS[kind];
   var names=String(params.get("c")||"").split("~").map(function(n){var r=benchFind(sanitizeSearch(n),kind);return r&&r.name;}).filter(Boolean).slice(0,4);
   if(names.length>1)BM_PICK[pickKey()]=names;
   if(LAB_VIEW!=="chips")setLabView("chips");setBenchKind(kind);
@@ -307,19 +315,20 @@ function renderVersus(){
 }
 /* Show as many boxes as there are chips to compare, never fewer than two. */
 function fillVersus(){
-  var pick=BM_PICK[pickKey()];
+  var pick=BM_PICK[pickKey()]=(BM_PICK[pickKey()]||[]).filter(function(n){return benchFind(n,BM_KIND);});
+  if(pick.length<2)pick=BM_PICK[pickKey()]=benchPool(BM_KIND).slice(0,2).map(function(r){return r.name;});
   BM_IDS.forEach(function(id,i){var box=byId(id).closest(".bm-slot");byId(id).value=pick[i]||"";box.hidden=i>1&&!pick[i];});
 }
 function setBenchKind(kind){
-  BM_KIND=kind;BM_METRIC=hasPrices(kind)?BM_METRICS[kind]:"render";BM_SHOWN=25;byId("bmSearch").value="";byId("bmPrice").innerHTML="";
-  byId("bmMetric").hidden=!hasPrices(kind);document.querySelectorAll("[data-bmm]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.bmm===BM_METRIC));});
+  BM_KIND=kind;BM_METRIC=BM_METRICS[kind]||"render";BM_SHOWN=25;byId("bmSearch").value="";byId("bmPrice").innerHTML="";
+  var own=BM_CHOICES[kind];byId("bmMetric").hidden=own.length<2;byId("bmMetric").innerHTML=own.map(function(m){return "<button type='button' class='chip' data-bmm='"+m+"' aria-pressed='"+(m===BM_METRIC)+"'>"+metricLabel(kind,m)+"</button>";}).join("");
   closeBenchMenu();fillVersus();renderVersus();renderBenchmarks();
 }
 function renderBenchmarks(){
   var list=byId("bmList");if(!list||!CAT)return;
   if(LAB_VIEW==="games"){renderGames();return;}
   if(!BM_READY){BM_READY=true;setBenchKind(BM_KIND);return;}
-  var kind=BM_KIND,priced=hasPrices(kind),game=BM_METRIC==="game",rows=benchRows(kind,BM_METRIC),sel=byId("bmPrice"),brand=byId("bmBrand"),gen=byId("bmGen"),sort=byId("bmSort"),mem=byId("bmMem"),watt=byId("bmWatt");
+  var kind=BM_KIND,priced=hasPrices(kind),game=BM_METRIC==="game",index=poolMetric()!=="render",single=BM_METRIC==="single",info=BM_INFO[BM_METRIC],base=benchBase(kind,BM_METRIC),rows=benchRows(kind,BM_METRIC),sel=byId("bmPrice"),brand=byId("bmBrand"),gen=byId("bmGen"),sort=byId("bmSort"),mem=byId("bmMem"),watt=byId("bmWatt");
   if(!sel.innerHTML){
     var steps=kind==="desk"?[10000,20000,30000,50000]:kind==="dgpu"?[30000,50000,75000,100000,150000]:[50000,75000,100000,150000,200000],brands={},gens={};
     rows.forEach(function(r){brands[r.brand]=1;gens[r.gen]=(gens[r.gen]||0)+1;});
@@ -329,28 +338,29 @@ function renderBenchmarks(){
     var sizes=[6,8,12,16].filter(function(n){var k=rows.filter(function(r){return (r.vram||[]).some(function(v){return v>=n;});}).length;return k&&k<rows.length;});byId("bmMemBox").hidden=!(kind==="gpu"||kind==="dgpu")||!sizes.length;
     mem.innerHTML="<option value='any'>Any amount</option>"+sizes.map(function(n){return "<option value='"+n+"'>"+n+"GB or more</option>";}).join("");
     byId("bmWattBox").hidden=!priced;byId("bmMemBox").parentNode.dataset.n=5+(byId("bmMemBox").hidden?0:1)+(priced?1:0);watt.innerHTML="<option value='any'>Any power</option>"+(kind==="desk"?[100,150,200]:[150,200,250,300]).map(function(n){return "<option value='"+n+"'>Up to "+n+"W</option>";}).join("");
-    sort.innerHTML="<option value='score'>Fastest</option><option value='price'>Lowest price</option>"+"<option value='value'>Speed per rupee</option>"+(priced?"<option value='watt'>Speed per watt</option>":"");
+    sort.innerHTML="<option value='score'>Fastest</option><option value='price'>Lowest price</option>"+"<option value='value'>Speed per rupee</option>"+(priced&&(BM_METRIC==="render"||game)?"<option value='watt'>Speed per watt</option>":"");
   }
   document.querySelectorAll("[data-bm]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.bm===kind));});
-  byId("bmListTitle").textContent=game?(kind==="desk"?"Desktop processors for games":"Desktop graphics cards for games"):"All "+BM_WORD[kind];
+  byId("bmListTitle").textContent=index||single?BM_WORD[kind].replace(/^./,function(c){return c.toUpperCase();})+info.list:"All "+BM_WORD[kind];byId("bmWhat").innerHTML=metricIntro(kind,BM_METRIC);
   byId("bmSearch").placeholder=priced?"Chip name":"Chip or laptop name";
   var limit=sel.value,show=benchSort(benchFilter(rows,byId("bmSearch").value,limit,brand.value,gen.value,byId("bmMemBox").hidden?"any":mem.value,byId("bmWattBox").hidden?"any":watt.value),sort.value);
   if(sort.value==="value")show=show.filter(function(r){return r.value;});if(sort.value==="watt")show=show.filter(function(r){return r.perWatt;});
   var total=show.length,by=sort.value==="value"?"value":sort.value==="watt"?"perWatt":null,max=show.reduce(function(m,r){return by?Math.max(m,r[by]):Math.max(m,r.hi,r.score);},0),two=function(n){return n>=100?String(Math.round(n)):n.toFixed(n<10?2:1);};show=show.slice(0,BM_SHOWN);
   var unit=by==="value"?"points for each \u20B91,000":"points for each watt";
-  byId("bmCount").textContent=total?(total>show.length?"Showing "+show.length+" of "+total+" chips. ":total+(total===1?" chip. ":" chips. "))+(by?"Bars show "+unit+(by==="perWatt"?" of rated power.":priced?" at today's lowest price.":" of the cheapest laptop with the chip, at a confirmed price. That price pays for the whole laptop."):game?"RTX 5060 is 100. Paler bars are BuildKit estimates.":"Thick bar: middle score. Thin line: where half of all results fall."):"No chip matches. Try a shorter name, another brand or a higher price.";
+  byId("bmCount").textContent=total?(total>show.length?"Showing "+show.length+" of "+total+" chips. ":total+(total===1?" chip. ":" chips. "))+(by?"Bars show "+unit+(by==="perWatt"?" of rated power.":priced?" at today's lowest price.":" of the cheapest laptop with the chip, at a confirmed price. That price pays for the whole laptop."):single?"Open Geekbench to see each score.":index?baseLine(kind,BM_METRIC)+(game?" Paler bars are estimates.":""):"Thick bar: middle score. Thin line: where half of all results fall."+(base?" The upright mark is "+withA(base.name)+", the baseline.":"")):"No chip matches. Try a shorter name, another brand or a higher price.";
   list.innerHTML=show.map(function(r){
-    var stock=by==="value"&&!priced?"laptops from "+fmt(r.valueFrom):benchStock(r),sub=(by?"Score "+benchScore(r.score)+(by==="perWatt"?", "+r.watts+"W":""):game?(r.tested?"Backed by published tests":"Estimate"):benchSpan(r).charAt(0).toUpperCase()+benchSpan(r).slice(1))+(stock?" \u00B7 "+stock:"")+(r.ver?" \u00B7 "+benchVersion(r)+", not ranked":"");
-    return "<details class='bm-row' data-bmname='"+esc(r.name)+"'><summary><span class='bm-name'>"+esc(r.name)+"<span class='bm-sub'>"+esc(sub)+"</span></span>"+benchBar(r,max,by&&r[by])+"<span class='bm-score'><span class='sr-only'>"+(by?unit+" ":"Score ")+"</span>"+(by?two(r[by]):benchScore(r.score))+"</span></summary></details>";
+    if(single)return "<div class='bm-row bm-link-row'><span class='bm-name'>"+esc(r.name)+"<span class='bm-sub'>"+esc(benchStock(r)||"")+"</span></span>"+geekbenchLink(r.key)+"</div>";
+    var stock=by==="value"&&!priced?"laptops from "+fmt(r.valueFrom):benchStock(r),sub=(by?"Score "+benchScore(r.score)+(by==="perWatt"?", "+r.watts+"W":""):index?metricSub(r):benchSpan(r).charAt(0).toUpperCase()+benchSpan(r).slice(1))+(stock?" \u00B7 "+stock:"")+(r.ver?" \u00B7 "+benchVersion(r)+", not ranked":"");
+    return "<details class='bm-row' data-bmname='"+esc(r.name)+"'><summary><span class='bm-name'>"+esc(r.name)+"<span class='bm-sub'>"+esc(sub)+"</span></span>"+benchBar(r,max,by&&r[by],by||!base?null:base.score)+"<span class='bm-score'><span class='sr-only'>"+(by?unit+" ":"Score ")+"</span>"+(by?two(r[by]):benchScore(r.score))+(BM_METRIC==="play"&&!by?"<small> fps</small>":"")+"</span></summary></details>";
   }).join("");
   byId("bmMore").hidden=total<=show.length;
   if(window.bkBars)window.bkBars();
-  renderScatter(kind,rows);byId("bmNotes").innerHTML=benchNotes(kind,game,rows);
+  renderScatter(kind,rows);byId("bmNotes").innerHTML=metricNotes(kind,BM_METRIC)||benchNotes(kind,rows);
 }
 /* Price against speed for parts with a confirmed price. Drawn at the width it is shown, so the text keeps its size on a phone. */
 function renderScatter(kind,rows){
   var box=byId("bmPlot"),host=byId("bmPlotSvg"),pts=rows.filter(function(r){return r.from!==null&&!r.ver;}).sort(function(a,b){return a.from-b.from||b.score-a.score;});
-  box.hidden=!hasPrices(kind)||pts.length<4;if(box.hidden)return;
+  box.hidden=!hasPrices(kind)||pts.length<4||BM_METRIC==="single"||BM_METRIC==="watt";if(box.hidden)return;
   var W=Math.max(300,Math.min(860,host.clientWidth||720)),small=W<520,H=small?300:400,L=46,R=14,T=16,B=46,nice=function(v){var p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;};
   var hiX=pts[pts.length-1].from,hiY=pts.reduce(function(m,r){return Math.max(m,r.score);},0),sx=nice(hiX/(small?3:5)),sy=nice(hiY/4),X=hiX*1.06,Y=Math.ceil(hiY*1.04/sy)*sy;
   var x=function(v){return L+v/X*(W-L-R);},y=function(v){return H-B-v/Y*(H-T-B);},best=0,svg="",names="",boxes=[];
@@ -372,13 +382,11 @@ function renderScatter(kind,rows){
   byId("bmPlotSay").textContent="Select a dot to see the part.";
 }
 function plotSay(name){var r=benchRows(BM_KIND,BM_METRIC).byName[name];if(!r)return;byId("bmPlotSay").innerHTML="<b>"+esc(r.name)+"</b>, "+fmt(r.from)+", score "+benchScore(r.score)+", "+perThousand(r)+" points per \u20B91,000."+(r.front?" Nothing cheaper here is faster.":"");}
-function benchNotes(kind,game,rows){
+function benchNotes(kind,rows){
   var d=benchData(),odd=rows.filter(function(r){return r.ver;}).length,c=d.cleaning||{};
-  if(game)return "<h3>Where these numbers come from</h3><p>This is BuildKit's gaming index, where an RTX 5060 is 100. It is not a frame rate. BuildKit sets it from the order and gaps in published tests, rounds it, and marks parts nobody has tested as estimates.</p>"+
-    "<ul class='mini-list'><li>Graphics cards: <a href='https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html' target='_blank' rel='noopener noreferrer'>Tom's Hardware GPU tests \u2197</a>, June 2026. 11 games at top settings without upscaling, on a Ryzen 7 9800X3D.</li><li>Processors: <a href='https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html' target='_blank' rel='noopener noreferrer'>Tom's Hardware CPU tests \u2197</a>, October 2026. 17 games at 1080p on an RTX 5090.</li></ul><p>Open those pages for frame rates in each game.</p>";
   return "<h3>What this score tells you</h3>"+(isGraphics(kind)
-    ?"<p>It measures 3D rendering in Blender. The test favours NVIDIA chips, so use it to compare one RTX chip with another, or cards you will render on. "+(kind==="dgpu"?"For games, switch to the game ranking. ":"")+"</p>"
-    :"<p>This test uses every core at once, like video export or 3D work. Browsing, documents and most games depend more on the speed of a single core. For that, open a chip and follow the single-core link to Geekbench.</p>")+
+    ?"<p>It measures 3D rendering in Blender. The test favours NVIDIA chips, so use it to compare one RTX chip with another, or cards you will render on. "+(kind==="dgpu"?"For games, choose Games above. ":"")+"</p>"
+    :"<p>This test uses every core at once, like video export or 3D work. Browsing, documents and most games depend more on the speed of a single core. For that, choose Single-core above.</p>")+
     (kind==="gpu"||kind==="cpu"||kind==="igpu"?"<p>These are chip averages, not tests of one laptop. The same chip can be faster or slower in different laptops, because each maker sets its own power limit and cooling. More watts usually means more speed, but not in step.</p>":"")+
     (kind==="dgpu"?"<p>The RTX 3050 is missing because its 6GB and 8GB versions report the same name. Cards older than the RTX 30 series are missing because laptop chips used the same names.</p>":"")+
     "<details class='bm-method'><summary>How the scores are made</summary><ul class='mini-list'><li>Source: <a href='https://opendata.blender.org/' target='_blank' rel='noopener noreferrer'>Blender Open Data \u2197</a>, free to reuse (CC0), read on "+esc(snapshotDateLabel(d.readOn))+". Volunteers run the test on their own computers.</li><li>The score is samples per minute, added over three scenes.</li><li>Each score uses one exact Blender version, never a mix. Almost all use "+benchVersion({ver:0})+"."+(odd?" "+odd+" chips here had too few runs on it. They show another version and are not ranked.":"")+"</li><li>The number shown is the middle result. The typical range holds the middle half of all results.</li><li>Runs under 40% of a chip's middle result are left out as low-power or faulty"+(c.lowRunsLeftOut?" ("+c.lowRunsLeftOut.toLocaleString("en-IN")+" of "+c.runsRead.toLocaleString("en-IN")+" runs)":"")+". Copies of the same run count once.</li><li>A chip with fewer than five runs keeps its score, but it says how many runs there are and gets no rank. Treat it as a rough guide.</li></ul></details>";
@@ -392,42 +400,24 @@ function laptopPowerNote(L,r){
 }
 /* What is known, and what is not, about the things that make one laptop faster than another with the same chips.
    Nothing here turns watts into speed: the gain differs from game to game and from laptop to laptop. */
-function laptopSpeedFacts(L){
-  var chip=laptopBench(L).gpu,gpu=Boolean(L.vram||chip&&chip.kind==="gpu"),apple=/^Apple/.test(String(L.cpu||"")),known=[],miss=[];
-  if(gpu){
-    if(Number.isFinite(L.tgp))known.push(["Graphics power",laptopPowerNote(L,chip)||"Up to "+L.tgp+"W."]);else miss.push("the graphics power limit in watts");
-    if(L.vram&&L.vram<8)known.push(["Graphics memory",L.vram+"GB. Cyberpunk 2077's maker asks for 8GB at high settings."]);
-    miss.push("a MUX switch (it lets the graphics chip drive the screen directly)");
-  }
-  if(L.ramGB&&!apple)miss.push("one memory stick or two");
-  miss.push("the processor's power limit","how much it slows down in long sessions");
-  var t=laptopGameTests(L)[0],top=t&&t.rows.filter(function(r){return r.lo;})[0];
-  return {known:known,miss:miss,spread:top?{game:gameById(t.game),row:top,url:t.url}:null};
-}
 /* A cheaper laptop is only an alternative when it can do the same work: the same kind of graphics, a similar chip score and as much memory. */
 function laptopCloseTo(x,L){
   var a=laptopBench(x),b=laptopBench(L),near=function(m,n){return !n||Boolean(m)&&!m.ver===!n.ver&&m.score>=n.score*0.85;},own=function(t){return Boolean(t.gpu&&t.gpu.kind==="gpu");};
   return own(a)===own(b)&&(!own(b)||near(a.gpu,b.gpu))&&near(a.cpu,b.cpu)&&(x.ramGB||0)>=(L.ramGB||0);
-}
-function laptopSpeedBlock(L){
-  var f=laptopSpeedFacts(L),x=f.spread;
-  return "<h4>What can change its speed</h4><ul class='mini-list'>"+f.known.map(function(k){return "<li><b>"+k[0]+":</b> "+esc(k[1])+"</li>";}).join("")+
-    (x?"<li><b>Same chip, different laptops:</b> <a href='"+esc(x.url)+"' target='_blank' rel='noopener noreferrer'>Notebookcheck \u2197</a> tested "+x.row.laptops+" laptops with this chip in "+esc(x.game.name)+". They ran from "+x.row.lo+" to "+x.row.hi+" frames a second at 1080p, "+esc(x.row.preset)+" settings. <button type='button' class='bm-link' data-lapgame='"+esc(L.id)+"'>See the tests</button></li>":"")+
-    "<li><b>Not in our records:</b> "+esc(andList(f.miss))+". Ask the seller, because each one changes real speed.</li></ul>";
 }
 function benchModal(L){
   var b=laptopBench(L),out=[b.gpu,b.cpu].filter(Boolean).map(function(r){
     return "<li><b>"+(isGraphics(r.kind)?"Graphics chip average":"Multi-core chip average")+":</b> "+benchScore(r.score)+" for "+esc(r.name)+", "+benchSpan(r)+"."+(r.rank?" Number "+r.rank+" of "+r.of+" "+BM_WORD[r.kind]+".":"")+" "+benchTrust(r)[0]+" confidence.</li>";
   });
   var own=((benchData().geekbench||{}).laptops||{})[L.id],chip=chipSearchName({c:b.cpu,cpu:L.cpu}),gb=chip?"<li><b>Single-core score:</b> "+geekbenchLink(chip,!own&&!geekbenchPage(chip).direct?null:"See this "+(own&&/^macs/.test(own)?"MacBook":"processor")+" on Geekbench",L)+"</li>":"";
-  return (out.length||gb?"<h4>Speed tests</h4><p class='verified-facts-note'><b>Nobody has tested this exact laptop for BuildKit.</b> These are averages for its chips across many computers.</p><ul class='mini-list'>"+out.join("")+gb+"</ul>":"")+laptopSpeedBlock(L);
+  return (out.length||gb?"<h4>Speed tests</h4><p class='verified-facts-note'>"+(exactTests(L).length?"":"<b>Nobody has tested this exact laptop for BuildKit.</b> ")+"These are averages for its chips across many computers.</p><ul class='mini-list'>"+out.join("")+gb+"</ul>":"")+laptopSpeedBlock(L);
 }
 /* ---------- Game check ----------
    The frame rate targets game makers publish, and whether the chosen parts are level with the parts each maker lists.
    BuildKit never works out a frame rate here: a number on this page is a maker's target or a named test. */
 var LAB_VIEW="chips",GM={kind:"pc",game:"cyberpunk",cpu:"",gpu:"",ram:16,sticks:2,lap:"",res:"any",q:"any",rt:"any",up:"any",fg:"any",ready:false};
 var GM_RES={720:"720p",1080:"1080p",1440:"1440p",2160:"4K"},GM_Q={low:"Low",medium:"Medium",high:"High",ultra:"Ultra"},GM_WORD=["Below the list","About level","Covered"];
-function gamesData(){return (BENCHMARKS&&BENCHMARKS.games)||{games:[],levels:{cpu:{},gpu:{}},laptopTests:{tests:[]}};}
+function gamesData(){return (BENCHMARKS&&BENCHMARKS.games)||{games:[],levels:{cpu:{},gpu:{}},tests:[],models:[]};}
 function gameById(id){return gamesData().games.filter(function(g){return g.id===id;})[0];}
 function gamePartName(kind,c){return !c||c.includedWithCpu?"":kind==="cpu"?c.n.replace(/^(AMD|Intel) /,"").replace(" with Radeon Graphics",""):gpuKind(c);}
 function gamePart(kind,name){return name&&benchRows(kind==="cpu"?"desk":"dgpu","game").byName[name]||null;}
@@ -440,8 +430,8 @@ function gameTier(t,me){
   var lv=gamesData().levels,out={t:t,rows:[],loose:false},add=function(k,mine,theirs,level,why){out.rows.push({k:k,mine:mine,theirs:theirs,level:level,why:why||""});};
   /* A maker lists one Intel and one AMD processor for the same target, so matching the slower of the two is enough. */
   var cref=t.cpu.slice().sort(function(a,b){return lv.cpu[a][0]-lv.cpu[b][0];})[0],one=me.sticks===1,own=t.cpu.indexOf(me.cpu.name)>=0&&!one;
-  add("Processor",me.cpu.name+(one?", one memory stick":""),t.cpu.join(" or "),own?2:gameLevel(me.cpu.score*(one?0.89:1),me.cpu.tested,lv.cpu[cref]),one?"One stick of memory holds the processor back by about 10%.":"");
-  var name=plainPart(me.gpu.name),brand=cardBrand(name),mates=t.gpu.filter(function(g){return cardBrand(g)===brand;}),pool=mates.length?mates:t.gpu,gref=pool.slice().sort(function(a,b){return lv.gpu[a][0]-lv.gpu[b][0];})[0],level=gameLevel(me.gpu.score,me.gpu.tested,lv.gpu[gref]),why="";
+  add("Processor",me.cpu.name+(one?", one memory stick":""),t.cpu.join(" or "),own?2:gameLevel(me.cpu.game*(one?0.89:1),me.cpu.tested,lv.cpu[cref]),one?"One stick of memory holds the processor back by about 10%.":"");
+  var name=plainPart(me.gpu.name),brand=cardBrand(name),mates=t.gpu.filter(function(g){return cardBrand(g)===brand;}),pool=mates.length?mates:t.gpu,gref=pool.slice().sort(function(a,b){return lv.gpu[a][0]-lv.gpu[b][0];})[0],level=gameLevel(me.gpu.game,me.gpu.tested,lv.gpu[gref]),why="";
   if(!mates.length)out.loose=true;
   if(mates.indexOf(name)>=0)level=2;
   else if((t.rt||t.fg)&&!mates.length){level=null;why="The maker lists no "+brand+" card for this, and "+(t.fg?"frame generation":"ray tracing")+" differs too much between brands to compare.";}
@@ -490,34 +480,15 @@ function gameHeadline(list,g,me){
   return "<b>"+who+" is below what "+esc(g.maker)+" lists for "+(list.length===1?"this target":"every target here")+".</b> "+(cpuOnly?"In at least one, only the processor is below. Makers may list more than a game needs, so look for a test before you rule it out.":"The game may still run at lower settings or a lower frame rate.");
 }
 function gameSource(g){return "<p class='bm-count'>"+(g.source?"Source: <a href='"+esc(g.source.url)+"' target='_blank' rel='noopener noreferrer'>"+esc(g.source.name)+" \u2197</a>, read on "+esc(snapshotDateLabel(gamesData().readOn))+". ":"")+esc(g.note||"")+"</p>";}
-function gameNone(g){
-  var fast=g.id==="cs2"||g.id==="fortnite";
-  return "<p class='bm-vs-say'><b>Not enough data for "+esc(g.name)+".</b> BuildKit found no frame rate target from its maker, and no test results it may show. So there is no number here.</p><p class='bm-count'>"+(fast?"The processor sets the pace in fast esports games, so the processor ranking is the closest guide.":"The graphics card sets the pace in this game, so the card ranking is the closest guide.")+"</p><div class='bm-acts'><button type='button' class='bm-link' data-labgo='"+(fast?"desk":"dgpu")+"'>"+(fast?"See processors ranked for games":"See graphics cards ranked for games")+"</button></div>";
-}
 function gameResultPc(g){
-  var me=gameMe();if(!g.tiers.length)return gameNone(g);
+  var me=gameMe();if(!g.tiers.length)return gameNone(g)+gameTestsBlock("desktop",g,me.gpu);
   if(!me.cpu||!me.gpu)return "<p class='bm-vs-say'>"+(me.cpu&&!GM.gpu?"<b>Pick a graphics card.</b> Game makers list separate cards, so BuildKit can't compare built-in graphics with their targets.":"Pick a processor and a graphics card to see the result.")+"</p>";
   var all=g.tiers.map(function(t){return gameTier(t,me);}),hit=all.filter(function(x){return gameFilter(x.t);}),asked=gameAsked(),list=hit.length?hit:all,out="";
   if(!hit.length)out="<p class='bm-vs-say'><b>Not enough data for "+esc(asked)+".</b> "+esc(g.maker)+" has published no target for that, and BuildKit doesn't guess one. These are the targets it does give.</p>";
   else out="<p class='bm-vs-say'>"+gameHeadline(hit,g,me)+"</p>";
   /* Native, upscaled and generated frames are different things, so they never share a list. */
   return out+[["Without upscaling",function(t){return t.up===false&&t.fg!==true;}],["Upscaling not stated by the maker",function(t){return t.up===null&&t.fg!==true;}],["With upscaling (DLSS, FSR or XeSS)",function(t){return t.up===true&&t.fg!==true;}],["With upscaling and frame generation",function(t){return t.fg===true;}]].map(function(s){
-    var rows=list.filter(function(x){return s[1](x.t);});return rows.length?"<h4 class='gm-h'>"+s[0]+"</h4><div class='gm-list'>"+rows.map(function(x){return gameRow(x,g,list.length===1);}).join("")+"</div>":"";}).join("")+gameSource(g);
-}
-function laptopGameTests(L,id){var b=L&&laptopBench(L).gpu;return b&&b.kind==="gpu"?gamesData().laptopTests.tests.filter(function(t){return t.chip===b.key&&(!id||t.game===id);}):[];}
-function gameResultLaptop(g){
-  var L=GM.lap&&LAPTOPS.find(function(x){return x.id===GM.lap;});if(!L)return "<p class='bm-vs-say'>Pick a laptop to see what tests of its graphics chip show.</p>";
-  var d=gamesData().laptopTests,t=laptopGameTests(L,g.id)[0],chip=laptopBench(L).gpu,name=chip?chip.name:gpuKind({n:L.gpu}),power=chip?laptopPowerNote(L,chip):"";
-  var more="<div class='bm-acts'><button type='button' class='bm-link' data-gmlap='"+esc(L.id)+"'>Open this laptop</button></div>";
-  if(!t){
-    var other=laptopGameTests(L)[0];
-    return "<p class='bm-vs-say'><b>Not enough data for "+esc(g.name)+" on this laptop.</b> Game makers list desktop cards. A laptop chip with the same number is usually slower, and its speed changes with the power each laptop allows, so BuildKit doesn't compare the two.</p>"+(other?"<div class='bm-acts'><button type='button' class='bm-link' data-gmgame='"+esc(other.game)+"'>See "+esc(gameById(other.game).name)+" tests of the "+esc(name)+" chip</button></div>":"")+(power?"<p class='bm-count'>"+esc(power)+"</p>":"")+more;
-  }
-  var top=t.rows.filter(function(r){return r.lo;})[0],gap=Math.round((top.hi/top.lo-1)*100);
-  return "<p class='bm-vs-say'><b>"+esc(d.source)+" measured "+top.laptops+" laptops with this chip: "+top.avg+" frames a second on average at 1080p, "+esc(top.preset)+" settings.</b> The slowest reached "+top.lo+" and the fastest "+top.hi+", a "+gap+"% gap with the same chip. Your laptop could land anywhere in that range.</p>"+
-    "<div class='bm-vs-scroll'><table class='bm-vs-t gm-t'><thead><tr><th scope='col'>1080p settings</th><th scope='col'>Average</th><th scope='col'>Range</th><th scope='col'>Laptops</th></tr></thead><tbody>"+t.rows.map(function(r){return "<tr><th scope='row'>"+esc(r.preset)+"</th><td>"+r.avg+" fps</td><td>"+(r.lo?r.lo+"\u2013"+r.hi+" fps":"Not noted")+"</td><td>"+r.laptops+"</td></tr>";}).join("")+"</tbody></table></div>"+
-    "<dl class='bm-facts'>"+[["1% low","Not noted"],["Upscaling","Off. They list upscaled results separately"],["Frame generation","Not stated"],["Confidence","Medium for the chip, low for one laptop"]].map(function(f){return "<div><dt>"+f[0]+"</dt><dd>"+f[1]+"</dd></div>";}).join("")+"</dl>"+
-    (power?"<p class='bm-count'>"+esc(power)+"</p>":"")+"<p class='bm-count'>Source: <a href='"+esc(t.url)+"' target='_blank' rel='noopener noreferrer'>Notebookcheck's "+esc(name)+" page \u2197</a>, read on "+esc(snapshotDateLabel(d.readOn))+". Nobody has tested this exact laptop for BuildKit.</p>"+more;
+    var rows=list.filter(function(x){return s[1](x.t);});return rows.length?"<h4 class='gm-h'>"+evTag("maker")+" "+s[0]+"</h4><div class='gm-list'>"+rows.map(function(x){return gameRow(x,g,list.length===1);}).join("")+"</div>":"";}).join("")+gameSource(g)+gameTestsBlock("desktop",g,me.gpu);
 }
 function gameLaptops(query){
   var words=benchWords(query),rows=[];
@@ -562,7 +533,7 @@ function renderGames(){
   var out=byId("gmOut");if(!out||!CAT||!LAPTOPS.length)return;
   if(!GM.ready){GM.ready=true;gameFromBuild();}
   var g=gameById(GM.game)||gamesData().games[0],pc=GM.kind==="pc",games=gamesData().games,sel1=byId("gmGame");
-  if(!sel1.options.length)sel1.innerHTML="<optgroup label='Targets published by the maker'>"+games.filter(function(x){return x.tiers.length;}).map(function(x){return "<option value='"+x.id+"'>"+esc(x.name)+"</option>";}).join("")+"</optgroup><optgroup label='Not enough data yet'>"+games.filter(function(x){return !x.tiers.length;}).map(function(x){return "<option value='"+x.id+"'>"+esc(x.name)+"</option>";}).join("")+"</optgroup>";
+  if(!sel1.options.length)sel1.innerHTML="<optgroup label='Maker&#39;s targets, and tests where there are any'>"+games.filter(function(x){return x.tiers.length;}).map(function(x){return "<option value='"+x.id+"'>"+esc(x.name)+"</option>";}).join("")+"</optgroup><optgroup label='Reviewer tests only'>"+games.filter(function(x){return !x.tiers.length&&gameTests(null,null,x.id).length;}).map(function(x){return "<option value='"+x.id+"'>"+esc(x.name)+"</option>";}).join("")+"</optgroup><optgroup label='Not enough data yet'>"+games.filter(function(x){return !x.tiers.length&&!gameTests(null,null,x.id).length;}).map(function(x){return "<option value='"+x.id+"'>"+esc(x.name)+"</option>";}).join("")+"</optgroup>";
   sel1.value=g.id;["cpu","gpu","lap"].forEach(function(k){var id="gm"+k.charAt(0).toUpperCase()+k.slice(1);if(!BM_MENU||BM_MENU.id!==id)byId(id).value=gameBoxText(id);});
   byId("gmRam").value=GM.ram+"x"+GM.sticks;["res","q","rt","up","fg"].forEach(function(k){byId("gm_"+k).value=GM[k];});
   document.querySelectorAll("[data-gmk]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.gmk===GM.kind));});
