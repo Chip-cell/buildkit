@@ -1,10 +1,6 @@
-// Merge sourced additions into the self-contained distribution without losing history.
+// Merge sourced additions and corrections into data/catalogue without losing history. Then run build-site.cjs.
 const fs=require('node:fs'),path=require('node:path');
-const root=path.join(__dirname,'..'),file=path.join(root,'index.html');
-let html=fs.readFileSync(file,'utf8');
-const match=html.match(/(<script id="bk-embedded-data">\s*)window\.__BK_EMBEDDED__=(.*?);\s*\n/);
-if(!match)throw new Error('Embedded catalogue missing');
-const data=JSON.parse(match[2]);
+const root=path.join(__dirname,'..'),store=require('./site-data.cjs'),data=store.load();
 // Dated files are applied oldest first, so the newest record, correction and price check win.
 const dated=prefix=>fs.readdirSync(path.join(root,'data')).filter(f=>new RegExp('^'+prefix+'-\\d{4}-\\d{2}-\\d{2}\\.json$').test(f)).sort().map(f=>({day:f.slice(-15,-5),rows:JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8'))}));
 const files={additions:dated('laptop-additions'),corrections:dated('laptop-corrections'),rechecks:dated('price-rechecks')};
@@ -60,8 +56,8 @@ const ids=new Set();
 for(const L of data.laptops){if(ids.has(L.id))throw new Error('Duplicate id '+L.id);ids.add(L.id);}
 const offers=Object.values(data.prices.laptops).flatMap(x=>x.offers||[]);
 data.laptopAudit={auditDate:steps.at(-1).day,finalCount:data.laptops.length,rawExactInStockRecordCount:offers.filter(o=>o.exactSkuMatch===true&&o.inStock===true&&o.linkStatus==='VERIFIED').length,exactOfferCount:offers.filter(o=>o.exactSkuMatch===true).length,sourcedConfigurations:additions.length,newSourcedConfigurations:additions.filter(x=>!x.updatesExistingRecord).length,refreshedConfigurations:additions.filter(x=>x.updatesExistingRecord).length,finderPolicy:'Observed store prices exclude owner estimates. Product-page checks and retailer listings remain distinct. All-specifications mode exposes unpriced models with All Budgets. Runtime URL and freshness checks can exclude raw offers.',generatedBy:'scripts/update-catalogue.cjs; raw evidence counts are not a claim of current checkout stock'};
-html=html.replace(match[0],match[1]+'window.__BK_EMBEDDED__='+JSON.stringify(data)+';\n');
-fs.writeFileSync(file,html);
+store.save(data);
 console.log(data.laptops.length+' configurations; '+additions.length+' sourced additions merged.');
 // Match benchmark scores again, because a correction can change which chip a laptop has.
 require('./build-benchmarks.cjs');
+require('./build-site.cjs').build();console.log('Site built.');

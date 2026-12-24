@@ -1,0 +1,26 @@
+{
+ "readOn": "2026-12-25",
+ "base": "RTX 5060 8GB",
+ "about": "Ray tracing index, RTX 5060 = 100. Set from the order and gaps in Tom's Hardware's ray tracing tests at 1080p: eight games, native resolution, no upscaling, Ryzen 7 9800X3D, June 2026. Rounded. Not a frame rate. Cards without a test there have no value.",
+ "source": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+ "cards": {
+  "RTX 5090 32GB": 307,
+  "RTX 5080 16GB": 240,
+  "RTX 5070 Ti 16GB": 221,
+  "Radeon RX 9070 XT 16GB": 190,
+  "RTX 5070 12GB": 181,
+  "Radeon RX 9070 16GB": 165,
+  "Radeon RX 9070 GRE 12GB": 143,
+  "RTX 5060 Ti 16GB": 137,
+  "RTX 5060 Ti 8GB": 112,
+  "Radeon RX 9060 XT 16GB": 110,
+  "RTX 5060 8GB": 100,
+  "Intel Arc B580 12GB": 85,
+  "RTX 4060 8GB": 82,
+  "Radeon RX 9060 XT 8GB": 81,
+  "RTX 3060 12GB": 74,
+  "Intel Arc B570 10GB": 48,
+  "Radeon RX 7600 8GB": 39,
+  "Radeon RX 6600 8GB": 31
+ }
+}

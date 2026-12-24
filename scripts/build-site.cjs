@@ -1,0 +1,73 @@
+// Build the site: node scripts/build-site.cjs [--standalone file.html]
+//   src/index.html + src/css + src/js + data/catalogue  ->  index.html, assets/*.css, assets/*.js, assets/data/*.json
+// Every file in assets carries a hash of its contents in its name, so a browser can keep it until it really changes.
+// --standalone writes one HTML file with everything inside, for previews that have no server.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),list=(d,e)=>fs.readdirSync(path.join(root,d)).filter(f=>f.endsWith(e)).sort();
+let esbuild=null;for(const p of ['esbuild','/tmp/tools/node_modules/esbuild'])try{esbuild=esbuild||require(p);}catch(e){}
+
+/* What each data file holds. The first screen needs only `parts`. Notes and evidence load when a laptop is opened. */
+const LATER=['specSourceNote','fieldEvidence','listingTitle','warranty','webcam','source'];          // laptop fields shown in the detail view
+const UNUSED=['buyUrl','evidenceConfidence','recordStatus','cpuPlatform','platform','stockStatus','fkRating','fkRatingCount'];
+const NOTES=['priceCheckNote','stockNote','linkNote','checkedFields'];                                 // price notes shown in the detail view
+const DROP=['priceEvidenceMethod','skuSourceUrl','skuCorrectedAt','sourceNote'];
+const omit=(o,keys)=>Object.fromEntries(Object.entries(o).filter(([k,v])=>!keys.includes(k)&&v!==null&&v!==undefined));
+/* The value most offers have is written once for the file. An offer without the field at all says null. */
+const USUAL={region:'India',offerType:'ONLINE',linkStatus:'VERIFIED',httpStatus:200,exactSkuMatch:true,configurationVerified:true,sourceQuality:'PRODUCT_PAGE',priceCheckStatus:'VERIFIED_PRICE_IN_STOCK',stock:'IN_STOCK',inStock:true,listingSourced:false,operatorSupplied:false,retailer:'Flipkart'};
+function slimOffer(o){const x=omit(o,[...NOTES,...DROP]);if(x.canonicalUrl===x.sourceUrl)x.canonicalUrl=1;for(const k in USUAL)if(x[k]===USUAL[k])delete x[k];else if(x[k]===undefined)x[k]=null;return x;}
+exports.shape=function(data){
+  const b=data.benchmarks,open=b.open,own=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v[5]==='D'));
+  const {components:pc,laptops:pl,...meta}=data.prices;
+  const parts={components:data.components,prices:{...meta,components:Object.fromEntries(Object.entries(pc).map(([id,r])=>[id,{...(r.verifiedAt?{verifiedAt:r.verifiedAt}:{}),offers:(r.offers||[]).map(o=>omit(o,DROP))}])),laptops:{}},
+    benchmarks:{...b,games:undefined,open:{...open,cpu:own(open.cpu),gpu:{},card:open.card,laptops:{},geekbench:{cpu:{},laptops:{}}}},counts:{laptops:data.laptops.length,brands:new Set(data.laptops.map(L=>L.brand)).size}};
+  const details={},laptops={usual:USUAL,records:[],prices:{}};
+  for(const L of data.laptops){
+    const rec=pl[L.id]||{},offers=rec.offers||[],lite=omit(L,[...LATER,...UNUSED]),at=offers.findIndex(o=>o.sourceUrl&&o.sourceUrl===L.specSource);
+    if(at>=0)lite.specSource=at;
+    laptops.records.push(lite);laptops.prices[L.id]={...(rec.verifiedAt?{verifiedAt:rec.verifiedAt}:{}),offers:offers.map(slimOffer)};
+    const more=Object.fromEntries(LATER.filter(k=>L[k]!==null&&L[k]!==undefined&&k!=='specSourceNote').map(k=>[k,L[k]])),notes=offers.map(o=>Object.fromEntries(NOTES.filter(k=>o[k]).map(k=>[k,o[k]])));
+    if(notes.some(n=>Object.keys(n).length))more.notes=notes;if(Object.keys(more).length)details[L.id]=more;
+  }
+  /* Price history: one point per store and day, only for prices that were read on a store page. */
+  const stores=[],si=s=>{const i=stores.indexOf(s);return i>=0?i:stores.push(s)-1;},trail=recs=>{const out={};for(const [id,r] of Object.entries(recs)){const seen={};
+    for(const x of [...r.history||[],...(r.offers||[]).filter(o=>!o.withdrawn&&o.price&&o.checkedAt&&/^VERIFIED_PRICE/.test(o.priceCheckStatus||'')).map(o=>({observedAt:o.checkedAt,retailer:o.retailer,price:o.price}))])
+      if(x.price>0&&x.observedAt)seen[x.observedAt.slice(0,10)+'|'+(x.retailer||'Store')]=x.price;
+    const rows=Object.entries(seen).map(([k,p])=>{const [d,s]=k.split('|');return [d,si(s),p];}).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]);if(rows.length)out[id]=rows;}return out;};
+  const history={laptops:trail(pl),parts:trail(pc),stores};
+  return {parts,laptops,scores:b,details,history};
+};
+exports.css=()=>list('src/css','.css').map(f=>read('src/css/'+f)).join('\n');
+exports.js=()=>'"use strict";\n'+list('src/js','.js').filter(f=>f!=='00-theme.js').map(f=>read('src/js/'+f)).join('\n');
+const mini=(s,loader)=>{if(!esbuild)throw Error('Run "npm install" first: esbuild makes the files small.');return esbuild.transformSync(s,{loader,minifyWhitespace:true,minifySyntax:true,charset:'utf8',legalComments:'none',target:loader==='css'?['chrome90','safari14','firefox90']:'es2017'}).code;};
+const csp=(script,connect,img)=>`default-src 'none'; script-src ${script}; style-src 'self' 'unsafe-inline'; img-src ${img}; font-src 'self' data:; connect-src ${connect}; form-action 'none'; base-uri 'none'; object-src 'none'`;
+const safe=o=>JSON.stringify(o).replace(/<\/(script)/gi,'<\\/$1').replace(/<!--/g,'<\\!--');
+exports.standalone=function({minify=false,note=''}={}){
+  const files=exports.shape(require('./site-data.cjs').load()),theme=read('src/js/00-theme.js'),js=exports.js(),css=exports.css();
+  let fonts=css;for(const f of fs.existsSync(path.join(root,'assets/fonts'))?list('assets/fonts','.woff2'):[])fonts=fonts.split('fonts/'+f).join('data:font/woff2;base64,'+fs.readFileSync(path.join(root,'assets/fonts',f)).toString('base64'));
+  return read('src/index.html').replace('<!-- build:csp -->',()=>`<meta http-equiv="Content-Security-Policy" content="${csp("'unsafe-inline'","'none'","data:")}">`+note)
+    .replace('<!-- build:theme -->',()=>'<script>\n'+theme+'</script>').replace('<!-- build:css -->',()=>'<style>\n'+(minify?mini(fonts,'css'):fonts)+'</style>')
+    .replace('<!-- build:app -->',()=>'<script id="bk-embedded-data">\nwindow.__BK_EMBEDDED__='+safe(files)+';\n</script>\n<script>\n'+(minify?mini(js,'js'):js)+'\n</script>');
+};
+exports.build=function(){
+  const files=exports.shape(require('./site-data.cjs').load()),hash=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,10),out=path.join(root,'assets');
+  fs.mkdirSync(path.join(out,'data'),{recursive:true});
+  for(const f of fs.readdirSync(out))if(/^(app|site)\.[0-9a-f]{10}\.(js|css)$/.test(f))fs.rmSync(path.join(out,f));
+  for(const f of fs.readdirSync(path.join(out,'data')))fs.rmSync(path.join(out,'data',f));
+  const map={};for(const [k,v] of Object.entries(files)){const s=JSON.stringify(v),name=`data/${k}.${hash(s)}.json`;fs.writeFileSync(path.join(out,name),s);map[k]='assets/'+name;}
+  const css=mini(exports.css(),'css'),js=mini(exports.js(),'js'),cssFile=`assets/site.${hash(css)}.css`,jsFile=`assets/app.${hash(js)}.js`;
+  fs.writeFileSync(path.join(root,cssFile),css);fs.writeFileSync(path.join(root,jsFile),js);
+  const boot=(mini(read('src/js/00-theme.js'),'js').trim()+'window.__BK_FILES__='+JSON.stringify(map)+';').replace(/\n/g,''),sum=crypto.createHash('sha256').update(boot).digest('base64');
+  const three=fs.existsSync(path.join(root,'3d/manifest.json')); // the Blender work brings its own folder; see docs/3d-slot.md
+  const html=read('src/index.html').replace('<!-- build:csp -->',()=>`<meta http-equiv="Content-Security-Policy" content="${csp(`'self' 'sha256-${sum}'${three?" 'wasm-unsafe-eval' blob:":''}`,`'self'${three?' blob: data:':''}`,`'self' data:${three?' blob:':''}`)}${three?"; worker-src 'self' blob:":''}">`)
+    .replace('<!-- build:theme -->',()=>'<script>'+boot+'</script>')
+    .replace('<!-- build:css -->',()=>`<link rel="stylesheet" href="${cssFile}">\n  <link rel="preload" href="${map.parts}" as="fetch" type="application/json" crossorigin>`)
+    .replace('<!-- build:app -->',()=>`<script src="${jsFile}" defer></script>`).replace(/<!--(?!\[if)[\s\S]*?-->\n?/g,'').replace(/\n{2,}/g,'\n').replace(/^[ \t]+/gm,'');
+  fs.writeFileSync(path.join(root,'index.html'),html);
+  return {html,css,js,files:map};
+};
+if(require.main===module){
+  const i=process.argv.indexOf('--standalone');
+  if(i>0){const s=exports.standalone({minify:true});fs.writeFileSync(process.argv[i+1],s);console.log('Standalone page: '+(Buffer.byteLength(s)/1e6).toFixed(2)+' MB');}
+  else{const z=require('node:zlib'),r=exports.build(),kb=s=>(Buffer.byteLength(s)/1024).toFixed(0).padStart(5)+' KB, '+(z.gzipSync(s).length/1024).toFixed(0).padStart(4)+' KB sent';
+    console.log('page       '+kb(r.html)+'\nstyles     '+kb(r.css)+'\ncode       '+kb(r.js));for(const [k,f] of Object.entries(r.files))console.log(k.padEnd(11)+kb(fs.readFileSync(path.join(root,f),'utf8')));}
+}

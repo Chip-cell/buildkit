@@ -1,0 +1,1703 @@
+[
+ {
+  "id": "lap_fk_cfb9507e42",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15AHP10/Legion_5_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15AHP10/Legion_5_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15AHP10/Legion_5_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_128fbab402",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15AHP10/Legion_5_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15AHP10/Legion_5_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15AHP10/Legion_5_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_bbe24311ca",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IRX10/Legion_5_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IRX10/Legion_5_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IRX10/Legion_5_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_b979d66252",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IRX10/Legion_5_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IRX10/Legion_5_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IRX10/Legion_5_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_4b02d0be89",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "batteryWh": 80,
+   "brightness": 500,
+   "colorCoverage": "100% DCI-P3",
+   "panelType": "OLED",
+   "res": "2560×1600",
+   "refreshHz": 165
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IAX10/Legion_5_15IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_5a03830508",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "batteryWh": 80,
+   "brightness": 500,
+   "colorCoverage": "100% DCI-P3",
+   "panelType": "IPS",
+   "res": "2560×1600",
+   "refreshHz": 240
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX10/Legion_Pro_5_16IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_6e7af6d5b7",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "batteryWh": 80,
+   "brightness": 500,
+   "colorCoverage": "100% DCI-P3",
+   "panelType": "OLED",
+   "res": "2560×1600"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_fa8396a77e",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "batteryWh": 80,
+   "brightness": 500,
+   "colorCoverage": "100% DCI-P3",
+   "panelType": "OLED",
+   "res": "2560×1600"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10/Legion_Pro_5_16IAX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_c9ee25afe9",
+  "values": {
+   "tgp": 140,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "batteryWh": 80,
+   "brightness": 500,
+   "colorCoverage": "100% DCI-P3",
+   "panelType": "OLED",
+   "res": "2560×1600"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_9297a422ae",
+  "values": {
+   "tgp": 175,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "brightness": 500,
+   "colorCoverage": "100% DCI-P3",
+   "panelType": "OLED",
+   "res": "2560×1600",
+   "refreshHz": 240
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_7_16IAX10H/Legion_Pro_7_16IAX10H_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_3989c6f627",
+  "values": {
+   "tgp": 100,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhzfbnm7d9t2zn",
+  "values": {
+   "tgp": 100,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP10/LOQ_15AHP10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_fd2034b5ae",
+  "values": {
+   "tgp": 100,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_72beca463a",
+  "values": {
+   "tgp": 100,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_666fe521e5",
+  "values": {
+   "tgp": 100,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhmzbnqxshzvnv",
+  "values": {
+   "tgp": 100,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_66f890150f",
+  "values": {
+   "tgp": 65,
+   "ramSlots": 1,
+   "ramSoldered": false,
+   "batteryWh": 57,
+   "brightness": 300,
+   "colorCoverage": "100% sRGB",
+   "panelType": "IPS",
+   "res": "1920×1080",
+   "refreshHz": 144
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhgakfdxe92hug",
+  "values": {
+   "tgp": 65,
+   "ramSlots": 1,
+   "ramSoldered": false,
+   "batteryWh": 57,
+   "brightness": 300,
+   "colorCoverage": "100% sRGB",
+   "panelType": "IPS",
+   "res": "1920×1080",
+   "refreshHz": 144
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhndguaubqjmkw",
+  "values": {
+   "tgp": 65,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "batteryWh": 57.5,
+   "brightness": 300,
+   "colorCoverage": "100% sRGB",
+   "panelType": "IPS",
+   "res": "1920×1080",
+   "refreshHz": 144
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhkyfsfb9nzdus",
+  "values": {
+   "tgp": 65,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "batteryWh": 57.5,
+   "brightness": 300,
+   "colorCoverage": "100% sRGB",
+   "panelType": "IPS",
+   "res": "1920×1080",
+   "refreshHz": 144
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhzphbfrbggdph",
+  "values": {
+   "tgp": 65,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "batteryWh": 57.5,
+   "brightness": 300,
+   "colorCoverage": "100% sRGB",
+   "panelType": "IPS",
+   "res": "1920×1080",
+   "refreshHz": 144
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "brightness": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "panelType": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "res": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comgysfghpswgzsv",
+  "values": {
+   "tgp": 95,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "batteryWh": 60
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhq99snzgvdst7",
+  "values": {
+   "tgp": 105,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "batteryWh": 60
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_op_c3443e73c8",
+  "values": {
+   "tgp": 105,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "batteryWh": 60
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_op_9b5cf0065a",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "graphicsSwitch": "Advanced Optimus",
+   "batteryWh": 60
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comh2d64w2neqbnt",
+  "values": {
+   "tgp": 85,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Gaming_3_15ARH7/IdeaPad_Gaming_3_15ARH7_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Gaming_3_15ARH7/IdeaPad_Gaming_3_15ARH7_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Gaming_3_15ARH7/IdeaPad_Gaming_3_15ARH7_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comgkc6yawgqpzzy",
+  "values": {
+   "tgp": 90,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "batteryWh": 45
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Gaming_3_15IHU6/IdeaPad_Gaming_3_15IHU6_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Gaming_3_15IHU6/IdeaPad_Gaming_3_15IHU6_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Gaming_3_15IHU6/IdeaPad_Gaming_3_15IHU6_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Gaming_3_15IHU6/IdeaPad_Gaming_3_15IHU6_Spec.PDF",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhpgehcp3m2mhq",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false,
+   "colorCoverage": "100% sRGB",
+   "graphicsSwitch": "MUX switch and Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_asus_fa608pp_qt014ws",
+  "values": {
+   "ramSlots": 2,
+   "graphicsSwitch": "MUX switch and Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "ramSlots": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_asus_fx608jmi_tu251ws",
+  "values": {
+   "ramSlots": 2,
+   "colorCoverage": "100% sRGB",
+   "graphicsSwitch": "MUX switch and Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "ramSlots": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_asus_fx608jhi_tu225ws",
+  "values": {
+   "ramSlots": 2,
+   "colorCoverage": "100% sRGB",
+   "graphicsSwitch": "MUX switch and Advanced Optimus"
+  },
+  "fieldEvidence": {
+   "ramSlots": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "graphicsSwitch": {
+    "sourceUrl": "https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhzeeddxnjqf6f",
+  "values": {
+   "tgp": 85,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://www.asus.com/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-16-2026/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://www.asus.com/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-16-2026/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://www.asus.com/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-16-2026/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_comhzeedvaehptdr",
+  "values": {
+   "tgp": 85,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://www.asus.com/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-16-2026/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://www.asus.com/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-16-2026/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://www.asus.com/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-16-2026/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_asus_fx610jm_tu105ws",
+  "values": {
+   "ramSlots": 2
+  },
+  "fieldEvidence": {
+   "ramSlots": {
+    "sourceUrl": "https://www.asus.com/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-16-2026/techspec/",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_asus_90nr0nt2_m004b0",
+  "values": {
+   "tgp": 150
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://rog.asus.com/laptops/rog-zephyrus/rog-zephyrus-duo-2026/",
+    "checkedAt": "2026-12-25",
+    "scope": "Highest graphics power ASUS gives for this model with the RTX 5090.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_hp_dq1h7pa_acj",
+  "values": {
+   "tgp": 80,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/victus-gaming-laptop-15-fb3385ax-e20rqpa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP names this exact model. The power includes Dynamic Boost.",
+    "method": "HP's answer to a buyer's question on its India store"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/victus-gaming-laptop-15-fb3385ax-e20rqpa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP names this exact model. The power includes Dynamic Boost.",
+    "method": "HP's answer to a buyer's question on its India store"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/victus-gaming-laptop-15-fb3385ax-e20rqpa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP names this exact model. The power includes Dynamic Boost.",
+    "method": "HP's answer to a buyer's question on its India store"
+   }
+  }
+ },
+ {
+  "id": "lap_hp_dw8l0pa_acj",
+  "values": {
+   "tgp": 115
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-ap0231ax-dw8l0pa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP gives a range of 50W to 115W for this exact model. The top of the range is recorded.",
+    "method": "HP's answer to a buyer's question on its India store"
+   }
+  }
+ },
+ {
+  "id": "lap_hp_dv2s1pa_acj",
+  "values": {
+   "tgp": 115,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0208tx-dv2s1pa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP's answer names the 16-am0076TX, the same series with the same graphics chip.",
+    "method": "HP's answer to a buyer's question on its India store"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0208tx-dv2s1pa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP's answer names the 16-am0076TX, the same series with the same graphics chip.",
+    "method": "HP's answer to a buyer's question on its India store"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0208tx-dv2s1pa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP's answer names the 16-am0076TX, the same series with the same graphics chip.",
+    "method": "HP's answer to a buyer's question on its India store"
+   }
+  }
+ },
+ {
+  "id": "lap_hp_e20rqpa_acj",
+  "values": {
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "ramSlots": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/victus-gaming-laptop-15-fb3385ax-e20rqpa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP names this exact model.",
+    "method": "HP's answer to a buyer's question on its India store"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/victus-gaming-laptop-15-fb3385ax-e20rqpa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP names this exact model.",
+    "method": "HP's answer to a buyer's question on its India store"
+   }
+  }
+ },
+ {
+  "id": "lap_hp_e20rppa_acj",
+  "values": {
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "ramSlots": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/victus-gaming-laptop-15-fb3385ax-e20rqpa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP names this exact model.",
+    "method": "HP's answer to a buyer's question on its India store"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://www.hp.com/in-en/shop/products/laptops/victus-gaming-laptop-15-fb3385ax-e20rqpa-acj",
+    "checkedAt": "2026-12-25",
+    "scope": "HP names this exact model.",
+    "method": "HP's answer to a buyer's question on its India store"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_11c8168f40",
+  "values": {
+   "tgp": 75,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://www.msi.com/Laptop/Katana-15-B13UX/Specification",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://www.msi.com/Laptop/Katana-15-B13UX/Specification",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://www.msi.com/Laptop/Katana-15-B13UX/Specification",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ },
+ {
+  "id": "lap_fk_bade50282f",
+  "values": {
+   "tgp": 140,
+   "ramSlots": 2,
+   "ramSoldered": false
+  },
+  "fieldEvidence": {
+   "tgp": {
+    "sourceUrl": "https://es.msi.com/Laptop/Pulse-15-B13VX/Specification",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://es.msi.com/Laptop/Pulse-15-B13VX/Specification",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://es.msi.com/Laptop/Pulse-15-B13VX/Specification",
+    "checkedAt": "2026-12-25",
+    "scope": "Set for the whole model line with this graphics chip. Options can vary by country.",
+    "method": "Maker's reference sheet for this model line, matched on model code and graphics chip"
+   }
+  }
+ }
+]

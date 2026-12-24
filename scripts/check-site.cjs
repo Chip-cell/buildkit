@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const root=path.join(__dirname,'..'),html=require('./build-site.cjs').standalone();
 assert(!/byId\("(\w+)"\)\.textContent=validation/.test(html),'Start-up must not write into a removed element');
 const nodes={};
 function element(value=''){return {value,textContent:'',innerHTML:'',hidden:false,setAttribute(){},addEventListener(){},querySelectorAll(){return [];},classList:{add(){},remove(){},toggle(){}}};}
@@ -7,12 +7,17 @@ const context={console,URL,Date,setTimeout,clearTimeout,document:{addEventListen
 context.window=context;context.addEventListener=()=>{};vm.createContext(context);
 let scripts=0;
 for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)){vm.runInContext(m[1],context,{filename:'inline-'+(++scripts)});}
-vm.runInContext('CAT=window.__BK_EMBEDDED__.components;LAPTOPS=window.__BK_EMBEDDED__.laptops;PRICES=window.__BK_EMBEDDED__.prices;BENCHMARKS=window.__BK_EMBEDDED__.benchmarks;syncVerificationDates();validateBuildKitData(CAT,LAPTOPS,PRICES);hydratePrices();auditOfferQuality(CAT,LAPTOPS);registerLaptopUrls(LAPTOPS);derivePrices();',context);
+vm.runInContext('bkApplyParts(window.__BK_EMBEDDED__.parts);bkApplyLaptops(window.__BK_EMBEDDED__.laptops,window.__BK_EMBEDDED__.scores);bkApplyDetails(window.__BK_EMBEDDED__.details);var __check=validateBuildKitData(CAT,LAPTOPS,PRICES);',context);
+assert.equal(context.__check.errors.length,0,'data errors: '+JSON.stringify(context.__check.errors.slice(0,3)));
+const catalogue=require('./site-data.cjs').load();
+// Splitting the data must not change it: every laptop and offer comes back as it was recorded.
+for(const L of catalogue.laptops){const x=context.LAPTOPS.find(y=>y.id===L.id);assert(x,L.id);for(const [k,v] of Object.entries(L))if(!['buyUrl','evidenceConfidence','recordStatus','cpuPlatform','platform','stockStatus','fkRating','fkRatingCount','specSourceNote','offers'].includes(k)&&v!==null)assert.equal(JSON.stringify(x[k]),JSON.stringify(v),L.id+' '+k);
+  const was=catalogue.prices.laptops[L.id]?.offers||[],now=context.PRICES.laptops[L.id].offers;assert.equal(now.length,was.length);was.forEach((o,i)=>{for(const [k,v] of Object.entries(o))if(v!==null&&!['priceCheckNote','stockNote','linkNote','checkedFields','priceEvidenceMethod','skuSourceUrl','skuCorrectedAt','sourceNote'].includes(k))assert.equal(JSON.stringify(now[i][k]),JSON.stringify(v),L.id+' offer '+k);for(const k of Object.keys(now[i]))assert(k in o||now[i][k]===undefined,L.id+' gained '+k);});}
 const additions=JSON.parse(fs.readFileSync(path.join(root,'data/laptop-additions-2026-10-24.json'),'utf8'));
 const files=prefix=>fs.readdirSync(path.join(root,'data')).filter(f=>new RegExp('^'+prefix+'-\\d{4}-\\d{2}-\\d{2}\\.json$').test(f)).sort().map(f=>JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8')));
 const everyAddition=files('laptop-additions').flat(),merges=Object.assign({},...files('laptop-merges'));
 const expected=608+everyAddition.filter(x=>!x.updatesExistingRecord).length-Object.keys(merges).length;
-assert.equal(context.LAPTOPS.length,expected);assert.equal(context.__BK_EMBEDDED__.laptopAudit.finalCount,expected);
+assert.equal(context.LAPTOPS.length,expected);assert.equal(catalogue.laptopAudit.finalCount,expected);
 assert.equal(new Set(context.LAPTOPS.map(x=>x.id)).size,expected);
 assert.equal(new Set(additions.map(x=>x.laptop.pn)).size,additions.length);
 assert(html.includes('Understand every choice.'));
@@ -124,7 +129,7 @@ const recheckLaptop=context.LAPTOPS.find(x=>x.id===recheckExample.id);
 assert.equal(context.laptopBuyPrice(recheckLaptop),null);assert.equal(context.laptopPriceStatus(recheckLaptop).kind,'RECHECK');assert(context.buyLinksFor(recheckLaptop).every(x=>!x.buyable));
 for(const L of context.LAPTOPS)for(const link of context.buyLinksFor(L).filter(x=>x.buyable)){assert.equal(link.offer.priceCheckStatus,'VERIFIED_PRICE_IN_STOCK');assert.equal(link.offer.inStock,true);}
 const ryzen=context.CAT.cpu.find(x=>x.id==='cpu_amd_r5_5500');assert.equal(ryzen.price,Math.min(...ryzen.offers.filter(o=>o.inStock&&!o.withdrawn&&o.priceCheckStatus==='VERIFIED_PRICE_IN_STOCK').map(o=>o.p)),'two stores: the lower confirmed price is used');
-assert(context.PRICES.components.cpu_amd_r5_5500.history.some(x=>x.price===6849));
+assert(catalogue.prices.components.cpu_amd_r5_5500.history.some(x=>x.price===6849));
 const latestAudit=JSON.parse(fs.readFileSync(path.join(root,'data',newestPrices),'utf8'));
 for(const L of context.LAPTOPS)for(const link of context.buyLinksFor(L).filter(x=>x.buyable))assert(Date.parse(newestDay)-Date.parse(link.offer.checkedAt)<=3*864e5,L.id+' is buyable on an old price');
 for(const row of latestAudit.results.filter(x=>x.kind==='laptops')){const L=context.LAPTOPS.find(x=>x.id===row.id),offer=L.offers.find(o=>o.sourceUrl===(row.linkUrl||row.sourceUrl));assert.equal(offer.priceCheckStatus,row.status);if(/^VERIFIED_PRICE_/.test(row.status))assert.equal(offer.p,row.observedPrice,L.id);if(row.status!=='VERIFIED_PRICE_IN_STOCK')assert(context.buyLinksFor(L).filter(x=>x.offer.sourceUrl===(row.linkUrl||row.sourceUrl)).every(x=>!x.buyable),L.id+' must not be buyable');}
@@ -179,7 +184,7 @@ for(const {laptop,priceRecord} of added){const L=context.LAPTOPS.find(x=>x.id===
   for(const o of priceRecord.offers)assert(/^https:\/\/www\.(flipkart\.com\/.+\/p\/itm\w+\?pid=\w+|apple\.com\/in\/shop\/buy-mac\/macbook-[a-z-]+\/.+)$/.test(o.sourceUrl),o.sourceUrl);
   assert(!['CONFLICT','STALE'].includes(context.laptopPriceStatus(L).kind),L.id);}
 const links=added.flatMap(x=>x.priceRecord.offers.map(o=>o.sourceUrl));assert.equal(new Set(links).size,links.length,'two records must not share one product link');
-for(const id in merges){assert(!context.LAPTOPS.some(L=>L.id===id)&&!context.PRICES.laptops[id],id+' was merged');assert(context.LAPTOPS.some(L=>L.id===merges[id]));}
+for(const id in merges){assert(!context.LAPTOPS.some(L=>L.id===id)&&!catalogue.prices.laptops[id],id+' was merged');assert(context.LAPTOPS.some(L=>L.id===merges[id]));}
 // Apple: 140 configurations, each with its own price at Apple. Memory and storage always cost more.
 const macs=context.LAPTOPS.filter(L=>L.brand==='Apple'&&L.offers.some(o=>o.retailer==='Apple Store Online'&&o.inStock===true&&o.checkedAt>='2026-12-23'));assert.equal(macs.length,140);
 const atApple=L=>L.offers.find(o=>o.retailer==='Apple Store Online').p,size=t=>parseInt(t)*(/TB/.test(t)?1024:1);

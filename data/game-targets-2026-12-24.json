@@ -233,33 +233,5 @@
    "note": null,
    "tiers": []
   }
- ],
- "laptopTests": {
-  "source": "Notebookcheck",
-  "readOn": "2026-12-24",
-  "tests": [
-   {
-    "game": "cyberpunk",
-    "chip": "RTX 5050",
-    "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5050-Laptop-Benchmarks-and-Specs.934804.0.html",
-    "rows": [
-     {"preset": "Low", "res": 1080, "avg": 111, "laptops": 2},
-     {"preset": "Medium", "res": 1080, "avg": 89, "laptops": 9},
-     {"preset": "High", "res": 1080, "avg": 77, "laptops": 10},
-     {"preset": "Ultra", "res": 1080, "avg": 68, "laptops": 11, "lo": 55, "hi": 77}
-    ]
-   },
-   {
-    "game": "cyberpunk",
-    "chip": "RTX 5060",
-    "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html",
-    "rows": [
-     {"preset": "Low", "res": 1080, "avg": 135, "laptops": 12},
-     {"preset": "Medium", "res": 1080, "avg": 112, "laptops": 18},
-     {"preset": "High", "res": 1080, "avg": 96, "laptops": 20},
-     {"preset": "Ultra", "res": 1080, "avg": 85, "laptops": 22, "lo": 68, "hi": 100}
-    ]
-   }
-  ]
- }
+ ]
 }

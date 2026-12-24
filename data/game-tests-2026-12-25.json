@@ -1,0 +1,256 @@
+{
+ "readOn": "2026-12-25",
+ "about": "Frame rates measured by independent reviewers. Notebookcheck's contact page allows short quotes of up to 100 words with a visible link and its name, so each page is quoted for a few numbers only and every number links back. calc: the average of the laptops shown there, worked out by BuildKit. low1: 1% low. n: number of tests or laptops. watts: graphics power of the test machine. Results from different versions or settings are never compared with each other.",
+ "tests": [
+  {
+   "id": "nbc-5060-cp77",
+   "game": "cyberpunk",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-5060-Benchmarks-and-Specs.935684.0.html",
+   "page": "RTX 5060 page",
+   "tested": "2025 to 2026",
+   "version": "2.21",
+   "cpu": "Ryzen 7 9800X3D",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "High", "avg": 125, "n": 3},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "Ultra", "avg": 111, "n": 3},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1440, "preset": "Ultra", "avg": 68, "n": 3}
+   ]
+  },
+  {
+   "id": "nbc-5060-gtav",
+   "game": "gtav",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-5060-Benchmarks-and-Specs.935684.0.html",
+   "page": "RTX 5060 page",
+   "tested": "2025 to 2026",
+   "cpu": "Ryzen 7 9800X3D",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "High", "avg": 188, "n": 2},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "Ultra", "avg": 172, "n": 2},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1440, "preset": "Highest tested", "avg": 131, "n": 2}
+   ]
+  },
+  {
+   "id": "nbc-5060-fh5",
+   "game": "forza5",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-5060-Benchmarks-and-Specs.935684.0.html",
+   "page": "RTX 5060 page",
+   "tested": "2025 to 2026",
+   "cpu": "Ryzen 7 9800X3D",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "High", "avg": 225, "n": 1},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "Ultra", "avg": 132, "n": 1},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1440, "preset": "Highest tested", "avg": 98, "n": 1},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 2160, "preset": "Highest tested", "avg": 64, "n": 1}
+   ]
+  },
+  {
+   "id": "nbc-5060-bf6",
+   "game": "battlefield6",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-5060-Benchmarks-and-Specs.935684.0.html",
+   "page": "RTX 5060 page",
+   "tested": "2025 to 2026",
+   "cpu": "Ryzen 7 9800X3D",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "High", "avg": 121, "n": 1},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "Ultra", "avg": 82, "n": 1},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1440, "preset": "Highest tested", "avg": 37, "n": 1}
+   ]
+  },
+  {
+   "id": "nbc-5060-fh6",
+   "game": "forza6",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-5060-Benchmarks-and-Specs.935684.0.html",
+   "page": "RTX 5060 page",
+   "tested": "2026",
+   "cpu": "Ryzen 7 9800X3D",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "High", "avg": 76, "n": 1},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "Ultra", "avg": 35, "n": 1},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1440, "preset": "Highest tested", "avg": 25, "n": 1}
+   ]
+  },
+  {
+   "id": "nbc-5060-acs",
+   "game": "acshadows",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-5060-Benchmarks-and-Specs.935684.0.html",
+   "page": "RTX 5060 page",
+   "tested": "2025 to 2026",
+   "cpu": "Ryzen 7 9800X3D",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "High", "avg": 61, "n": 3},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1080, "preset": "Ultra", "avg": 43, "n": 3},
+    {"place": "desktop", "chip": "RTX 5060 8GB", "res": 1440, "preset": "Highest tested", "avg": 35, "n": 3}
+   ]
+  },
+  {
+   "id": "nbc-5060l-cp77",
+   "game": "cyberpunk",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html",
+   "page": "RTX 5060 Laptop page",
+   "tested": "2025 to 2026",
+   "cpu": "Varies by laptop",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "laptop", "chip": "RTX 5060", "res": 1080, "preset": "Low", "avg": 135, "n": 12},
+    {"place": "laptop", "chip": "RTX 5060", "res": 1080, "preset": "Medium", "avg": 112, "n": 18},
+    {"place": "laptop", "chip": "RTX 5060", "res": 1080, "preset": "High", "avg": 96, "n": 20},
+    {"place": "laptop", "chip": "RTX 5060", "res": 1080, "preset": "Ultra", "avg": 85, "n": 22, "lo": 68, "hi": 100}
+   ]
+  },
+  {
+   "id": "nbc-5060l-gtav",
+   "game": "gtav",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html",
+   "page": "RTX 5060 Laptop page",
+   "tested": "2025 to 2026",
+   "cpu": "Varies by laptop",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "laptop", "chip": "RTX 5060", "res": 1080, "preset": "High", "avg": 175, "n": 12, "lo": 160, "hi": 186},
+    {"place": "laptop", "chip": "RTX 5060", "res": 1080, "preset": "Ultra", "avg": 127, "n": 16, "lo": 104, "hi": 147},
+    {"place": "laptop", "chip": "RTX 5060", "res": 1440, "preset": "Highest tested", "avg": 109, "n": 10, "lo": 101, "hi": 116}
+   ]
+  },
+  {
+   "id": "nbc-5050l-cp77",
+   "game": "cyberpunk",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5050-Laptop-Benchmarks-and-Specs.934804.0.html",
+   "page": "RTX 5050 Laptop page",
+   "tested": "2025 to 2026",
+   "cpu": "Varies by laptop",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "laptop", "chip": "RTX 5050", "res": 1080, "preset": "Low", "avg": 111, "n": 2},
+    {"place": "laptop", "chip": "RTX 5050", "res": 1080, "preset": "Medium", "avg": 89, "n": 9},
+    {"place": "laptop", "chip": "RTX 5050", "res": 1080, "preset": "High", "avg": 77, "n": 10},
+    {"place": "laptop", "chip": "RTX 5050", "res": 1080, "preset": "Ultra", "avg": 68, "n": 11, "lo": 55, "hi": 77}
+   ]
+  },
+  {
+   "id": "nbc-prev-cp77",
+   "game": "cyberpunk",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Performance-Preview-Almost-at-the-level-of-the-RTX-5070-Laptop.1023497.0.html",
+   "page": "RTX 5060 Laptop preview",
+   "tested": "May 2025",
+   "cpu": "Varies by laptop",
+   "upscaling": "off",
+   "fg": null,
+   "rows": [
+    {"place": "laptop", "chip": "RTX 4060", "res": 1080, "preset": "Ultra", "avg": 75, "n": 4, "calc": true},
+    {"place": "laptop", "chip": "RTX 4070", "res": 1080, "preset": "Ultra", "avg": 84, "n": 3, "calc": true},
+    {"place": "laptop", "chip": "RTX 5070", "res": 1080, "preset": "Ultra", "avg": 98, "n": 3, "lo": 90, "hi": 107, "calc": true}
+   ]
+  },
+  {
+   "id": "nbc-cs2",
+   "game": "cs2",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Counter-Strike-2-in-review-laptop-and-desktop-benchmarks.767018.0.html",
+   "page": "Counter-Strike 2 test",
+   "tested": "November 2023",
+   "scene": "A manual run on the Ancient map with bots",
+   "upscaling": null,
+   "fg": null,
+   "old": "Valve has patched the game many times since this test.",
+   "rows": [
+    {"place": "laptop", "chip": "RTX 4050", "res": 1080, "preset": "Very High", "avg": 110, "n": 1, "low1": 61, "watts": "100W"},
+    {"place": "laptop", "chip": "RTX 4050", "res": 1440, "preset": "Very High", "avg": 79, "n": 1, "low1": 39, "watts": "100W"},
+    {"place": "laptop", "chip": "RTX 4060", "res": 1080, "preset": "Very High", "avg": 139, "n": 1, "low1": 66, "watts": "140W"},
+    {"place": "laptop", "chip": "RTX 4060", "res": 1440, "preset": "Very High", "avg": 98, "n": 1, "low1": 54, "watts": "140W"},
+    {"place": "laptop", "chip": "RTX 4070", "res": 1080, "preset": "Very High", "avg": 141, "n": 1, "low1": 49, "watts": "140W"},
+    {"place": "laptop", "chip": "RTX 4070", "res": 1440, "preset": "Very High", "avg": 101, "n": 1, "low1": 36, "watts": "140W"},
+    {"place": "desktop", "chip": "Radeon RX 7900 XT 20GB", "res": 1080, "preset": "Very High", "avg": 266, "n": 1, "low1": 122, "cpu": "Core i9-13900K"},
+    {"place": "desktop", "chip": "Radeon RX 7900 XT 20GB", "res": 1440, "preset": "Very High", "avg": 206, "n": 1, "low1": 130, "cpu": "Core i9-13900K"}
+   ]
+  },
+  {
+   "id": "nbc-fh5",
+   "game": "forza5",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Forza-Horizon-5-Performance-Analysis.579037.0.html",
+   "page": "Forza Horizon 5 test",
+   "tested": "November 2021",
+   "scene": "The game's own benchmark",
+   "upscaling": null,
+   "fg": null,
+   "old": "The game has been updated since this test.",
+   "rows": [
+    {"place": "laptop", "chip": "RTX 3060", "res": 1080, "preset": "High", "avg": 110, "n": 1, "watts": "130W"},
+    {"place": "laptop", "chip": "RTX 3060", "res": 1080, "preset": "Extreme", "avg": 58, "n": 1, "watts": "130W"},
+    {"place": "laptop", "chip": "RTX 3060", "res": 1440, "preset": "Extreme", "avg": 48, "n": 1, "watts": "130W"},
+    {"place": "laptop", "chip": "RTX 3070", "res": 1080, "preset": "High", "avg": 132, "n": 1, "watts": "140W"},
+    {"place": "laptop", "chip": "RTX 3070", "res": 1080, "preset": "Extreme", "avg": 82, "n": 1, "watts": "140W"},
+    {"place": "laptop", "chip": "RTX 3080", "res": 1080, "preset": "High", "avg": 134, "n": 1, "watts": "165W"},
+    {"place": "laptop", "chip": "RTX 3080", "res": 1080, "preset": "Extreme", "avg": 84, "n": 1, "watts": "165W"},
+    {"place": "laptop", "chip": "RTX 3050 Ti", "res": 1080, "preset": "High", "avg": 83, "n": 1, "watts": "75W"},
+    {"place": "laptop", "chip": "RTX 3050 Ti", "res": 1080, "preset": "Extreme", "avg": 31, "n": 1, "watts": "75W"},
+    {"place": "laptop", "chip": "GTX 1650", "res": 1080, "preset": "High", "avg": 60, "n": 1},
+    {"place": "laptop", "chip": "GTX 1650", "res": 1080, "preset": "Extreme", "avg": 22, "n": 1}
+   ]
+  },
+  {
+   "id": "nbc-rdr2",
+   "game": "rdr2",
+   "source": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Red-Dead-Redemption-2-Notebook-and-PC-Benchmarks.446993.0.html",
+   "page": "Red Dead Redemption 2 test",
+   "tested": "December 2019",
+   "scene": "The game's own benchmark, Vulkan",
+   "upscaling": null,
+   "fg": null,
+   "old": "The game has been updated since this test.",
+   "rows": [
+    {"place": "laptop", "chip": "GTX 1650", "res": 1080, "preset": "Medium", "avg": 46, "n": 1},
+    {"place": "laptop", "chip": "GTX 1650", "res": 1080, "preset": "High", "avg": 32, "n": 1},
+    {"place": "laptop", "chip": "GTX 1650", "res": 1080, "preset": "Maximum", "avg": 21, "n": 1},
+    {"place": "laptop", "chip": "GTX 1060", "res": 1080, "preset": "Medium", "avg": 52, "n": 1},
+    {"place": "laptop", "chip": "GTX 1060", "res": 1080, "preset": "High", "avg": 33, "n": 1},
+    {"place": "laptop", "chip": "GTX 1060", "res": 1080, "preset": "Maximum", "avg": 21, "n": 1},
+    {"place": "laptop", "chip": "RTX 2060", "res": 1080, "preset": "Medium", "avg": 84, "n": 1},
+    {"place": "laptop", "chip": "RTX 2060", "res": 1080, "preset": "High", "avg": 56, "n": 1},
+    {"place": "laptop", "chip": "RTX 2060", "res": 1080, "preset": "Maximum", "avg": 35, "n": 1},
+    {"place": "laptop", "chip": "RTX 2070", "res": 1080, "preset": "Medium", "avg": 99, "n": 1},
+    {"place": "laptop", "chip": "RTX 2070", "res": 1080, "preset": "High", "avg": 67, "n": 1},
+    {"place": "laptop", "chip": "RTX 2070", "res": 1080, "preset": "Maximum", "avg": 43, "n": 1},
+    {"place": "laptop", "chip": "Radeon RX 5500M", "res": 1080, "preset": "Medium", "avg": 63, "n": 1},
+    {"place": "laptop", "chip": "Radeon RX 5500M", "res": 1080, "preset": "High", "avg": 41, "n": 1},
+    {"place": "laptop", "chip": "Radeon RX 5500M", "res": 1080, "preset": "Maximum", "avg": 24, "n": 1},
+    {"place": "laptop", "chip": "GTX 1050", "res": 1080, "preset": "Medium", "avg": 26, "n": 1},
+    {"place": "laptop", "chip": "GTX 1050", "res": 1080, "preset": "High", "avg": 17, "n": 1},
+    {"place": "laptop", "chip": "GTX 1050", "res": 1080, "preset": "Maximum", "avg": 11, "n": 1}
+   ]
+  }
+ ],
+ "models": [
+  {"match": "FA507UV", "chip": "RTX 4060", "name": "ASUS TUF Gaming A15 FA507UV", "game": "cyberpunk", "res": 1080, "preset": "Ultra", "avg": 76, "lo": 63, "hi": 97, "range": "lowest and highest frame rate", "watts": "140W", "cpu": "Ryzen 9 8945H", "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Performance-Preview-Almost-at-the-level-of-the-RTX-5070-Laptop.1023497.0.html", "source": "Notebookcheck"},
+  {"match": "15AHP10", "line": "LOQ", "chip": "RTX 5060", "name": "Lenovo LOQ 15AHP10", "game": "cyberpunk", "res": 1080, "preset": "Ultra", "avg": 89, "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html", "source": "Notebookcheck"},
+  {"match": "15AHP10", "line": "Legion 5", "chip": "RTX 5060", "name": "Lenovo Legion 5 15AHP10", "game": "cyberpunk", "res": 1080, "preset": "Ultra", "avg": 91, "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html", "source": "Notebookcheck"},
+  {"match": "ANV15-52", "chip": "RTX 5050", "name": "Acer Nitro V 15 ANV15-52", "game": "cyberpunk", "res": 1080, "preset": "Ultra", "avg": 61, "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5050-Laptop-Benchmarks-and-Specs.934804.0.html", "source": "Notebookcheck"},
+  {"match": "FX610J", "line2": "TUF Gaming 16", "chip": "RTX 5050", "name": "ASUS TUF Gaming 16 FX610J", "game": "cyberpunk", "res": 1080, "preset": "Ultra", "avg": 69, "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5050-Laptop-Benchmarks-and-Specs.934804.0.html", "source": "Notebookcheck"}
+ ]
+}

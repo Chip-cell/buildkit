@@ -1,0 +1,35 @@
+{
+ "laptopAudit": {
+  "auditDate": "2026-12-25",
+  "finalCount": 1129,
+  "rawExactInStockRecordCount": 765,
+  "exactOfferCount": 851,
+  "sourcedConfigurations": 563,
+  "newSourcedConfigurations": 543,
+  "refreshedConfigurations": 20,
+  "finderPolicy": "Observed store prices exclude owner estimates. Product-page checks and retailer listings remain distinct. All-specifications mode exposes unpriced models with All Budgets. Runtime URL and freshness checks can exclude raw offers.",
+  "generatedBy": "scripts/update-catalogue.cjs; raw evidence counts are not a claim of current checkout stock"
+ },
+ "componentPriceAudit": {
+  "auditDate": "2026-10-24",
+  "catalogueCount": 219,
+  "exactOfferCount": 79,
+  "verifiedInStockCount": 43,
+  "automaticBuildPolicy": "Every slider budget receives a complete compatible configuration. Purchasable parts must use exact, in-stock product-page offers; an integrated GPU or boxed cooler may be selected only when the chosen CPU explicitly includes it at ₹0.",
+  "retailerLinkPolicy": "Show one direct buy link per retailer only for a verified exact-SKU in-stock offer. Amazon and Flipkart appear independently when the affiliate/API adapters confirm the same SKU in stock.",
+  "generatedBy": "Embedded snapshot edited in place (this repository ships only index.html); every changed observation is dated 2026-10-24 and the earlier observation is kept in history."
+ },
+ "priceRecheckAudit": {
+  "checkedAt": "2026-12-24",
+  "offerCount": 772,
+  "processed": 772,
+  "counts": {
+   "VERIFIED_PRICE_IN_STOCK": 768,
+   "VERIFIED_PRICE_OUT_OF_STOCK": 4
+  },
+  "confirmed": 772,
+  "changed": 16,
+  "scope": "Every laptop price on sale and every priced PC part, read on its own store page on 24 December 2026.",
+  "limits": "Selling price and stock without a delivery PIN code. Bank offers, exchange, delivery and checkout not verified."
+ }
+}

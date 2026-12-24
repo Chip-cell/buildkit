@@ -1,0 +1,11 @@
+{
+  "name": "buildkit",
+  "private": true,
+  "description": "BuildKit site: source in src/ and data/catalogue/, built to index.html and assets/.",
+  "scripts": {
+    "build": "node scripts/build-site.cjs",
+    "update": "node scripts/update-catalogue.cjs",
+    "test": "node scripts/check-site.cjs"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
