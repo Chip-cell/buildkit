@@ -359,6 +359,7 @@ function switchTab(name,focus,skipHash){
   currentTab=name;
   /* §38 — only recompute the section that is actually visible. */
   if(READY.parts&&!READY.laptops&&name!=="home"&&name!=="build"&&name!=="guide")needLaptops().catch(function(){});
+  if(name!=="home"&&name!=="laptop"&&name!=="guide"&&name!=="quiz")ensureDesktop();
   if(name==="laptop"&&dirty.laptop){renderLaptops();dirty.laptop=false;}
   if(name==="compare"&&dirty.compare){fillCompare();dirty.compare=false;}
   if(name==="benchmarks")renderBenchmarks();
@@ -593,7 +594,11 @@ function safeAside(o){var out={};ASIDE_KEYS.forEach(function(k){var n=Math.round
 function setupCost(){return ASIDE_KEYS.reduce(function(t,k){return t+(aside[k]||0);},0)+(includeWindows&&PRICES&&PRICES.setup&&PRICES.setup.windows?PRICES.setup.windows.price:0);}
 function desktopTotal(){return buildTotalWithOwned(sel,ownedMap,CAT,setupCost());}
 function desktopChecks(){return compatChecks(sel,CAT,wifiReq);}
+/* The builder works out hundreds of PCs. It waits until something needs it, so the first screen stays quick on a slow phone. */
+var deskDone=false;
+function ensureDesktop(){if(!deskDone&&READY.parts){renderDesktop();renderDesktopRepairNote();}}
 function renderDesktop(){
+  deskDone=true;
   /* surfaced below as a plain banner — no layout change */
   var solved=optimizeDesktop(budget,uc,res,manual,ownedMap,lockedMap,CAT,setupCost(),wifiReq,{goal:goal});
   if(!solved){
@@ -865,6 +870,7 @@ function buildManualForAnchor(anchorSlot,newIdx){
    intermediate/impossible configuration. §26 — this is the single entry point every manual
    desktop-slot change goes through: the combobox, site search, and restored builds. */
 function resolveManualSelectionChange(k,newIndex){
+  ensureDesktop();
   if(!CAT[k]||!CAT[k][newIndex])return;
   if(newIndex===sel[k]&&manual[k]===newIndex){pendingRepairConflict=null;renderDesktopRepairNote();return;}
   restoredBuildWarning=null;
@@ -1066,7 +1072,7 @@ function laptopVerifiedFacts(L,compact){
   if(gpu&&Number.isFinite(L.vram))gpu+=" · "+L.vram+"GB VRAM";
   if(gpu&&Number.isFinite(L.tgp))gpu+=" · "+L.tgp+"W TGP";
   facts.push(["GPU",gpu]);
-  var display=[Number.isFinite(L.dispSize)?L.dispSize+"″":null,L.res,Number.isFinite(L.refreshHz)?L.refreshHz+"Hz":null,L.panelType,Number.isFinite(L.brightness)?L.brightness+" nits":null,L.colorCoverage].filter(Boolean).join(" · ");
+  var display=[Number.isFinite(L.dispSize)?L.dispSize+"″":null,/\d/.test(L.res||"")?L.res:null,Number.isFinite(L.refreshHz)?L.refreshHz+"Hz":null,L.panelType,Number.isFinite(L.brightness)?L.brightness+" nits":null,L.colorCoverage].filter(Boolean).join(" · ");
   facts.push(["Display",display]);
   facts.push(["Memory / storage",[L.ram,L.ramType,L.ssd].filter(Boolean).join(" · ")]);
   var carry=[Number.isFinite(L.batteryWh)?L.batteryWh+"Wh":null,Number.isFinite(L.weight)?L.weight+"kg":null].filter(Boolean).join(" · ");
@@ -1418,7 +1424,8 @@ function renderNoMatches(container){
   });
 }
 var laptopVisibleLimit=30;
-function renderLaptops(showMore){
+function renderLaptops(showMore){withPrices(function(){drawLaptops(showMore);});}
+function drawLaptops(showMore){
   if(showMore!==true)laptopVisibleLimit=30;
   if(!READY.laptops){byId("lresults").innerHTML="<div class='load-cards' role='status'><span class='sr-only'>Loading laptops</span>"+"<div class='load-card' aria-hidden='true'></div>".repeat(6)+"</div>";if(READY.parts&&currentTab==="laptop")needLaptops().catch(function(){});return;}
   if(!BRAND_BAR_BUILT)renderBrandBar();fillSpecFilters();needHistory().catch(function(){});
@@ -2306,8 +2313,10 @@ function init(){
     try{
       bkApplyParts(file);
       resolveRestoredManual();validateRestoredDesktopBuild();byId("specFilters").innerHTML=specFilterMarkup();byId("stepupContainer").addEventListener("click",function(e){if(!e.target.closest("#specLoose"))return;SPEC_LOOSE=!SPEC_LOOSE;renderLaptops();var n=byId("specLoose");if(n)n.focus({preventScroll:true});});byId("filterToggle").addEventListener("click",function(){var o=this.getAttribute("aria-expanded")!=="true";this.setAttribute("aria-expanded",String(o));byId("filterBody").classList.toggle("open",o);});bind();bindHome();bindTabKeys();renderQuickLinks();renderHomeLive();renderHome();
-      renderDesktop();renderDesktopRepairNote();renderLaptops();renderQuiz();fillCompare();renderGuidePicks();initSearch();initDataPanel();syncBudgetRangeLabels();startAutoRefresh();
+      dirty.laptop=dirty.compare=true;if(currentTab==="build"||/(?:^|[#&])b=/.test(location.hash))ensureDesktop();renderLaptops();renderQuiz();renderGuidePicks();initSearch();initDataPanel();syncBudgetRangeLabels();startAutoRefresh();
       routeFromHash();renderFreshBand();hideLoadingScreen(false);
+      /* First sign of use: get the builder ready in the next quiet moment. */
+      ["pointerdown","keydown"].forEach(function(n){window.addEventListener(n,function(){if(window.requestIdleCallback)requestIdleCallback(ensureDesktop,{timeout:3000});else setTimeout(ensureDesktop,600);},{once:true,passive:true});});
       /* The rest can wait for a quiet moment, unless this visit started somewhere that needs it. */
       var hurry=currentTab!=="home"&&currentTab!=="build"&&currentTab!=="guide",saver=navigator.connection&&navigator.connection.saveData,later=function(){needLaptops().catch(function(){});};
       if(hurry)later();else if(window.requestIdleCallback)requestIdleCallback(later,{timeout:saver?6000:1500});else setTimeout(later,saver?4000:400);
@@ -2340,7 +2349,7 @@ function needLaptops(){
     bkApplyLaptops(x[0],x[1]);
     dirty.laptop=dirty.compare=true;renderFreshBand();
     if(currentTab==="laptop"){renderLaptops();dirty.laptop=false;}
-    fillCompare();dirty.compare=false;if(currentTab==="benchmarks")renderBenchmarks();
+    if(currentTab==="compare"){fillCompare();dirty.compare=false;}if(currentTab==="benchmarks")renderBenchmarks();
     /* A shared comparison or test link could not open until now. */
     if(/(?:^|[#&])(?:cmp|lab|play|laptop)=/.test(location.hash))routeFromHash();
     document.dispatchEvent(new CustomEvent("bk:laptops"));

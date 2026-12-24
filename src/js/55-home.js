@@ -57,13 +57,19 @@ function mount3D(it){
   btn.addEventListener("click",function(){
     if(bk3dWait)return;btn.textContent="Loading 3D";
     bk3dWait=new Promise(function(ok,no){var s=document.createElement("script");s.src=cfg.script;s.onload=ok;s.onerror=no;document.head.appendChild(s);}).then(function(){
-      var host=byId("rig3d");host.hidden=false;BK3D=window.BuildKit3D.mount(host,{theme:isDark()?"dark":"light",poster:cfg.poster||null,onSelect:function(p){rigFocus({case:"kase",motherboard:"mobo",cooler:"cool"}[p]||p);}});
+      var host=byId("rig3d");host.hidden=false;BK3D=window.BuildKit3D.mount(host,{theme:"dark",poster:cfg.poster||null,onSelect:function(p){rigFocus({case:"kase",motherboard:"mobo",cooler:"cool"}[p]||p);}});
       BK3D.setBuild(rigFor3D(homeParts(optimizeDesktop(homeBudget,homeUc,homeRes,{},{},{},CAT,0,false))));byId("rigArt").hidden=true;btn.hidden=true;
     }).catch(function(){bk3dWait=null;byId("rig3d").hidden=true;byId("rigArt").hidden=false;btn.textContent="3D didn't load. Try again";});
   });
 }
-function isDark(){var t=document.documentElement.getAttribute("data-theme");return t?t==="dark":Boolean(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);}
-/* ---------- The rest of the homepage ---------- */
+/* ---------- The rest of the homepage ----------
+   Sections below the first screen are drawn when the visitor gets near them. */
+var nearWaits={};
+function whenNear(el,fn){
+  if(!window.IntersectionObserver){fn();return;}
+  if(nearWaits[el.id])nearWaits[el.id].disconnect();
+  var io=nearWaits[el.id]=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting;})){io.disconnect();nearWaits[el.id]=null;fn();}},{rootMargin:"500px"});io.observe(el);
+}
 function renderHomeCounts(){
   var el=byId("cataloguePulse");if(!el)return;var parts=Object.keys(CAT).reduce(function(n,k){return n+CAT[k].length;},0);
   el.innerHTML=[[BK_COUNTS.laptops||LAPTOPS.length,"laptops"],[parts,"PC parts"],[Object.keys(benchData().card||{}).length+BK_COUNTS.chips,"chips tested"],[BK_COUNTS.stores||0,"stores read"]].filter(function(x){return x[0];}).map(function(x){return "<span><b>"+x[0].toLocaleString("en-IN")+"</b> "+x[1]+"</span>";}).join("");
@@ -73,13 +79,13 @@ function miniBars(){
   byId("homeBars").innerHTML=pick.map(function(r){return "<div class='bm-vs-row'><span class='bm-name'>"+esc(r.name.replace(/ \d+GB$/,"").replace("Radeon ",""))+"</span>"+benchBar(r,max)+"<span class='bm-score'>"+benchScore(r.score)+"</span></div>";}).join("")+"<p class='lane-note'>"+evTag("calc")+" Gaming index. RTX 5060 is 100.</p>";
 }
 /* Starting points picked by one plain rule each, from laptops with a confirmed price. */
-function homeLaptopPicks(){
+function homeLaptopPicks(){return withPrices(function(){
   var on=LAPTOPS.filter(function(L){return laptopBuyPrice(L)!==null&&L.exact===true&&!laptopValueWarning(L)&&L.generationStatus!=="LEGACY";}),out=[],add=function(t,l){l=l.filter(function(L){return !out.some(function(x){return x.L.id===L.id||x.L.brand===L.brand&&out.length>1;});});if(l[0])out.push({t:t,L:l[0]});},cheap=function(a,b){return laptopBuyPrice(a)-laptopBuyPrice(b);};
   add("Most tested game speed for the money",on.filter(function(L){return laptopUseValue(L,"value_games")!==null&&(L.ramGB||0)>=16;}).sort(function(a,b){return laptopUseValue(b,"value_games")-laptopUseValue(a,"value_games");}));
   add("Cheapest that meets our study list",on.filter(function(L){return laptopUseValue(L,"value_study")!==null;}).sort(cheap));
   add("Lightest under \u20B91,00,000",on.filter(function(L){return Number.isFinite(L.weight)&&laptopBuyPrice(L)<100000&&(L.ramGB||0)>=16;}).sort(function(a,b){return a.weight-b.weight||cheap(a,b);}));
   return out;
-}
+});}
 function renderHomeFeatured(){
   var shelf=byId("homeLaptopShelf");if(!shelf)return;
   if(!READY.laptops){shelf.innerHTML="<div class='load-card' aria-hidden='true'></div>".repeat(3);return;}
@@ -88,11 +94,12 @@ function renderHomeFeatured(){
 }
 /* ---------- Prices ---------- */
 var PRICE_VIEW={kind:"all",sort:"down",shown:12};
-function priceMoves(){
-  if(!HISTORY)return [];var out=[],names={};
-  PART_SLOTS.forEach(function(k){(CAT[k]||[]).forEach(function(c){names[c.id]={type:"part",name:c.n,slot:k,live:c.priceBasis==="VERIFIED",now:c.price};});});
-  LAPTOPS.forEach(function(L){var s=priceState(L);names[L.id]={type:"laptop",name:laptopFullName(L),live:s.k==="live",now:s.price,L:L};});
-  [["parts",HISTORY.parts],["laptops",HISTORY.laptops]].forEach(function(g){Object.keys(g[1]).forEach(function(id){var n=names[id];if(!n||!n.live)return;var t=priceTrail(g[0],id),m=trailMove(t);if(m&&m.diff&&m.now===n.now)out.push({id:id,kind:g[0],t:t,m:m,n:n});});});
+function priceMoves(sort,limit){
+  if(!HISTORY)return [];var out=[],found=[],part=function(id){var x=IDX.componentsById[id];return x&&{type:"part",name:x.item.n,slot:x.cat,live:x.item.priceBasis==="VERIFIED",now:x.item.price};},lap=function(id){var x=IDX.laptopsById[id];if(!x)return null;var s=priceState(x.item);return {type:"laptop",name:laptopFullName(x.item),live:s.k==="live",now:s.price,L:x.item};};
+  /* Look at the history first: most prices never moved, and only those that did need a price check. */
+  [["parts",HISTORY.parts],["laptops",HISTORY.laptops]].forEach(function(g){Object.keys(g[1]).forEach(function(id){if(g[1][id].length<2)return;var t=priceTrail(g[0],id),m=trailMove(t);if(m&&m.diff)found.push({id:id,kind:g[0],t:t,m:m});});});
+  if(sort)found=found.filter(sort.keep).sort(sort.by);
+  for(var i=0;i<found.length&&!(out.length>=limit);i++){var x=found[i],n=x.kind==="parts"?part(x.id):lap(x.id);if(n&&n.live&&x.m.now===n.now){x.n=n;out.push(x);}}
   return out;
 }
 function moveRow(x,small){
@@ -100,11 +107,11 @@ function moveRow(x,small){
   return "<li class='move'><button type='button' class='move-name' "+open+">"+esc(small?x.n.name.split(" \u2014 ")[0]:x.n.name)+"</button><span class='move-spark'>"+sparkSvg(x.t.points,84,26,trailLabel(x.t))+"</span><span class='move-now'>"+fmt(m.now)+"</span><span class='move-diff trail-"+(m.diff<0?"down":"up")+"'>"+(m.diff<0?"\u2193 ":"\u2191 ")+fmt(Math.abs(m.diff))+"<small>"+Math.abs(m.pct)+"% since "+shortDay(m.since)+"</small></span>"+(small?"":"<span class='move-store'>"+esc(m.store)+(Math.abs(m.pct)>30?"<small>Large change. Check the configuration on the page.</small>":"")+"</span>"+watchButton(x.n.type,x.id,x.n.name))+"</li>";
 }
 function renderMoves(){
-  var home=byId("homeMoves"),all=priceMoves();
-  if(home)home.innerHTML=HISTORY?all.filter(function(x){return x.m.pct>=-30&&x.m.diff<0;}).sort(function(a,b){return a.m.pct-b.m.pct;}).slice(0,4).map(function(x){return moveRow(x,true);}).join("")||"<li class='move'>No price has dropped since the last reading.</li>":"<li class='load-line' aria-hidden='true'></li>".repeat(4);
+  var home=byId("homeMoves");
+  if(home&&currentTab==="home")home.innerHTML=HISTORY&&READY.laptops?priceMoves({keep:function(x){return x.m.pct>=-30&&x.m.diff<0;},by:function(a,b){return a.m.pct-b.m.pct;}},4).map(function(x){return moveRow(x,true);}).join("")||"<li class='move'>No price has dropped since the last reading.</li>":"<li class='load-line' aria-hidden='true'></li>".repeat(4);
   var box=byId("moveList");if(!box||currentTab!=="prices")return;
   if(!HISTORY||!READY.laptops){box.innerHTML="<li class='load-line' aria-hidden='true'></li>".repeat(6);return;}
-  var list=all.filter(function(x){return PRICE_VIEW.kind==="all"||x.kind===PRICE_VIEW.kind;}).filter(function(x){return PRICE_VIEW.sort==="up"?x.m.diff>0:x.m.diff<0;}).sort(function(a,b){return PRICE_VIEW.sort==="up"?b.m.pct-a.m.pct:a.m.pct-b.m.pct;});
+  var list=priceMoves().filter(function(x){return PRICE_VIEW.kind==="all"||x.kind===PRICE_VIEW.kind;}).filter(function(x){return PRICE_VIEW.sort==="up"?x.m.diff>0:x.m.diff<0;}).sort(function(a,b){return PRICE_VIEW.sort==="up"?b.m.pct-a.m.pct:a.m.pct-b.m.pct;});
   document.querySelectorAll("[data-mv]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.mv===PRICE_VIEW.kind));});document.querySelectorAll("[data-mvs]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.mvs===PRICE_VIEW.sort));});
   byId("moveCount").textContent=list.length+(list.length===1?" price has ":" prices have ")+(PRICE_VIEW.sort==="up"?"gone up":"dropped")+" at the same store since an earlier reading.";
   box.innerHTML=list.slice(0,PRICE_VIEW.shown).map(function(x){return moveRow(x);}).join("");byId("moveMore").hidden=list.length<=PRICE_VIEW.shown;
@@ -128,7 +135,7 @@ function renderSaved(){
 /* A visit can start here, before the parts have arrived. The page draws itself again once the laptops are in. */
 function renderPrices(){if(!READY.parts)return;needLaptops().then(needHistory).then(function(){renderMoves();renderSaved();}).catch(function(){byId("moveList").innerHTML="<li class='saved-empty'>The price history didn't load. Check your connection and open this page again.</li>";});renderMoves();renderSaved();}
 function saveBuild(){
-  if(!sel)return;var parts={};SLOTS.forEach(function(x){var c=CAT[x[0]][sel[x[0]]];parts[x[0]]=c?c.id:null;});
+  ensureDesktop();var parts={};SLOTS.forEach(function(x){var c=CAT[x[0]][sel[x[0]]];parts[x[0]]=c?c.id:null;});
   var g=CAT.gpu[sel.gpu],total=buildCost(sel,{},CAT,0),id=SLOTS.map(function(x){return parts[x[0]];}).join("|"),h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))|0;
   BKStore.add({type:"build",id:"b"+(h>>>0).toString(36),name:CAT.cpu[sel.cpu].n+(g.includedWithCpu?"":" with "+gpuKind(g)),price:total||0,at:today(),parts:parts,data:{budget:budget,uc:uc,res:res}});
 }
@@ -153,7 +160,7 @@ function bindHome(){
   byId("moveMore").addEventListener("click",function(){var n=PRICE_VIEW.shown;PRICE_VIEW.shown+=20;renderMoves();var next=byId("moveList").children[n];if(next)next.querySelector("button").focus({preventScroll:true});});
   byId("homePlotSvg").addEventListener("pointerover",homePlotSay);byId("homePlotSvg").addEventListener("focusin",homePlotSay);byId("homePlotSvg").addEventListener("click",homePlotSay);
   document.addEventListener("bk:history",function(){renderMoves();fillTrails();if(!byId("tab-laptop").classList.contains("active"))return;fillTrails(byId("lresults"));});
-  document.addEventListener("bk:laptops",function(){renderHomeFeatured();if(currentTab==="home")needHistory().then(renderMoves).catch(function(){});if(currentTab==="prices")renderPrices();});
+  document.addEventListener("bk:laptops",function(){whenNear(byId("homeLaptopShelf"),renderHomeFeatured);whenNear(byId("homeMoves"),function(){needHistory().then(renderMoves).catch(function(){});});if(currentTab==="prices")renderPrices();});
   document.addEventListener("bk:saved",function(){if(currentTab==="prices")renderSaved();});
 }
 function homePlotSay(e){var g=e.target.closest("[data-dot]");if(g)plotSay(g.dataset.dot,"dgpu","game","homePlotSay");}
@@ -162,7 +169,5 @@ function bkSay(text){var t=byId("toast");t.textContent=text;t.classList.add("sho
 function renderHome(){
   renderHomeCounts();miniBars();renderHomeFeatured();renderMoves();
   byId("homeEvidence").innerHTML=evLegend();byId("homeStates").innerHTML=PRICE_STATES;
-  /* The chart waits until it is near the screen. */
-  var fig=byId("homePlot"),draw=function(){renderScatter("dgpu",benchRows("dgpu","game"),"homePlot","homePlotSvg","homePlotSay");};
-  if(window.IntersectionObserver){var io=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting;})){io.disconnect();draw();}},{rootMargin:"300px"});io.observe(fig);}else draw();
+  whenNear(byId("homePlot"),function(){renderScatter("dgpu",benchRows("dgpu","game"),"homePlot","homePlotSvg","homePlotSay");});
 }

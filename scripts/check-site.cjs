@@ -7,6 +7,7 @@ const context={console,URL,Date,setTimeout,clearTimeout,document:{addEventListen
 context.window=context;context.addEventListener=()=>{};vm.createContext(context);
 let scripts=0;
 for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)){vm.runInContext(m[1],context,{filename:'inline-'+(++scripts)});}
+context.deskDone=true;
 vm.runInContext('bkApplyParts(window.__BK_EMBEDDED__.parts);bkApplyLaptops(window.__BK_EMBEDDED__.laptops,window.__BK_EMBEDDED__.scores);bkApplyDetails(window.__BK_EMBEDDED__.details);var __check=validateBuildKitData(CAT,LAPTOPS,PRICES);',context);
 assert.equal(context.__check.errors.length,0,'data errors: '+JSON.stringify(context.__check.errors.slice(0,3)));
 const catalogue=require('./site-data.cjs').load();
@@ -117,6 +118,7 @@ for(const x of context.homeLaptopPicks()){assert(context.laptopBuyPrice(x.L)!==n
   const games=L.filter(x=>context.laptopUseValue(x,'value_games')!==null);assert(games.every(x=>context.laptopGameTests(x,'cyberpunk').length),'value for games needs a game test of the chip');
   assert(L.filter(x=>context.laptopUseValue(x,'value_study')!==null).every(x=>x.ramGB>=16&&x.weight<=1.8));
 }
+for(const L of context.LAPTOPS)assert(!/UNKNOWN/.test(context.laptopVerifiedFacts(L,false)),L.id+' shows a placeholder');
 // Price labels: "In stock" only for a price and stock read on the store page; anything else says what is missing.
 for(const L of context.LAPTOPS){const s=context.priceState(L),h=context.renderLaptopCard(L);assert.equal(s.k==='live',context.laptopBuyPrice(L)!==null&&!context.laptopPriceIsEst(L),L.id+' '+s.k);assert(h.includes(context.esc(s.label))&&!/undefined|NaN/.test(h),L.id);if(s.price!==null&&s.k!=='live')assert(s.est||/Sold out|Stock not known/.test(s.label),L.id);
   assert(!L.photo&&(Number.isFinite(L.dispSize)?/not a photo/.test(h):/not published/.test(h)),L.id+' picture');}

@@ -1,6 +1,6 @@
 # BuildKit platform upgrade: gap analysis, plan and limits
 
-Written 24 December 2026 for the branch `performance-lab`. Nothing on this branch is live until the owner approves it.
+Written 24 December 2026, updated 25 December for the branch `phase-3`. Nothing on this branch is live until the owner approves it.
 
 ## Where the site stood
 
@@ -47,18 +47,21 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 5. Matching the slower of the maker's two processors is enough. One memory stick takes 11% off the processor.
 6. Confidence is Medium at best, because a maker's target is not a test of the reader's PC.
 
+## Done on this branch: phase 3
+
+See [phase-3.md](phase-3.md) for the changelog, the test results, the known limitations and the recommendations. [architecture.md](architecture.md) covers how the site is put together and what each later feature needs.
+
 ## Plan
 
-1. **Phase 3.** Homepage with "Build better. Spend smarter.", the Anodized Teal and Brushed Titanium design system, laptop cards and advanced filters, similar laptops, price history charts, more stores.
-2. **Phase 4.** Accounts, saved builds, alerts, community, analytics, and search pages for single chips.
+**Phase 4.** Regular price readings and alerts, BuildKit's own game tests, a page for each laptop and part, accounts and saved builds on every device, then community builds.
 
-3D work is planned in a separate brief and is not part of this branch.
+3D work is planned in a separate brief. Its place on the homepage is ready: see [3d-slot.md](3d-slot.md).
 
 ## Needs a decision or permission
 
 | What | Why it is blocked | What would unblock it |
 |---|---|---|
-| Measured frame rates per game | Reviewers own their results. The game check uses makers' targets instead. Notebookcheck allows short quotes with a link, not copying its data | Written permission from a reviewer, or BuildKit's own tests |
+| Measured frame rates per game | Reviewers own their results. The game check shows makers' targets, and short quotes from Notebookcheck with a link, which its contact page allows. It may not copy more | Written permission from a reviewer, or BuildKit's own tests |
 | Geekbench scores | Geekbench's terms do not allow copying | Written permission. The site links to its pages until then |
 | 3DMark | No permission found to copy its averages. UL gives reviewers free licences on request | Ask UL.BenchmarkPress@ul.com, then run tests |
 | PugetBench | A licence is required for commercial or press use, listed at $2,000 | Licence, plus permission to show database results |
@@ -69,7 +72,7 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 
 ## Assumptions
 
-- The gaming index sets an RTX 5060 at 100. It follows the order and gaps in Tom's Hardware tests (graphics cards June 2026, processors October 2026). It is rounded, never shown as a frame rate, and parts without a test are marked as estimates.
+- The gaming index sets an RTX 5060 at 100 for cards and a Ryzen 5 9600X at 100 for processors. It follows the order and gaps in Tom's Hardware tests (graphics cards June 2026, processors October 2026). It is rounded, never shown as a frame rate, and parts without a test are marked as estimates.
 - Blender's test favours NVIDIA, so it never ranks NVIDIA against another brand for games.
 - "Good" for new games means about 60 frames a second on average at top settings in those published tests, for a card of that level.
 - Prices were read on 24 December 2026 and can change at any time.
@@ -84,7 +87,7 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 - Makers' targets are not measurements, and makers often list faster parts than a target needs. A processor can be "Below the list" and still run the game well.
 - Three target tables were read on news sites that copied them: Forza Horizon 6, Battlefield 6 and Ghost of Tsushima. Battlefield 6's 144 frames a second target is left out, because sources disagree on its settings.
 - No maker publishes 1% lows or a range, so the page says so.
-- 43 of the 280 laptops with a separate graphics chip have a known graphics power limit. Most of the rest are sold on Flipkart, where the limit is not listed. No laptop has a MUX switch, cooling or processor power on record.
+- 77 of the 282 laptops with their own graphics chip have a known graphics power limit, and 19 a known graphics switch. Most of the rest are sold on Flipkart, where neither is listed. No laptop has cooling or processor power on record.
 - 138 parts have no price today and stay out of recommendations.
 - 26 laptop records have a model number or processor that needs review. They cannot be recommended.
 - Motherboard power delivery is judged from the board's class. There is no measured test behind it, so demanding processors get "Requires verification".

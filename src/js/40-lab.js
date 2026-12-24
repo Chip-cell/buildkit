@@ -506,6 +506,7 @@ function gameBoxText(id){return id==="gmLap"?compareName(GM.lap):id==="gmCpu"?GM
 MENUS.gm={groups:function(q){return gameMenu(BM_MENU.id,q);},none:function(){return BM_MENU&&BM_MENU.id==="gmLap"?"Try a brand or a chip, such as LOQ or RTX 5060.":"Try a shorter name, such as 9600X or 5060.";},
   now:function(id){return id==="gmLap"?GM.lap:gameBoxText(id);},was:gameBoxText,typed:function(){},pick:function(id,v){GM[{gmCpu:"cpu",gmGpu:"gpu",gmLap:"lap"}[id]]=v;},done:function(id){byId(id).value=gameBoxText(id);renderGames();}};
 function gameFromBuild(){
+  ensureDesktop();
   if(!sel||!CAT)return;var r=CAT.ram[sel.ram];GM.kind="pc";GM.cpu=gamePartName("cpu",CAT.cpu[sel.cpu]);GM.gpu=gamePartName("gpu",CAT.gpu[sel.gpu]);
   if(r){GM.ram=[8,16,32,64].reduce(function(m,n){return r.gb>=n?n:m;},8);GM.sticks=ramSticksCount(r)===1?1:2;}
 }
@@ -557,7 +558,7 @@ function compareSystem(value,LAPTOPS,CAT,deskSel){
   var L=LAPTOPS.find(function(x){return x.id===value;});if(!L)return null;
   var b=laptopBench(L),name=laptopFullName(L),cut=nameParts(L);
   return {value:value,L:L,title:cut[0],short:cut[0],full:name,config:cut[1],price:laptopBuyPrice(L),priceEst:laptopPriceIsEst(L),cpu:L.cpu,gpu:L.gpu,g:b.gpu,c:b.cpu,watts:Number.isFinite(L.tgp)?L.tgp:null,vram:Number.isFinite(L.vram)?L.vram:null,ramGB:L.ramGB||null,ram:[L.ram,L.ramType].filter(Boolean).join(" "),ssdGB:capacityGB(L.ssd),ssd:L.ssd,
-    size:Number.isFinite(L.dispSize)?L.dispSize:null,res:L.res,hz:L.refreshHz||null,nits:Number.isFinite(L.brightness)?L.brightness:null,panel:L.panelType,battery:Number.isFinite(L.batteryWh)?L.batteryWh:null,weight:Number.isFinite(L.weight)?L.weight:null,ports:L.ports,wifi:L.wifi,upgrade:laptopUpgradeability(L).summary};
+    size:Number.isFinite(L.dispSize)?L.dispSize:null,res:/\d/.test(L.res||"")?L.res:null,hz:L.refreshHz||null,nits:Number.isFinite(L.brightness)?L.brightness:null,panel:L.panelType,battery:Number.isFinite(L.batteryWh)?L.batteryWh:null,weight:Number.isFinite(L.weight)?L.weight:null,ports:L.ports,wifi:L.wifi,upgrade:laptopUpgradeability(L).summary};
 }
 /* [group, label, value(system) -> [text, number], better: "lo" | "hi" | "", word] A row marks its best value only when every system has a known one. */
 function compareRows(list){
@@ -669,6 +670,7 @@ function compareCsv(){
   return "\uFEFF"+lines.map(function(l){return l.map(cell).join(",");}).join("\r\n");
 }
 function updateCompare(){
+  if(currentTab==="compare"||cmpSlots.indexOf("desktop")>=0)ensureDesktop();
   var out=byId("cmpOut");if(!out||!CAT||!LAPTOPS.length)return;
   var picked=cmpSlots.filter(Boolean).length,open=CMP_IDS.filter(function(id){return byId(id)&&!byId(id).closest(".bm-slot").hidden;}).length;
   out.innerHTML=buildCompareTable(cmpSlots,LAPTOPS,CAT,sel,budget,res,uc,cmpDiff)||"<p class='bm-vs-say'>"+(picked?"Pick one more to compare.":"Pick two laptops, or a laptop and your PC build. Or start with one of these.")+"</p>"+(picked?"":"<div class='chips cmp-ideas'>"+compareIdeas().map(function(x){return "<button type='button' class='chip' data-cmpidea='"+esc(x[1].join("~"))+"'>"+esc(x[0])+"</button>";}).join("")+"</div>");

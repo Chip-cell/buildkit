@@ -35,4 +35,6 @@ One global, `BuildKit3D`, with `mount(element, options)`. The page calls:
 `gpu` is `none`, `small`, `medium` or `large`. `cooler` is `stock`, `tower` or `liquid`. `case` is `itx`, `matx` or `atx`. `ram` is the number of sticks.
 Parts are named `case`, `motherboard`, `cpu`, `cooler`, `ram`, `gpu`, `ssd` and `psu`.
 
+The first screen is dark graphite in both themes, so `theme` is always `dark` here. The scene needs a transparent background, or one that matches `#101719`.
+
 The page code is in `src/js/55-home.js`: `mount3D`, `rigFor3D` and `rigFocus`.

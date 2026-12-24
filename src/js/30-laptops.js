@@ -465,7 +465,14 @@ function sortLaptops(list,sort,use,priority){list.sort(function(a,b){if(VALUE_US
 /* §4/§47 — THE canonical laptop price. Only a verified, in-stock, exact-SKU, working
    product-page observation may decide budget fit. Indicative and estimated figures are
    informational and must never move a laptop into the in-budget group. */
+var PRICE_MEMO=null;
+/* One list asks for the same price many times. Inside fn the answer is kept, and forgotten straight after. */
+function withPrices(fn){if(PRICE_MEMO)return fn();PRICE_MEMO=new Map();try{return fn();}finally{PRICE_MEMO=null;}}
 function laptopBuyPrice(L){
+  if(!PRICE_MEMO)return readBuyPrice(L);
+  if(!PRICE_MEMO.has(L))PRICE_MEMO.set(L,readBuyPrice(L));return PRICE_MEMO.get(L);
+}
+function readBuyPrice(L){
   if(laptopRecordIssues(L).length)return null;
   var links=(typeof buyLinksFor==="function")?buyLinksFor(L):[];
   var usable=links.filter(function(x){return x.buyable&&Number.isFinite(x.offer&&x.offer.p);});

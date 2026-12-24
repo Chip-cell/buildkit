@@ -159,3 +159,8 @@ h1.page-title{font-size:clamp(28px,3.2vw,40px);font-weight:720;line-height:1.1;m
 .gsec{padding-top:34px}.field-hint{font-size:13px}.more-filters-drawer{border:0;padding:4px 0 0;background:none}
 #cmpOut td>a{display:inline-block;padding:5px 0}
 .saved .bm-x{position:static;min-height:44px;padding:8px 0}
+/* Space held for what arrives a moment later, so nothing jumps. */
+.stage .qbudgets{min-height:40px}.stage .home-build-preview{min-height:330px;align-content:start}#laptopCatalogueStatus{min-height:24px}.brandbar{min-height:42px}#stepupContainer{min-height:44px}#lresults{min-height:900px}
+@media(max-width:940px){.stage .home-build-preview{min-height:900px}}
+@media(max-width:640px){.stage .qbudgets{min-height:87px}}
+.fineprint{font-style:normal;font-size:14px;color:var(--muted)}.modal-grid h4{font-size:16.5px;margin:22px 0 6px}.modal-grid h3+h4{margin-top:0}.modal-id .pn{font-size:14px;color:var(--muted);margin:2px 0 0}.gt-own{margin:14px 0}
