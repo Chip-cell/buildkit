@@ -156,7 +156,7 @@ html[data-theme="dark"]{
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 /* cv05/cv11/ss01 were Inter-specific character variants and font-optical-sizing only
    did anything for Inter's variable optical axis — both are inert without Inter, so they
    are gone. font-synthesis-weight:none is dropped too: it was safe to forbid synthetic
@@ -229,21 +229,47 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px
 @media(max-width:640px){.brandbar{gap:6px}.brandbar .bchip{font-size:12px;padding:6px 10px}}
 
 header.site{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:50;padding-top:env(safe-area-inset-top)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:62px;gap:14px}
+.nav-in{display:flex;align-items:center;height:62px}
 .logo{font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none;background:none;border:none;cursor:pointer}
 .logo span{color:var(--teal)}
 .nav-links{display:flex;gap:4px;align-items:center}
 .tabbtn{font-family:var(--body);font-size:14px;color:var(--muted);background:none;border:none;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;min-height:44px}
 .tabbtn[aria-selected=true]{color:var(--ink);border-bottom-color:var(--teal);font-weight:600}
 .tabbtn:hover{color:var(--ink)}
-.menu-btn{display:none;background:none;border:1px solid var(--line);padding:9px 12px;font-family:var(--mono);font-size:13px;cursor:pointer;min-height:44px;white-space:nowrap}
-@media(max-width:1080px){
-  .menu-btn{display:inline-block}
-  .nav-links{display:none;position:absolute;left:0;right:0;top:calc(62px + env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 24px 16px;gap:2px}
-  .nav-links.open{display:flex}
-  .tabbtn{text-align:left;padding:13px 4px;font-size:15px;border-bottom:1px solid var(--panel)}
-  .tabbtn[aria-selected=true]{border-bottom:1px solid var(--teal)}
+/* One menu, always at the top right: a row of links on wide screens, a button that opens a panel below 1080px. */
+.nav-in{justify-content:flex-start;gap:6px}
+.nav-links{margin-left:auto;position:relative}
+.nav-links svg{display:none}
+.menu-btn{display:none;align-items:center;gap:9px;height:40px;min-height:40px;margin-left:4px;padding:0 13px;background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 14px var(--body);cursor:pointer;white-space:nowrap}
+.menu-btn:hover,.menu-btn[aria-expanded=true]{border-color:var(--ink)}
+.menu-bars{position:relative;width:16px;height:12px;flex:none}
+.menu-bars::before,.menu-bars::after{content:"";position:absolute;left:0;right:0;height:1.8px;border-radius:2px;background:currentColor;transition:transform .28s cubic-bezier(.3,.7,.2,1)}
+.menu-bars::before{top:2px}.menu-bars::after{bottom:2px}
+.menu-btn[aria-expanded=true] .menu-bars::before{transform:translateY(3.1px) rotate(45deg)}
+.menu-btn[aria-expanded=true] .menu-bars::after{transform:translateY(-3.1px) rotate(-45deg)}
+.menu-scrim{position:fixed;inset:0;z-index:49;background:var(--overlay);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.menu-scrim.on{opacity:1;visibility:visible;transition:opacity .2s}
+.searchbox{margin-left:10px}
+.searchbox input{background:var(--panel);color:var(--ink);border-radius:8px}
+@media(min-width:1081px){
+  .tabbtn,.tabbtn[aria-selected=true]{border-bottom-color:transparent}
+  /* The underline slides from the old section to the new one. */
+  .nav-line{position:absolute;left:0;bottom:0;height:2px;width:1px;background:var(--teal);transform-origin:0 50%;transform:translateX(var(--nx,0)) scaleX(var(--nw,0));transition:transform .34s cubic-bezier(.3,.7,.2,1);pointer-events:none}
 }
+@media(max-width:1080px){
+  .menu-btn{display:inline-flex;order:9}
+  .searchbox{margin-left:auto}
+  .nav-line{display:none}
+  .nav-links{position:absolute;right:max(16px,calc((100vw - 1180px)/2 + 24px));top:calc(62px + 8px + env(safe-area-inset-top));width:min(290px,calc(100vw - 32px));margin:0;padding:8px;
+    flex-direction:column;align-items:stretch;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 50px -16px var(--shadow-lg);
+    visibility:hidden;opacity:0;transform:scale(.9);transform-origin:calc(100% - 40px) -8px;transition:transform .18s ease-in,opacity .16s,visibility 0s .18s}
+  .nav-links.open{visibility:visible;opacity:1;transform:none;transition:transform .3s cubic-bezier(.2,.9,.25,1.08),opacity .14s}
+  .nav-links svg{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .tabbtn,.tabbtn[aria-selected=true]{display:flex;align-items:center;gap:13px;text-align:left;font-size:16px;color:var(--ink);padding:0 13px;min-height:48px;border:0;border-radius:9px}
+  .tabbtn:hover{background:var(--panel)}
+  .tabbtn[aria-selected=true]{background:var(--teal-ring);color:var(--teal-dk)}
+}
+@media(max-width:350px){.menu-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.menu-btn{padding:0 11px}}
 .searchbox{position:relative}
 .searchbox input{font-family:var(--mono);font-size:12.5px;padding:9px 12px;border:1px solid var(--line);width:210px;min-height:40px}
 @media(max-width:560px){.searchbox input{width:130px}}
@@ -252,41 +278,27 @@ header.site{position:sticky;top:0;background:var(--surface);border-bottom:1px so
 .sresults button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--panel);padding:10px 12px;font-size:13px;cursor:pointer}
 .sresults button:hover, .sresults button:focus{background:var(--panel);outline:none}
 .sresults .kind{font-family:var(--mono);font-size:9.5px;color:var(--teal-dk);text-transform:uppercase;display:block}
-/* §47/§57/§67 — mobile search toggle + theme control. search-btn is hidden on desktop
-   (search stays inline there); below 700px the inline search box hides and this button
-   reveals it instead, so the header doesn't have to permanently reserve width for a text
-   input next to the logo/tabs. theme-toggle shows real text (LIGHT/DARK/SYSTEM), never an
-   unlabeled icon, and is keyboard/screen-reader usable like any other button. */
-.search-btn{display:none;font-family:var(--mono);font-size:15px;background:none;border:1px solid var(--line);padding:0;width:40px;height:40px;min-width:40px;cursor:pointer;color:var(--ink)}
-.search-btn:hover{border-color:var(--ink)}
-.theme-toggle{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;background:none;border:1px solid var(--line);padding:0 10px;height:40px;min-height:40px;cursor:pointer;color:var(--ink);white-space:nowrap}
-.theme-toggle:hover{border-color:var(--ink)}
+/* Search opens from an icon on phones. The theme switch is one small sun or moon. */
+.search-btn,.theme-toggle{align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.search-btn{display:none}
+.theme-toggle{display:inline-flex}
+.search-btn:hover,.theme-toggle:hover{background:var(--panel)}
+.search-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.theme-toggle svg{width:17px;height:17px;overflow:visible}
+.tt-core{fill:currentColor;transform-origin:12px 12px;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.tt-bite{transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.tt-rays{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transform-origin:12px 12px;transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .25s}
+.theme-toggle[data-mode=dark] .tt-core{transform:scale(1.75)}
+.theme-toggle[data-mode=dark] .tt-bite{transform:translate(-8px,2px)}
+.theme-toggle[data-mode=dark] .tt-rays{transform:rotate(60deg) scale(.4);opacity:0}
 @media(max-width:700px){
-  .search-btn{display:inline-flex;align-items:center;justify-content:center}
-  .searchbox{position:static}
+  .search-btn{display:inline-flex;margin-left:auto}
+  .searchbox{position:static;margin:0}
   .searchbox input{display:none;width:100%}
   .searchbox.open{position:absolute;left:0;right:0;top:calc(62px + env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px;z-index:55}
   .searchbox.open input{display:block;width:100%}
   .searchbox .sresults{left:16px;right:16px;top:56px;width:auto;max-width:none}
 }
-@media(max-width:420px){.theme-toggle-label{display:none}.theme-toggle{width:40px;min-width:40px;padding:0}.theme-toggle::before{content:"◐";font-size:15px}}
-
-/* ---- §48/§49 bottom navigation (phone-width one-handed nav) ----
-   Hidden by default/desktop/tablet; the header's existing hamburger (.menu-btn/.nav-links,
-   still used at 700-900px) keeps working unchanged there. Below 700px this bar takes over
-   thumb-reachable primary navigation and the header hamburger is hidden so there is one
-   clear way to switch sections, not two competing ones. */
-.bottom-nav{display:none}
-.bn-btn{background:none;border:none;border-top:1px solid transparent;color:var(--muted);font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px 4px;cursor:pointer;flex:1;min-height:48px}
-.bn-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.bn-btn[aria-current="page"]{color:var(--teal-dk);border-top-color:var(--teal)}
-.bn-btn:active{background:var(--panel)}
-@media(max-width:700px){
-  .menu-btn{display:none}
-  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:90;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px var(--shadow-sm)}
-  body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
-}
-
 main>section.tab{display:none;padding:0 0 60px;border-bottom:none}
 main>section.tab.active{display:block}
 
@@ -543,15 +555,19 @@ div.pricecheck .conf.warn{color:var(--amber)}
 .active-fchip{font-family:var(--mono);font-size:10.5px;border:1px solid var(--teal);color:var(--teal-dk);background:var(--teal-lt);padding:5px 9px;cursor:pointer;min-height:30px;display:inline-flex;align-items:center;gap:5px}
 .clear-all-fchip{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);background:none;color:var(--muted);padding:5px 9px;cursor:pointer;min-height:30px;text-decoration:underline}
 .clear-all-fchip:hover{color:var(--ink);border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--teal);border-radius:8px;background:var(--teal);color:var(--on-ink);font:600 14px var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
 /* §9 compare tray */
 .compare-tray{position:fixed;right:22px;bottom:22px;z-index:80;background:var(--surface);border:1.5px solid var(--ink);box-shadow:0 8px 20px var(--shadow-md);padding:12px 14px;display:none;align-items:center;gap:12px;max-width:min(520px,90vw);flex-wrap:wrap}
 .compare-tray.show{display:flex}
 .ct-count{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal-dk);white-space:nowrap}
 .ct-names{font-size:12.5px;color:var(--muted);flex:1;min-width:120px}
-.ct-clear{background:none;border:1px solid var(--line);width:28px;height:28px;min-width:28px;cursor:pointer;color:var(--muted)}
+.ct-clear{background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;min-width:44px;cursor:pointer;color:var(--muted)}
 @media(max-width:700px){
-  .compare-tray{left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));max-width:none;border-left:none;border-right:none;border-bottom:none;box-shadow:0 -4px 14px var(--shadow-sm);padding:12px 16px}
+  .compare-tray{left:0;right:0;bottom:0;max-width:none;border-left:none;border-right:none;border-bottom:none;box-shadow:0 -4px 14px var(--shadow-sm);padding:12px 16px calc(12px + env(safe-area-inset-bottom));flex-wrap:nowrap}
+  .ct-names{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 }
+@media(max-width:360px){.ct-count{flex:1}.ct-names{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
 .lsection-title{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--teal-dk);letter-spacing:.06em;text-transform:uppercase;margin:26px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 
 .laptop-filters{display:grid;grid-template-columns:repeat(auto-fill, minmax(130px, 1fr));gap:10px;margin-top:12px;background:var(--panel);padding:12px;border:1px solid var(--line)}
@@ -1008,7 +1024,7 @@ footer li{margin-bottom:8px;list-style:none}
    ========================================================================== */
 .chip,.eyebrow,.field-label,.field-hint,.chip-subhead,.lsection-title,.lresult-count,
 .lcat-status,.bestat,.catalogue-badge,.rank,.statusbar,.side-note,.fineprint,
-.filter-select,.copybtn,.bn-btn,.tabbtn,.menu-btn,.theme-toggle,.search-btn,.btn,
+.filter-select,.copybtn,.tabbtn,.menu-btn,.theme-toggle,.search-btn,.btn,
 .why-fits b,.tradeoff b,.value-warning,.value-badge,.upgrade-key,.lca-details,
 .lca-compare,.range-ends,.budget-note,.active-fchips,.lnone,.upgrade-meter{
   font-family:var(--sys)}
@@ -1144,6 +1160,64 @@ html[data-theme="dark"]{--hero-accent:#6FB8B3;--edge:#3D484D;--plate-a:#283033;-
 @media(max-width:420px){.wrap.hero{padding-left:16px;padding-right:16px}.hero>.eyebrow{letter-spacing:.13em;font-size:11px}}
 @media(max-width:350px){.hero-cta{grid-template-columns:1fr}}
 @media(forced-colors:active){.hero-intro::before,.hero-intro::after{display:none}.config-band{background:Canvas;color:CanvasText;border-color:CanvasText}}
+/* ---------- Motion ----------
+   Every effect starts from the finished page: without scripts, or with reduced motion on, nothing is hidden and nothing moves.
+   .bk-go is on <html> only while the home page powers on. */
+.hl{display:block}
+main{overflow-x:clip}
+.cp-live,.cp-wave{opacity:0}
+@keyframes bkWipe{from{clip-path:inset(-10% -4% 112% -4%);transform:translateY(.42em)}to{clip-path:inset(-10% -4% -24% -4%);transform:none}}
+@keyframes bkPlate{from{transform:translateY(var(--from));opacity:0}}
+@keyframes bkTrace{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes bkPins{from{stroke-dasharray:16.5;stroke-dashoffset:16.5}to{stroke-dasharray:16.5;stroke-dashoffset:0}}
+@keyframes bkDie{0%{opacity:0;transform:scale(1.35)}70%{opacity:1;transform:scale(.97)}100%{transform:none}}
+@keyframes bkWave{0%{opacity:0;transform:scale(1)}6%{opacity:.9}26%,100%{opacity:0;transform:scale(2.75)}}
+@keyframes bkLive{0%,22%{opacity:0;stroke-dashoffset:7}25%{opacity:1}38%,100%{opacity:0;stroke-dashoffset:-17}}
+.bk-go .hero h1 .hl{animation:bkWipe .7s cubic-bezier(.2,.75,.2,1) .08s both}
+.bk-go .hero h1 em{animation:bkWipe .7s cubic-bezier(.2,.75,.2,1) .24s both}
+.bk-go .hero-intro::before{--from:-70px;animation:bkPlate .9s cubic-bezier(.2,.75,.2,1) both}
+.bk-go .hero-intro::after{--from:70px;animation:bkPlate .9s cubic-bezier(.2,.75,.2,1) .1s both}
+.cp-die,.cp-wave{transform-origin:0 0}
+.bk-go .cp-die{animation:bkDie .5s cubic-bezier(.3,.7,.2,1) .35s both}
+.bk-go .cp-r1{animation:bkTrace .6s ease-out .65s both}
+.bk-go .cp-r2{animation:bkTrace .7s ease-out .85s both}
+.bk-go .cp-r3{animation:bkTrace .8s ease-out 1.05s both}
+.bk-go .cp-pins{animation:bkPins .45s ease-out 1.65s both}
+.config-band-chip.run .cp-wave{animation:bkWave 5s ease-out infinite}
+.config-band-chip.run .cp-live{stroke-dasharray:7 40;animation:bkLive 5s ease-out infinite}
+/* The menu unfolds item by item. */
+@keyframes bkItem{from{opacity:0;transform:translateX(16px)}}
+@media(max-width:1080px){
+  .nav-links.open .tabbtn{animation:bkItem .28s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*26ms)}
+  .nav-links .tabbtn:nth-child(2){--i:1}.nav-links .tabbtn:nth-child(3){--i:2}.nav-links .tabbtn:nth-child(4){--i:3}.nav-links .tabbtn:nth-child(5){--i:4}.nav-links .tabbtn:nth-child(6){--i:5}.nav-links .tabbtn:nth-child(7){--i:6}
+}
+/* Panels arrive from where they belong: the tray and the phone sheet from the bottom edge, the details card from the middle. */
+@keyframes bkTray{from{transform:translateY(115%)}}
+@keyframes bkFade{from{opacity:0}}
+@keyframes bkCard{from{opacity:0;transform:translateY(14px) scale(.965)}}
+@keyframes bkSwap{from{opacity:0;transform:translateX(10px)}}
+.compare-tray.show{animation:bkTray .32s cubic-bezier(.2,.8,.2,1)}
+.modal-overlay.open{animation:bkFade .18s ease-out}
+.modal-overlay.open .modal-card{animation:bkCard .28s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:700px){.modal-overlay.open .modal-card{animation:bkTray .34s cubic-bezier(.2,.8,.2,1)}}
+.lesson-panel{animation:bkSwap .24s ease-out}
+/* Questions and chip rows open smoothly where the browser can animate to a natural height. */
+@supports (interpolate-size:allow-keywords) and selector(::details-content){
+  .home-faq details,.bm-row{interpolate-size:allow-keywords}
+  .home-faq details::details-content,.bm-row::details-content{height:0;overflow:clip;overflow-clip-margin:6px;transition:height .28s cubic-bezier(.3,.7,.2,1),content-visibility .28s allow-discrete}
+  .home-faq details[open]::details-content,.bm-row[open]::details-content{height:auto}
+}
+/* Buttons answer the pointer: the arrow moves the way it points, and a press sinks. */
+.hero-cta span,.config-band-btn span,.buying-path button span{display:inline-block;transition:transform .2s cubic-bezier(.3,.7,.2,1)}
+@media(hover:hover){
+  .hero-cta .btn:hover span,.config-band-btn:hover span{transform:translate(3px,-3px)}
+  .hero-secondary:hover span,.buying-path button:hover span{transform:translateX(5px)}
+}
+.btn:active,.hero-secondary:active,.config-band-btn:active,.chip:active,.lcard-actions button:active,.menu-btn:active,.search-btn:active,.theme-toggle:active{transform:scale(.96)}
+/* Switching light and dark opens the new look as a circle from the switch. */
+.bk-swap::view-transition-old(root),.bk-swap::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.bk-swap::view-transition{pointer-events:none}
+@media(forced-colors:active){.nav-line{background:Highlight}}
 </style>
 </head>
 <body>
@@ -1175,65 +1249,36 @@ html[data-theme="dark"]{--hero-accent:#6FB8B3;--edge:#3D484D;--plate-a:#283033;-
 <header class="site">
   <div class="wrap nav-in">
     <button class="logo" type="button" data-tab="home">Build<span>Kit</span></button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
     <nav class="nav-links" id="navLinks" role="tablist" aria-label="BuildKit sections">
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-home" data-tab="home" aria-selected="true" aria-controls="tab-home">Home</button>
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-build" data-tab="build" aria-selected="false" aria-controls="tab-build">Build a PC</button>
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-laptop" data-tab="laptop" aria-selected="false" aria-controls="tab-laptop">Find a laptop</button>
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-quiz" data-tab="quiz" aria-selected="false" aria-controls="tab-quiz">PC or laptop?</button>
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-compare" data-tab="compare" aria-selected="false" aria-controls="tab-compare">Compare</button>
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-benchmarks" data-tab="benchmarks" aria-selected="false" aria-controls="tab-benchmarks">Benchmarks</button>
-      <button class="tabbtn" type="button" role="tab" id="tabbtn-guide" data-tab="guide" aria-selected="false" aria-controls="tab-guide">Guide</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-home" data-tab="home" aria-selected="true" aria-controls="tab-home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5"/><path d="M5 8.5V17h10V8.5"/></svg>Home</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-build" data-tab="build" aria-selected="false" aria-controls="tab-build"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="10" rx=".5"/><path d="M8.5 16.5h3M10 13v3.5"/></svg>Build a PC</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-laptop" data-tab="laptop" aria-selected="false" aria-controls="tab-laptop"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="4" width="11" height="7.5" rx=".5"/><path d="M2.5 15.5h15l-1.4-2H3.9z"/></svg>Find a laptop</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-quiz" data-tab="quiz" aria-selected="false" aria-controls="tab-quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7.9 8.2a2.1 2.1 0 1 1 3.1 1.9c-.7.4-1 .8-1 1.5M10 13.9v.1"/></svg>PC or laptop?</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-compare" data-tab="compare" aria-selected="false" aria-controls="tab-compare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14M3 6h6M11 14h6"/></svg>Compare</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-benchmarks" data-tab="benchmarks" aria-selected="false" aria-controls="tab-benchmarks"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h12M3 10h8M3 15h14"/></svg>Benchmarks</button>
+      <button class="tabbtn" type="button" role="tab" id="tabbtn-guide" data-tab="guide" aria-selected="false" aria-controls="tab-guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h6.5A2.5 2.5 0 0 1 13 6v10.5H6.5A2.5 2.5 0 0 1 4 14z"/><path d="M13 6a2.5 2.5 0 0 1 2.5-2.5H16v10.5h-.5A2.5 2.5 0 0 0 13 16.5"/></svg>Guide</button>
+      <span class="nav-line" aria-hidden="true"></span>
     </nav>
-    <button class="search-btn" id="searchBtn" type="button" aria-label="Search parts and laptops" aria-expanded="false" aria-controls="searchbox">⌕</button>
+    <button class="search-btn" id="searchBtn" type="button" aria-label="Search parts and laptops" aria-expanded="false" aria-controls="searchbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.4"/><path d="m12.8 12.8 4 4"/></svg></button>
     <div class="searchbox" id="searchbox">
       <input type="search" id="siteSearch" placeholder="Search parts &amp; laptops" aria-label="Search BuildKit">
       <div class="sresults" id="sresults" role="listbox" aria-label="Search results"></div>
     </div>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme: System — click to change">
-      <span class="theme-toggle-label" id="themeToggleLabel">SYSTEM</span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="bkMoon" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="25" cy="5" r="7.5" fill="#000"/></mask><g mask="url(#bkMoon)"><circle class="tt-core" cx="12" cy="12" r="5"/></g><path class="tt-rays" d="M12 1.5V4M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
     </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><span class="menu-bars" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
   </div>
 </header>
 
-<!-- §48 — one-handed mobile navigation. Hidden above 700px (the header nav is used
-     there); below it, replaces reaching-across-the-top hamburger use with thumb-reachable
-     bottom tabs. Buttons carry data-tab so the existing generic [data-tab] click-binding
-     in bind() drives them with zero new tab-switching logic; a dedicated .bn-btn[data-tab]
-     sync (not the roving-tabindex .tabbtn one) keeps their active state correct. -->
-<nav class="bottom-nav" id="bottomNav" aria-label="Primary sections">
-  <button class="bn-btn" type="button" data-tab="home" aria-current="page">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5"/><path d="M5 8.5V17h10V8.5"/></svg>
-    <span>Home</span>
-  </button>
-  <button class="bn-btn" type="button" data-tab="build" aria-current="false">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="10" rx=".5"/><path d="M8.5 16.5h3M10 13v3.5"/></svg>
-    <span>Build</span>
-  </button>
-  <button class="bn-btn" type="button" data-tab="laptop" aria-current="false">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="4" width="11" height="7.5" rx=".5"/><path d="M2.5 15.5h15l-1.4-2H3.9z"/></svg>
-    <span>Laptop</span>
-  </button>
-  <button class="bn-btn" type="button" data-tab="compare" aria-current="false">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14M3 6h6M11 14h6"/></svg>
-    <span>Compare</span>
-  </button>
-  <button class="bn-btn" type="button" data-tab="guide" aria-current="false">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h6.5A2.5 2.5 0 0 1 13 6v10.5H6.5A2.5 2.5 0 0 1 4 14z"/><path d="M13 6a2.5 2.5 0 0 1 2.5-2.5H16v10.5h-.5A2.5 2.5 0 0 0 13 16.5"/></svg>
-    <span>Guide</span>
-  </button>
-  <button class="bn-btn" type="button" id="bnMoreBtn" aria-expanded="false" aria-controls="navLinks">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.1"/><circle cx="10" cy="10" r="1.1"/><circle cx="15.5" cy="10" r="1.1"/></svg>
-    <span>More</span>
-  </button>
-</nav>
+<div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
 
 <main id="main">
   <section class="tab active" id="tab-home" role="tabpanel" aria-labelledby="tabbtn-home" tabindex="0">
     <div class="wrap hero">
       <div class="eyebrow">Desktop builder + laptop finder · India</div>
       <div class="hero-intro">
-        <div><h1>Buy the right computer.<br><em>Understand every choice.</em></h1>
+        <div><h1><span class="hl">Buy the right computer.</span> <em>Understand every choice.</em></h1>
         <p class="lead">Build a balanced desktop. Find a laptop that fits your life. Understand what matters, what you can skip, and where your money goes.</p>
         <div class="hero-cta"><button type="button" class="btn" data-tab="build">Build my PC <span aria-hidden="true">↗</span></button><button type="button" class="hero-secondary" data-tab="laptop">Find my laptop <span aria-hidden="true">→</span></button></div></div>
         <aside class="decision-note" aria-label="Understand your hardware">
@@ -1255,7 +1300,7 @@ html[data-theme="dark"]{--hero-accent:#6FB8B3;--edge:#3D484D;--plate-a:#283033;-
             <p>More performance. Less guesswork.</p>
             <button type="button" class="config-band-btn" data-tab="build">Explore builds <span aria-hidden="true">↗</span></button>
           </div>
-          <svg class="config-band-chip" viewBox="-130 -130 260 260" aria-hidden="true" focusable="false"><defs><linearGradient id="bkBandDie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#DCE0E3"/><stop offset=".6" stop-color="#92999F"/><stop offset="1" stop-color="#CDD2D6"/></linearGradient></defs><g transform="rotate(-22) skewX(-10)" fill="none" stroke="#F0FAF9" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round"><rect x="-78" y="-78" width="156" height="156" rx="16"/><rect x="-62" y="-62" width="124" height="124" rx="12" stroke-opacity=".6"/><rect x="-46" y="-46" width="92" height="92" rx="9"/><path d="M-60 -86V-102 M-60 86V102 M-86 -60H-102 M86 -60H102 M-45 -86V-102 M-45 86V102 M-86 -45H-102 M86 -45H102 M-30 -86V-102 M-30 86V102 M-86 -30H-102 M86 -30H102 M-15 -86V-102 M-15 86V102 M-86 -15H-102 M86 -15H102 M0 -86V-102 M0 86V102 M-86 0H-102 M86 0H102 M15 -86V-102 M15 86V102 M-86 15H-102 M86 15H102 M30 -86V-102 M30 86V102 M-86 30H-102 M86 30H102 M45 -86V-102 M45 86V102 M-86 45H-102 M86 45H102 M60 -86V-102 M60 86V102 M-86 60H-102 M86 60H102" stroke-opacity=".62"/><rect x="-31" y="-31" width="62" height="62" rx="7" fill="url(#bkBandDie)" stroke="#FFFFFF" stroke-opacity=".9"/><path d="M-22 -22 18 -26" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2.4"/></g></svg>
+          <svg class="config-band-chip" viewBox="-130 -130 260 260" aria-hidden="true" focusable="false"><defs><linearGradient id="bkBandDie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#DCE0E3"/><stop offset=".6" stop-color="#92999F"/><stop offset="1" stop-color="#CDD2D6"/></linearGradient></defs><g transform="rotate(-22) skewX(-10)" fill="none" stroke="#F0FAF9" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round"><rect class="cp-r3" pathLength="1" x="-78" y="-78" width="156" height="156" rx="16"/><rect class="cp-r2" pathLength="1" x="-62" y="-62" width="124" height="124" rx="12" stroke-opacity=".6"/><rect class="cp-r1" pathLength="1" x="-46" y="-46" width="92" height="92" rx="9"/><path class="cp-pins" d="M-60 -86V-102 M-60 86V102 M-86 -60H-102 M86 -60H102 M-45 -86V-102 M-45 86V102 M-86 -45H-102 M86 -45H102 M-30 -86V-102 M-30 86V102 M-86 -30H-102 M86 -30H102 M-15 -86V-102 M-15 86V102 M-86 -15H-102 M86 -15H102 M0 -86V-102 M0 86V102 M-86 0H-102 M86 0H102 M15 -86V-102 M15 86V102 M-86 15H-102 M86 15H102 M30 -86V-102 M30 86V102 M-86 30H-102 M86 30H102 M45 -86V-102 M45 86V102 M-86 45H-102 M86 45H102 M60 -86V-102 M60 86V102 M-86 60H-102 M86 60H102" stroke-opacity=".62"/><path class="cp-live" d="M-60 -86V-102 M-60 86V102 M-86 -60H-102 M86 -60H102 M-45 -86V-102 M-45 86V102 M-86 -45H-102 M86 -45H102 M-30 -86V-102 M-30 86V102 M-86 -30H-102 M86 -30H102 M-15 -86V-102 M-15 86V102 M-86 -15H-102 M86 -15H102 M0 -86V-102 M0 86V102 M-86 0H-102 M86 0H102 M15 -86V-102 M15 86V102 M-86 15H-102 M86 15H102 M30 -86V-102 M30 86V102 M-86 30H-102 M86 30H102 M45 -86V-102 M45 86V102 M-86 45H-102 M86 45H102 M60 -86V-102 M60 86V102 M-86 60H-102 M86 60H102" stroke="#FFFFFF" stroke-width="2.4"/><rect class="cp-wave" x="-31" y="-31" width="62" height="62" rx="7" stroke="#FFFFFF" stroke-width="2"/><rect class="cp-die" x="-31" y="-31" width="62" height="62" rx="7" fill="url(#bkBandDie)" stroke="#FFFFFF" stroke-opacity=".9"/><path d="M-22 -22 18 -26" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2.4"/></g></svg>
         </section>
       </div>
       <div class="catalogue-pulse" id="cataloguePulse" aria-label="Catalogue overview"></div>
@@ -1447,8 +1492,7 @@ html[data-theme="dark"]{--hero-accent:#6FB8B3;--edge:#3D484D;--plate-a:#283033;-
       </div></div>
     </div>
     <!-- §9 — compare-selection tray. Empty/hidden until at least one card's Compare toggle
-         is on; desktop renders it as a floating box, mobile as a sticky bottom bar sitting
-         above the bottom-nav bar (see CSS). -->
+         is on; desktop renders it as a floating box, mobile as a sticky bottom bar at the bottom of the screen. -->
     <div class="compare-tray" id="compareTray" role="status" aria-live="polite"></div>
   </section>
 
@@ -5122,7 +5166,7 @@ function benchVersus(a,b){
 function renderVersus(){
   var out=byId("bmVsOut"),A=byId("bmA"),B=byId("bmB");if(!out||!CAT)return;
   var a=benchFind(A.value,BM_KIND),b=benchFind(B.value,BM_KIND);
-  if(a&&b){BM_PICK[BM_KIND]=[a.name,b.name];out.innerHTML=benchVersus(a,b);return;}
+  if(a&&b){BM_PICK[BM_KIND]=[a.name,b.name];out.innerHTML=benchVersus(a,b);if(window.bkVersus)window.bkVersus();return;}
   var miss=[[A,a],[B,b]].filter(function(x){return x[0].value.trim()&&!x[1];}).map(function(x){return "\u201C"+x[0].value.trim()+"\u201D";});
   out.innerHTML="<p class='bm-vs-say'>"+(miss.length?"No single chip matches "+esc(miss.join(" and "))+". Pick one from the list.":"Choose two chips to compare them.")+"</p>";
 }
@@ -5154,6 +5198,7 @@ function renderBenchmarks(){
     return "<details class='bm-row' data-bmname='"+esc(r.name)+"'><summary><span class='bm-name'>"+esc(r.name)+"<span class='bm-sub'>"+esc(sub)+"</span></span>"+benchBar(r,max)+"<span class='bm-score'><span class='sr-only'>Score </span>"+benchScore(r.score)+"</span></summary></details>";
   }).join("");
   byId("bmMore").hidden=rows.length<=show.length;
+  if(window.bkBars)window.bkBars();
   var other=benchRows(kind).filter(function(r){return r.ver!==benchMainVersion(kind);}).length,d=benchData();
   byId("bmNotes").innerHTML="<h3>What this score tells you</h3>"+(kind==="gpu"
     ?"<p>The test favours NVIDIA chips, so use it to compare one RTX chip with another. A small gap, like the one between the two RTX 3050 versions, can come from the laptops people tested and not from the chip.</p>"
@@ -5820,17 +5865,25 @@ function laptopValueBadge(L){
   return pricier?"Great value \u2014 matches or beats "+pricier.modelName+" ("+laptopMoney(pricier)+") for notably less money.":"";
 }
 
+/* The menu panel below 1080px. On wide screens the same links are always visible, so this has no effect there. */
+function setMenu(open,refocus){
+  var nl=byId("navLinks"),mb=byId("menuBtn"),sc=byId("menuScrim");if(!nl||!mb)return;
+  nl.classList.toggle("open",open);mb.setAttribute("aria-expanded",String(open));if(sc)sc.classList.toggle("on",open);
+  if(open){var sb=byId("searchbox");if(sb)sb.classList.remove("open");var on=nl.querySelector("[aria-selected='true']");if(on)on.focus({preventScroll:true});}
+  else if(refocus)mb.focus();
+}
+function bindMenu(){
+  var nl=byId("navLinks"),mb=byId("menuBtn"),isOpen=function(){return nl.classList.contains("open");};
+  mb.addEventListener("click",function(){setMenu(!isOpen());});
+  byId("menuScrim").addEventListener("click",function(){setMenu(false);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&isOpen()){e.preventDefault();setMenu(false,true);}});
+  nl.addEventListener("focusout",function(e){if(isOpen()&&e.relatedTarget&&e.relatedTarget!==mb&&!nl.contains(e.relatedTarget))setMenu(false);});
+}
 function switchTab(name,focus,skipHash){
   document.querySelectorAll("main>section.tab").forEach(function(x){var on=x.id==="tab-"+name;x.classList.toggle("active",on);x.hidden=!on;});
   document.querySelectorAll(".tabbtn").forEach(function(b){var on=b.dataset.tab===name;b.setAttribute("aria-selected",on.toString());b.tabIndex=on?0:-1;});
-  /* §48 bottom nav — a separate sync from the header .tabbtn one above: the bottom-nav
-     buttons aren't part of that role="tablist" group, so they use aria-current (not
-     aria-selected) and are never given tabIndex=-1, since each must stay independently
-     reachable rather than following the header's roving-tabindex pattern. */
-  document.querySelectorAll(".bn-btn[data-tab]").forEach(function(b){b.setAttribute("aria-current",b.dataset.tab===name?"page":"false");});
-  var nl=byId("navLinks");if(nl)nl.classList.remove("open");
-  var mb=byId("menuBtn");if(mb)mb.setAttribute("aria-expanded","false");
-  var bm=byId("bnMoreBtn");if(bm)bm.setAttribute("aria-expanded","false");
+  if(window.bkTabMotion)window.bkTabMotion(currentTab,name);
+  setMenu(false);
   /* §29 — reflect the section in the hash without destroying a shared build query string. */
   /* Opened straight from disk, some browsers reject pushState on a file:// URL. Routing is
      a convenience, never a requirement, so fall back to a plain hash and carry on. */
@@ -6472,6 +6525,7 @@ function renderSlots(){
   document.querySelectorAll("[data-part-combo]").forEach(bindPartCombo);
   document.querySelectorAll("[data-lock]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.lock;lockedMap[k]=!lockedMap[k];if(lockedMap[k])manual[k]=sel[k];else if(!ownedMap[k])delete manual[k];pendingRepairConflict=null;lastDesktopRepair=null;restoredBuildWarning=null;renderDesktop();renderDesktopRepairNote();});});
   document.querySelectorAll("[data-own]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.own;ownedMap[k]=!ownedMap[k];if(ownedMap[k])manual[k]=sel[k];else if(!lockedMap[k])delete manual[k];pendingRepairConflict=null;lastDesktopRepair=null;restoredBuildWarning=null;renderDesktop();renderDesktopRepairNote();});});
+  if(window.bkSlots)window.bkSlots();
 }
 function syncDesktopControls(){
   byId("budget").value=budget;byId("wifiReq").checked=wifiReq;byId("windowsReq").checked=includeWindows;byId("windowsReq").disabled=!completeSetup;
@@ -7027,6 +7081,7 @@ function renderLaptops(showMore){
       (g.inBudget.length>laptopVisibleLimit?"<button type='button' class='btn' id='moreLaptops'>Show 30 more laptops</button>":"")+"</div>";
     var more=byId("moreLaptops");if(more)more.addEventListener("click",function(){laptopVisibleLimit+=30;renderLaptops(true);});
   }
+  if(window.bkDeal)window.bkDeal();
   document.querySelectorAll("[data-laptop]").forEach(function(b){b.addEventListener("click",function(){openLaptop(b.dataset.laptop);});});
   document.querySelectorAll("[data-compare]").forEach(function(b){b.addEventListener("click",function(){toggleLaptopCompare(b.dataset.compare,b);});});
   /* The three recovery buttons are gone; renderNoMatches() owns the reset now. */
@@ -7296,12 +7351,13 @@ function bindTabKeys(){
   tabs.forEach(function(b,i){
     b.addEventListener("keydown",function(e){
       var n=null;
-      if(e.key==="ArrowRight")n=(i+1)%tabs.length;
-      else if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;
+      if(e.key==="ArrowRight"||e.key==="ArrowDown")n=(i+1)%tabs.length;
+      else if(e.key==="ArrowLeft"||e.key==="ArrowUp")n=(i-1+tabs.length)%tabs.length;
       else if(e.key==="Home")n=0;
       else if(e.key==="End")n=tabs.length-1;
       if(n===null)return;
-      e.preventDefault();tabs[n].focus();switchTab(tabs[n].dataset.tab,false);
+      e.preventDefault();tabs[n].focus();
+      if(!byId("navLinks").classList.contains("open"))switchTab(tabs[n].dataset.tab,false);  /* in the open menu, arrows only move; Enter opens */
     });
   });
 }
@@ -7330,7 +7386,7 @@ function bind(){
     byId("evidenceHelp").textContent=mode==="catalogue"?"Laptops without a price appear when the budget is set to All Budgets.":mode==="verified"?"Leaves out prices that come from Flipkart's laptop list.":"Prices can change after the date shown.";
     renderLaptops();
   });
-  document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){switchTab(b.dataset.tab,true);});});byId("menuBtn").addEventListener("click",function(){var open=byId("navLinks").classList.toggle("open");byId("menuBtn").setAttribute("aria-expanded",open.toString());var bm=byId("bnMoreBtn");if(bm)bm.setAttribute("aria-expanded",open.toString());});var bnMoreBtn=byId("bnMoreBtn");if(bnMoreBtn)bnMoreBtn.addEventListener("click",function(){var open=byId("navLinks").classList.toggle("open");bnMoreBtn.setAttribute("aria-expanded",open.toString());byId("menuBtn").setAttribute("aria-expanded",open.toString());});
+  document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){switchTab(b.dataset.tab,true);});});bindMenu();
 document.querySelectorAll("[data-guide-link]").forEach(function(b){b.addEventListener("click",function(){goToGuide(b.dataset.guideLink);});});
 document.querySelectorAll("[data-finder-link]").forEach(function(b){b.addEventListener("click",function(){goToLaptopFinderWithPriority(b.dataset.finderLink);});});
 window.addEventListener("scroll",updateGuideProgress,{passive:true});
@@ -7594,6 +7650,7 @@ function renderHomeLive(){
     "<div class='home-preview-cell'><div class='k'>"+(remaining<0?"Over budget":"Remaining")+"</div><div class='v'>"+money(Math.abs(remaining))+"</div></div>"+
     "<div class='home-preview-why'><span class='gk'>WHY THIS BUILD</span> "+esc(why)+
       "<span class='home-tags'><span class='home-tag'>"+status+"</span><span class='home-tag'>"+compat+"</span></span></div>";
+  if(window.bkHomeBuild)window.bkHomeBuild();
   persist();
 }
 function renderHomeFeatured(){
@@ -7782,7 +7839,6 @@ function initDataPanel(){
    OS-theme-change listener while SYSTEM is active -- no page reload needed. Runs
    independently of data loading (called at DOMContentLoaded, before init()) so the
    control works even on the rare load-failure error screen. */
-var THEME_ORDER=["light","dark","system"];
 function currentThemeChoice(){
   try{var v=localStorage.getItem("bk-theme");if(v==="light"||v==="dark")return v;}catch(e){}
   return "system";
@@ -7791,14 +7847,10 @@ function systemPrefersDark(){return !!(window.matchMedia&&window.matchMedia("(pr
 function applyTheme(choice){
   if(choice==="light"||choice==="dark")document.documentElement.setAttribute("data-theme",choice);
   else document.documentElement.removeAttribute("data-theme");
-  var label=byId("themeToggleLabel"),btn=byId("themeToggle");
-  if(label)label.textContent=choice.toUpperCase();
-  if(btn){
-    var effective=choice==="system"?(systemPrefersDark()?"dark":"light"):choice;
-    var human=choice==="system"?"System (currently "+effective+")":choice.charAt(0).toUpperCase()+choice.slice(1);
-    btn.setAttribute("aria-label","Theme: "+human+" — activate to switch to "+THEME_ORDER[(THEME_ORDER.indexOf(choice)+1)%3]+" theme");
-  }
+  var btn=byId("themeToggle"),mode=effectiveTheme(choice);
+  if(btn){btn.setAttribute("data-mode",mode);btn.setAttribute("aria-label","Switch to "+(mode==="dark"?"light":"dark")+" mode");}
 }
+function effectiveTheme(choice){return choice==="system"?(systemPrefersDark()?"dark":"light"):choice;}
 function initTheme(){
   applyTheme(currentThemeChoice());
   if(window.matchMedia){
@@ -7807,9 +7859,10 @@ function initTheme(){
   }
   var btn=byId("themeToggle");
   if(btn)btn.addEventListener("click",function(){
-    var next=THEME_ORDER[(THEME_ORDER.indexOf(currentThemeChoice())+1)%3];
+    var next=effectiveTheme(currentThemeChoice())==="dark"?"light":"dark";
+    if(next===effectiveTheme("system"))next="system";  /* same as the device: go back to following it */
     try{if(next==="system")localStorage.removeItem("bk-theme");else localStorage.setItem("bk-theme",next);}catch(e){/* private mode etc -- theme still applies for this load */}
-    applyTheme(next);
+    if(window.bkThemeMotion)window.bkThemeMotion(btn,function(){applyTheme(next);});else applyTheme(next);
   });
 }
 /* §47 — mobile search toggle. Desktop keeps the search box permanently inline (no JS
@@ -7821,7 +7874,7 @@ function initSearchToggle(){
   sb.addEventListener("click",function(){
     var open=sbox.classList.toggle("open");
     sb.setAttribute("aria-expanded",open.toString());
-    if(open){var inp=byId("siteSearch");if(inp)inp.focus();}
+    if(open){setMenu(false);var inp=byId("siteSearch");if(inp)inp.focus();}
   });
 }
 /* §68-78 — BuildKit-specific loading screen. Tied to the real init() phases below (never
@@ -7843,6 +7896,7 @@ function hideLoadingScreen(immediate){
   var wait=Math.max(0,minMs-elapsed);
   setTimeout(function(){
     el.classList.add("hide");
+    if(window.bkPowerOn)window.bkPowerOn();
     setTimeout(function(){el.hidden=true;},immediate?0:320);
   },wait);
 }
@@ -7890,6 +7944,106 @@ CAT=x[0];LAPTOPS=x[1];PRICES=x[2];BENCHMARKS=x[3];syncVerificationDates();setLoa
     var r=byId("retryLoad");if(r)r.addEventListener("click",function(){location.reload();});
   });
 }
+/* ---------- Motion ----------
+   Nothing here changes what the page says or does. Each function returns early when the visitor prefers reduced motion. */
+(function(){
+  var EASE="cubic-bezier(.2,.8,.2,1)",SNAP="cubic-bezier(.3,1.5,.5,1)",seen={},swaps=0;
+  function still(){return loadingPrefersReducedMotion()||typeof Element==="undefined"||!Element.prototype.animate;}
+  function play(el,frames,ms,delay,easing){return el.animate(frames,{duration:ms,delay:delay||0,easing:easing||EASE,fill:"backwards"});}
+  function once(el,ratio,run){
+    if(!el)return;if(!window.IntersectionObserver){run();return;}
+    var io=new IntersectionObserver(function(list){if(list.some(function(e){return e.isIntersecting;})){io.disconnect();run();}},{threshold:ratio});io.observe(el);
+  }
+  /* Counts a number up to the text already on the page, then puts that exact text back. */
+  function countUp(el,ms,delay){
+    var text=el.textContent,to=Number(text.replace(/,/g,"")),start=null;if(!(to>9))return;
+    function step(now){
+      if(start===null)start=now+(delay||0);
+      var t=Math.min(1,Math.max(0,(now-start)/ms));if(!el.isConnected)return;
+      el.textContent=t===1?text:Math.round(to*(1-Math.pow(1-t,3))).toLocaleString(text.indexOf(",")>0?"en-IN":"en-US",{useGrouping:text.indexOf(",")>0});
+      if(t<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  /* The underline in the wide header. */
+  function placeLine(jump){
+    var nl=byId("navLinks"),line=nl&&nl.querySelector(".nav-line"),on=nl&&nl.querySelector(".tabbtn[aria-selected='true']");if(!line||!on||!on.offsetWidth)return;
+    if(jump)line.style.transition="none";
+    nl.style.setProperty("--nx",on.offsetLeft+"px");nl.style.setProperty("--nw",on.offsetWidth);
+    if(jump){void line.offsetWidth;line.style.transition="";}
+  }
+  window.bkTabMotion=function(from,to){
+    placeLine(!from||from===to);
+    if(to==="benchmarks")seen.bars="";
+    if(!from||from===to||still())return;
+    var order=[].map.call(document.querySelectorAll(".tabbtn"),function(b){return b.dataset.tab;}),dir=order.indexOf(to)>order.indexOf(from)?1:-1,wrap=document.querySelector("#tab-"+to+">.wrap");
+    if(wrap)play(wrap,[{opacity:0,transform:"translateX("+dir*28+"px)"},{opacity:1,transform:"none"}],280);
+  };
+  /* The home page powers on once, when the loading screen lifts. */
+  window.bkPowerOn=function(){
+    placeLine(true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placeLine(true);});
+    window.addEventListener("resize",function(){placeLine(true);});
+    if(still())return;
+    var root=document.documentElement,chip=document.querySelector(".config-band-chip"),path=document.querySelector(".buying-path"),pulse=byId("cataloguePulse");
+    if(currentTab==="home"){root.classList.add("bk-go");setTimeout(function(){root.classList.remove("bk-go");},2600);}
+    if(chip&&window.IntersectionObserver)setTimeout(function(){new IntersectionObserver(function(l){chip.classList.toggle("run",l[l.length-1].isIntersecting);},{threshold:.2}).observe(chip);},2400);
+    once(pulse,.6,function(){[].forEach.call(pulse.querySelectorAll("b"),function(b,i){countUp(b,900,i*120);});});
+    once(path,.8,function(){[].forEach.call(path.children,function(step,i){play(step,[{opacity:.15,transform:"translateX(-14px)"},{opacity:1,transform:"none"}],420,i*260);});});
+  };
+  /* Parts that changed click into place; parts that stayed do not move. */
+  function clickIn(key,now,els){
+    var was=seen[key];seen[key]=now;if(!was||still())return;
+    now.forEach(function(v,i){
+      if(v===was[i]||!els[i])return;
+      play(els[i],[{transform:"translateY(-9px)",opacity:.2},{transform:"none",opacity:1}],300,0,SNAP);
+    });
+  }
+  window.bkHomeBuild=function(){
+    var v=[].slice.call(document.querySelectorAll("#homeBuildPreview .home-preview-cell .v")).slice(0,4);
+    if(v.length)clickIn("home",v.map(function(x){return x.textContent;}),v);
+  };
+  window.bkSlots=function(){
+    var v=[].slice.call(document.querySelectorAll("#slots [data-part-combo]"));
+    clickIn("slots",v.map(function(x){return x.value;}),v.map(function(x){return x.closest(".part-combo");}));
+  };
+  /* Score bars race out from zero when a list opens or a new pair is compared, not on every keystroke. */
+  function raceRow(row,d,quiet){  /* quiet: the numbers sit in a region that is read aloud, so they do not count */
+    var bar=row.querySelector(".bm-bar"),range=row.querySelector(".bm-range"),score=row.querySelector(".bm-score"),num=score&&score.lastChild;
+    if(bar)play(bar,[{transform:"scaleX(0)",transformOrigin:"0 50%"},{transform:"none",transformOrigin:"0 50%"}],720,d);
+    if(range)play(range,[{opacity:0},{opacity:1}],260,d+480);
+    if(!quiet&&num&&num.nodeType===3){var span=document.createElement("span");span.textContent=num.textContent;score.replaceChild(span,num);countUp(span,720,d);}
+  }
+  /* Each row starts as it comes into view, so rows further down the page are not finished before they are seen. */
+  function race(rows,quiet){
+    if(!window.IntersectionObserver)return;
+    var io=new IntersectionObserver(function(list){
+      var n=0;list.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);raceRow(e.target,45*n++,quiet);}});
+    });
+    rows.forEach(function(row){io.observe(row);});
+  }
+  window.bkBars=function(){
+    var key=BM_KIND+"|"+byId("bmSort").value;if(key===seen.bars)return;seen.bars=key;
+    if(!still())race([].slice.call(document.querySelectorAll("#bmList .bm-row")));
+  };
+  window.bkVersus=function(){
+    var rows=[].slice.call(document.querySelectorAll(".bm-vs .bm-vs-row")),key=rows.map(function(x){return x.textContent;}).join("|");
+    if(key===seen.vs)return;seen.vs=key;if(!still())race(rows,true);
+  };
+  /* A changed filter deals in the laptops that were not in the first six before. */
+  window.bkDeal=function(){
+    var cards=[].slice.call(document.querySelectorAll("#lresults .lcard")).slice(0,6),ids=cards.map(function(c){var b=c.querySelector("[data-laptop]");return b?b.dataset.laptop:"";}),was=seen.cards,n=0;
+    seen.cards=ids;if(!was||still())return;
+    cards.forEach(function(c,i){if(was.indexOf(ids[i])<0)play(c,[{opacity:0,transform:"translate(-22px,12px) rotate(-1.6deg)"},{opacity:1,transform:"none"}],340,45*n++);});
+  };
+  window.bkThemeMotion=function(btn,apply){
+    if(still()||!document.startViewTransition){apply();return;}
+    var b=btn.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,far=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),root=document.documentElement,mine=++swaps;
+    root.classList.add("bk-swap");
+    var t=document.startViewTransition(apply),done=function(){if(mine===swaps)root.classList.remove("bk-swap");};
+    t.ready.then(function(){root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+far+"px at "+x+"px "+y+"px)"]},{duration:520,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"});}).catch(function(){});
+    t.finished.then(done,done);
+  };
+})();
 document.addEventListener("DOMContentLoaded",function(){initTheme();initSearchToggle();routeFromHash();init();});
 
 </script>
