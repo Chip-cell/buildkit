@@ -16,7 +16,7 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 | Price history and alerts | A few dated prices per product | No scheduled checks, no alerts, few second stores |
 | Accounts, community, analytics | None | Needs a server. The site is static files on GitHub Pages |
 
-## Done on this branch (phase 1, and part of phase 2)
+## Done on this branch: phase 1
 
 - **Build engine replaced.** Three builds per budget: Maximum performance, Balanced, Upgradeable. It compares every complete, compatible set of parts that has a confirmed price. It explains each choice and what each choice beat.
 - **Own parts and other costs.** Parts the reader owns cost nothing. Money for a monitor, desk items and a UPS can be set aside first.
@@ -28,17 +28,37 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 - **Comparison page.** Up to four systems, searchable pickers, "Only show what is different", best values marked only when every value is known, score bars, what the extra money buys, share link and download.
 - **Guide.** The ₹1 lakh PC guide now matches the builder, and a test keeps them matched.
 
+## Done on this branch: phase 2
+
+- **Game check.** In the Performance Lab, under "Game check", and from "Check a game with this PC" in the builder. Pick a processor, a graphics card, memory and one or two sticks, a game, resolution, settings, ray tracing, upscaling and frame generation. BuildKit shows the frame rate targets the game's maker publishes and whether each chosen part is level with the part the maker lists.
+- **What the numbers are.** 35 targets in 7 games: Cyberpunk 2077, VALORANT, Forza Horizon 6, Battlefield 6, Assassin's Creed Shadows, God of War Ragnarök and Ghost of Tsushima. Each links to its source. BuildKit never works out a frame rate. Native, upscaled and frame generation targets have separate lists, and a fourth list holds targets where the maker does not say.
+- **No data.** Counter-Strike 2, Fortnite, Red Dead Redemption 2, Forza Horizon 5 and GTA V say "Not enough data", and point to the ranking that helps most.
+- **Laptops are kept apart.** A laptop chip is never compared with the desktop card of the same name. For RTX 5050 and RTX 5060 laptops the page quotes Notebookcheck's averages in Cyberpunk 2077 with a link: 22 laptops with the RTX 5060 ran from 68 to 100 frames a second.
+- **Laptop speed details.** Every laptop lists what can change its speed: graphics power where known, small graphics memory, and by name what is not on record (power limits, MUX switch, memory sticks, long sessions). Watts are never turned into speed.
+- **Rankings and filters.** Speed per ₹1,000 for laptop chips, using the cheapest laptop at a confirmed price. New filters for graphics memory and rated power. The generation list names the chip design where the name settles it.
+- **Cheaper alternatives.** The suggestion in a laptop's window now has to have the same kind of graphics, at least 85% of the chip scores and as much memory. It used to be the next price down.
+
+### How the game check decides
+
+1. Your parts and the maker's parts both have a level on the gaming index (RTX 5060 = 100). Parts in the catalogue use the catalogue's level.
+2. Older parts have an estimated level. Cards were placed between cards that already had one, using their order and gaps in Tom's Hardware's older-card table. Processors were placed next to catalogue processors by design. The RTX 3070 was not in the table rows read, so it sits between the RTX 3060 Ti and RTX 3080.
+3. "Covered" needs a clear lead: 3% for tested parts, 8% for estimated cards, 10% for estimated processors. Inside that margin the answer is "About level".
+4. Cards are compared with the maker's card of the same brand first. With ray tracing or frame generation on, only with the same brand.
+5. Matching the slower of the maker's two processors is enough. One memory stick takes 11% off the processor.
+6. Confidence is Medium at best, because a maker's target is not a test of the reader's PC.
+
 ## Plan
 
-1. **Phase 2, remaining.** Gaming Performance Explorer (needs a source, see below). Pages for single chips. Graphics power for more laptops: 43 of the 280 laptops with a separate graphics chip have it.
-2. **Phase 3.** Homepage with "Build better. Spend smarter.", the Anodized Teal and Brushed Titanium design system, laptop cards and advanced filters, similar laptops, price history charts, more stores.
-3. **Phase 4.** Accounts, saved builds, alerts, community, analytics and more search pages.
+1. **Phase 3.** Homepage with "Build better. Spend smarter.", the Anodized Teal and Brushed Titanium design system, laptop cards and advanced filters, similar laptops, price history charts, more stores.
+2. **Phase 4.** Accounts, saved builds, alerts, community, analytics, and search pages for single chips.
+
+3D work is planned in a separate brief and is not part of this branch.
 
 ## Needs a decision or permission
 
 | What | Why it is blocked | What would unblock it |
 |---|---|---|
-| Frame rates per game | Reviewers own their results. No open source covers these parts in India | Written permission from a reviewer, or BuildKit's own tests |
+| Measured frame rates per game | Reviewers own their results. The game check uses makers' targets instead. Notebookcheck allows short quotes with a link, not copying its data | Written permission from a reviewer, or BuildKit's own tests |
 | Geekbench scores | Geekbench's terms do not allow copying | Written permission. The site links to its pages until then |
 | 3DMark | No permission found to copy its averages. UL gives reviewers free licences on request | Ask UL.BenchmarkPress@ul.com, then run tests |
 | PugetBench | A licence is required for commercial or press use, listed at $2,000 | Licence, plus permission to show database results |
@@ -61,6 +81,10 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 - 1,043 laptops have a processor score, up from 934 on the live site. 488 chips have fewer than five runs, so their scores are rough guides. They never decide which parts the builder picks.
 - The ASUS Zenbook A14 with the Snapdragon X2E-88-100 has no score. Its runs were in Blender's data on 23 December and not on 24 December.
 - Blender's site asks automated tools not to use the search address these runs were read from. The data itself is free to reuse (CC0). The next refresh should use the download file Blender publishes for this.
+- Makers' targets are not measurements, and makers often list faster parts than a target needs. A processor can be "Below the list" and still run the game well.
+- Three target tables were read on news sites that copied them: Forza Horizon 6, Battlefield 6 and Ghost of Tsushima. Battlefield 6's 144 frames a second target is left out, because sources disagree on its settings.
+- No maker publishes 1% lows or a range, so the page says so.
+- 43 of the 280 laptops with a separate graphics chip have a known graphics power limit. Most of the rest are sold on Flipkart, where the limit is not listed. No laptop has a MUX switch, cooling or processor power on record.
 - 138 parts have no price today and stay out of recommendations.
 - 26 laptop records have a model number or processor that needs review. They cannot be recommended.
 - Motherboard power delivery is judged from the board's class. There is no measured test behind it, so demanding processors get "Requires verification".
@@ -68,4 +92,4 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 
 ## Tests
 
-`node scripts/check-site.cjs` covers 432 builds from ₹30,000 to ₹5,00,000, laptop suggestions from ₹40,000 to ₹2,50,000, price evidence, benchmark versions, compatibility answers and comparisons. The rendered site was checked at 320, 390, 820 and 1280 pixels in light and dark, with the main flows run on phone and computer sizes.
+`node scripts/check-site.cjs` covers 432 builds from ₹30,000 to ₹5,00,000, laptop suggestions from ₹40,000 to ₹2,50,000, price evidence, benchmark versions, compatibility answers, comparisons and the game check. It fails if the page ever shows a frame rate that is not in the source file. The rendered site was checked at 320, 390, 820, 1024 and 1280 pixels in light and dark, with the main flows run on phone and computer sizes.

@@ -55,6 +55,7 @@ for(const {rows} of dated('component-corrections')){
 }
 // data/performance-index-*.json: the gaming index and whether published tests back it.
 for(const {rows} of dated('performance-index'))for(const [id,{pi,basis}] of Object.entries(rows.parts)){const item=[...data.components.cpu,...data.components.gpu].find(x=>x.id===id);if(!item)throw Error('Missing part '+id);item.pi=pi;item.piBasis=basis;}
+console.log(require('./build-game-targets.cjs')(data,root)+'.');
 const ids=new Set();
 for(const L of data.laptops){if(ids.has(L.id))throw new Error('Duplicate id '+L.id);ids.add(L.id);}
 const offers=Object.values(data.prices.laptops).flatMap(x=>x.offers||[]);

@@ -1,0 +1,265 @@
+{
+ "readOn": "2026-12-24",
+ "about": "Frame rate targets published by game makers, with the parts they list. up and fg: true when the maker says it was on, false when the maker says it was off, null when the maker does not say.",
+ "levels": {
+  "about": "Gaming index (RTX 5060 = 100) for parts the makers list that BuildKit does not sell. BuildKit estimates. Graphics cards are placed between cards that already have an index, by their order and gaps in the older-card table at https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html. Processors are placed by design next to catalogue processors. old: slower than every processor or card in the catalogue. Parts in the catalogue use the catalogue's own index.",
+  "cpu": {
+   "Core i7-6700": "old",
+   "Ryzen 5 1600": "old",
+   "Core i3-540": "old",
+   "Athlon 200GE": "old",
+   "Core i3-4150": "old",
+   "Ryzen 3 1200": "old",
+   "Core i5-9400F": "old",
+   "Ryzen 5 2600X": "old",
+   "Core i5-8400": "old",
+   "Ryzen 5 2600": "old",
+   "Core i5-4670K": "old",
+   "Core i5-8600": "old",
+   "Core i7-7700K": "old",
+   "Ryzen 7 2700X": "old",
+   "Core i3-7100": "old",
+   "Core i7-8700K": 102,
+   "Core i7-9700": 102,
+   "Core i7-10700": 108,
+   "Core i5-11400": 108,
+   "Core i5-11600K": 118,
+   "Core i7-12700": 145,
+   "Core i7-12700K": 152,
+   "Core i9-12900": 152,
+   "Core i9-12900K": 162,
+   "Core i7-13700K": 188,
+   "Ryzen 5 3600": 95,
+   "Ryzen 7 3700X": 98,
+   "Ryzen 5 5600X": 128,
+   "Ryzen 7 5800X3D": 172,
+   "Ryzen 9 7900X": 183
+  },
+  "gpu": {
+   "Intel HD 4000": "old",
+   "Radeon R5 220": "old",
+   "GT 730": "old",
+   "Radeon R7 240": "old",
+   "GTX 960": 20,
+   "GTX 1050 Ti": 19,
+   "GTX 1060 6GB": 31,
+   "GTX 1070": 43,
+   "GTX 1650": 28,
+   "RTX 2060": 54,
+   "RTX 2060 SUPER": 63,
+   "RTX 2070": 68,
+   "RTX 3060 Ti": 89,
+   "RTX 3070": 104,
+   "RTX 3080": 124,
+   "RTX 3080 Ti": 134,
+   "RTX 4070 Ti": 161,
+   "RTX 4080": 207,
+   "RTX 4090": 255,
+   "Radeon R7 370": 14,
+   "RX 580 8GB": 34,
+   "RX 5500 XT": 38,
+   "RX 5600 XT": 56,
+   "RX 5700": 63,
+   "RX 5700 XT": 71,
+   "RX 6500 XT": 30,
+   "RX 6700 XT": 97,
+   "RX 6800": 116,
+   "RX 6800 XT": 128,
+   "RX 6900 XT": 136,
+   "RX 7900 XTX": 210,
+   "Arc A310": 14,
+   "Arc A380": 27,
+   "Arc A580": 62,
+   "Arc A770": 75
+  }
+ },
+ "games": [
+  {
+   "id": "cyberpunk",
+   "name": "Cyberpunk 2077",
+   "maker": "CD PROJEKT RED",
+   "source": {
+    "name": "CD PROJEKT RED system requirements",
+    "url": "https://support.cdprojektred.com/en/cyberpunk/pc/sp-technical/issue/1556/pc-system-requirements"
+   },
+   "note": "The page only mentions DLSS for the Overdrive setting, where frame generation was on.",
+   "tiers": [
+    {"res": 1080, "preset": "Low", "q": "low", "fps": 30, "rt": false, "up": null, "fg": null, "cpu": ["Core i7-6700", "Ryzen 5 1600"], "gpu": ["GTX 1060 6GB", "RX 580 8GB", "Arc A380"], "ram": 12, "vram": 6},
+    {"res": 1080, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i7-12700", "Ryzen 7 7800X3D"], "gpu": ["RTX 2060 SUPER", "RX 5700 XT", "Arc A770"], "ram": 16, "vram": 8},
+    {"res": 2160, "preset": "Ultra", "q": "ultra", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i9-12900", "Ryzen 9 7900X"], "gpu": ["RTX 3080", "RX 7900 XTX"], "ram": 20, "vram": 12},
+    {"res": 1080, "preset": "Ray Tracing: Low", "q": "low", "fps": 30, "rt": true, "up": null, "fg": null, "cpu": ["Core i7-9700", "Ryzen 5 5600"], "gpu": ["RTX 2060", "RX 6800 XT", "Arc A750"], "ram": 16, "vram": 8},
+    {"res": 1080, "preset": "Ray Tracing: Ultra", "q": "ultra", "fps": 60, "rt": true, "up": null, "fg": null, "cpu": ["Core i9-12900", "Ryzen 9 7900X"], "gpu": ["RTX 3080 Ti", "RX 7900 XTX"], "ram": 20, "vram": 12},
+    {"res": 2160, "preset": "Ray Tracing: Overdrive", "q": "ultra", "fps": 60, "rt": true, "up": true, "fg": true, "cpu": ["Core i9-12900", "Ryzen 9 7900X"], "gpu": ["RTX 4080"], "ram": 24, "vram": 16}
+   ]
+  },
+  {
+   "id": "valorant",
+   "name": "VALORANT",
+   "maker": "Riot Games",
+   "source": {
+    "name": "Riot Games minimum and recommended specs",
+    "url": "https://support-valorant.riotgames.com/hc/articles/360044136134"
+   },
+   "note": "Riot does not say which resolution or settings these targets use.",
+   "tiers": [
+    {"res": null, "preset": "Not stated", "q": null, "fps": 30, "rt": false, "up": null, "fg": null, "cpu": ["Core i3-540", "Athlon 200GE"], "gpu": ["Intel HD 4000", "Radeon R5 220"], "ram": 4, "vram": 1},
+    {"res": null, "preset": "Not stated", "q": null, "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i3-4150", "Ryzen 3 1200"], "gpu": ["GT 730", "Radeon R7 240"], "ram": 4, "vram": 1},
+    {"res": null, "preset": "Not stated", "q": null, "fps": 144, "rt": false, "up": null, "fg": null, "cpu": ["Core i5-9400F", "Ryzen 5 2600X"], "gpu": ["GTX 1050 Ti", "Radeon R7 370", "Arc A310"], "ram": 4, "vram": 1}
+   ]
+  },
+  {
+   "id": "forza6",
+   "name": "Forza Horizon 6",
+   "maker": "Playground Games",
+   "source": {
+    "name": "Official table, read on Wccftech",
+    "url": "https://wccftech.com/forza-horizon-6-pc-system-requirements/"
+   },
+   "note": null,
+   "tiers": [
+    {"res": 1080, "preset": "Low", "q": "low", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i5-8400", "Ryzen 5 1600"], "gpu": ["GTX 1650", "RX 6500 XT", "Arc A380"], "ram": 16, "vram": null},
+    {"res": 1440, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i5-12400F", "Ryzen 5 5600X"], "gpu": ["RTX 3060 Ti", "RX 6700 XT", "Arc A580"], "ram": 16, "vram": null},
+    {"res": 2160, "preset": "Extreme", "q": "ultra", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i7-12700K", "Ryzen 7 7700X"], "gpu": ["RTX 4070 Ti", "RX 7900 XT"], "ram": 24, "vram": null},
+    {"res": 2160, "preset": "Extreme with ray tracing", "q": "ultra", "fps": 60, "rt": true, "up": true, "fg": null, "cpu": ["Core i7-12700K", "Ryzen 7 7700X"], "gpu": ["RTX 5070 Ti", "RX 9070 XT"], "ram": 32, "vram": null}
+   ]
+  },
+  {
+   "id": "battlefield6",
+   "name": "Battlefield 6",
+   "maker": "EA",
+   "source": {
+    "name": "EA's table, read on Windows Central",
+    "url": "https://www.windowscentral.com/gaming/the-updated-battlefield-6-pc-system-requirements-have-arrived-ahead-of-launch-with-new-ultra-specs"
+   },
+   "note": "EA also gives a 144 frames a second target at 1440p. Sources disagree on its settings, so it is left out.",
+   "tiers": [
+    {"res": 1080, "preset": "Low", "q": "low", "fps": 30, "rt": false, "up": null, "fg": null, "cpu": ["Core i5-8400", "Ryzen 5 2600"], "gpu": ["RTX 2060", "RX 5600 XT", "Arc A380"], "ram": 16, "vram": 6},
+    {"res": 1080, "preset": "Low", "q": "low", "fps": 80, "rt": false, "up": null, "fg": null, "cpu": ["Core i7-10700", "Ryzen 7 3700X"], "gpu": ["RTX 3060 Ti", "RX 6700 XT", "Arc B580"], "ram": 16, "vram": 8},
+    {"res": 1440, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i7-10700", "Ryzen 7 3700X"], "gpu": ["RTX 3060 Ti", "RX 6700 XT", "Arc B580"], "ram": 16, "vram": 8},
+    {"res": 2160, "preset": "Ultra", "q": "ultra", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i9-12900K", "Ryzen 7 7800X3D"], "gpu": ["RTX 4080", "RX 7900 XTX"], "ram": 32, "vram": 16}
+   ]
+  },
+  {
+   "id": "acshadows",
+   "name": "Assassin's Creed Shadows",
+   "maker": "Ubisoft",
+   "source": {
+    "name": "Ubisoft PC specs",
+    "url": "https://www.ubisoft.com/en-au/game/assassins-creed/news/79Ep6jxIt1MeGC3f3sG21G/assassins-creed-shadows-pc-specs-revealed-preorders-open"
+   },
+   "note": "Every target uses upscaling with a changing resolution. Targets without \"ray tracing\" in the name still use it in a few places.",
+   "tiers": [
+    {"res": 1080, "preset": "Low", "q": "low", "fps": 30, "rt": false, "up": true, "fg": null, "cpu": ["Core i7-8700K", "Ryzen 5 3600"], "gpu": ["GTX 1070", "RX 5700", "Arc A580"], "ram": null, "vram": null},
+    {"res": 1080, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": true, "fg": null, "cpu": ["Core i5-11600K", "Ryzen 5 5600X"], "gpu": ["RTX 3060 Ti", "RX 6700 XT", "Arc B580"], "ram": null, "vram": null},
+    {"res": 1440, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": true, "fg": null, "cpu": ["Core i5-11600K", "Ryzen 5 5600X"], "gpu": ["RTX 3080", "RX 6800 XT", "Arc B580"], "ram": null, "vram": null},
+    {"res": 2160, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": true, "fg": null, "cpu": ["Core i7-12700K", "Ryzen 7 5800X3D"], "gpu": ["RTX 4070 Ti SUPER", "RX 7900 XT"], "ram": null, "vram": null},
+    {"res": 1080, "preset": "High, standard ray tracing", "q": "high", "fps": 30, "rt": true, "up": true, "fg": null, "cpu": ["Core i7-8700K", "Ryzen 5 3600"], "gpu": ["RTX 2070", "RX 6700 XT", "Arc B580"], "ram": null, "vram": null},
+    {"res": 1440, "preset": "High, standard ray tracing", "q": "high", "fps": 60, "rt": true, "up": true, "fg": null, "cpu": ["Core i5-11600K", "Ryzen 5 5600X"], "gpu": ["RTX 4070 SUPER", "RX 7800 XT"], "ram": null, "vram": null},
+    {"res": 1440, "preset": "Ultra, extended ray tracing", "q": "ultra", "fps": 60, "rt": true, "up": true, "fg": null, "cpu": ["Core i7-13700K", "Ryzen 7 7800X3D"], "gpu": ["RTX 4080"], "ram": null, "vram": null},
+    {"res": 2160, "preset": "Ultra, extended ray tracing", "q": "ultra", "fps": 60, "rt": true, "up": true, "fg": null, "cpu": ["Core i7-13700K", "Ryzen 7 7800X3D"], "gpu": ["RTX 4090"], "ram": null, "vram": null}
+   ]
+  },
+  {
+   "id": "ragnarok",
+   "name": "God of War Ragnarök",
+   "maker": "Sony",
+   "source": {
+    "name": "PlayStation Blog",
+    "url": "https://blog.playstation.com/2024/08/08/god-of-war-ragnarok-pc-system-requirements-revealed/"
+   },
+   "note": null,
+   "tiers": [
+    {"res": 1080, "preset": "Low", "q": "low", "fps": 30, "rt": false, "up": false, "fg": false, "cpu": ["Core i5-4670K", "Ryzen 3 1200"], "gpu": ["GTX 1060 6GB", "RX 5500 XT"], "ram": 8, "vram": null},
+    {"res": 1080, "preset": "Medium", "q": "medium", "fps": 60, "rt": false, "up": false, "fg": false, "cpu": ["Core i5-8600", "Ryzen 5 3600"], "gpu": ["RTX 2060 SUPER", "RX 5700"], "ram": 16, "vram": null},
+    {"res": 1440, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": false, "fg": false, "cpu": ["Core i7-7700K", "Ryzen 7 2700X"], "gpu": ["RTX 3070", "RX 6800"], "ram": 16, "vram": null},
+    {"res": 2160, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": false, "fg": false, "cpu": ["Core i7-7700K", "Ryzen 7 2700X"], "gpu": ["RTX 3080 Ti", "RX 6900 XT"], "ram": 16, "vram": null},
+    {"res": 2160, "preset": "Ultra", "q": "ultra", "fps": 60, "rt": false, "up": false, "fg": false, "cpu": ["Core i5-11600K", "Ryzen 7 3700X"], "gpu": ["RTX 4070 Ti", "RX 7900 XT"], "ram": 16, "vram": null}
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost of Tsushima",
+   "maker": "Nixxes",
+   "source": {
+    "name": "Nixxes' table, read on GameSpot",
+    "url": "https://gamespot.com/articles/ghost-of-tsushima-pc-and-cross-play-requirements-revealed/1100-6522710/"
+   },
+   "note": null,
+   "tiers": [
+    {"res": 720, "preset": "Very low", "q": "low", "fps": 30, "rt": false, "up": null, "fg": null, "cpu": ["Core i3-7100", "Ryzen 3 1200"], "gpu": ["GTX 960", "RX 5500 XT"], "ram": 8, "vram": null},
+    {"res": 1080, "preset": "Medium", "q": "medium", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i5-8600", "Ryzen 5 3600"], "gpu": ["RTX 2060", "RX 5600 XT"], "ram": 16, "vram": null},
+    {"res": 1440, "preset": "High", "q": "high", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i5-11400", "Ryzen 5 5600"], "gpu": ["RTX 3070", "RX 6800"], "ram": 16, "vram": null},
+    {"res": 2160, "preset": "High", "q": "high", "fps": 30, "rt": false, "up": null, "fg": null, "cpu": ["Core i5-11400", "Ryzen 5 5600"], "gpu": ["RTX 3070", "RX 6800"], "ram": 16, "vram": null},
+    {"res": 2160, "preset": "Very high", "q": "ultra", "fps": 60, "rt": false, "up": null, "fg": null, "cpu": ["Core i5-11400", "Ryzen 5 5600"], "gpu": ["RTX 4080", "RX 7900 XT"], "ram": 16, "vram": null}
+   ]
+  },
+  {
+   "id": "cs2",
+   "name": "Counter-Strike 2",
+   "maker": null,
+   "source": null,
+   "note": null,
+   "tiers": []
+  },
+  {
+   "id": "fortnite",
+   "name": "Fortnite",
+   "maker": null,
+   "source": null,
+   "note": null,
+   "tiers": []
+  },
+  {
+   "id": "rdr2",
+   "name": "Red Dead Redemption 2",
+   "maker": null,
+   "source": null,
+   "note": null,
+   "tiers": []
+  },
+  {
+   "id": "forza5",
+   "name": "Forza Horizon 5",
+   "maker": null,
+   "source": null,
+   "note": null,
+   "tiers": []
+  },
+  {
+   "id": "gtav",
+   "name": "Grand Theft Auto V",
+   "maker": null,
+   "source": null,
+   "note": null,
+   "tiers": []
+  }
+ ],
+ "laptopTests": {
+  "source": "Notebookcheck",
+  "readOn": "2026-12-24",
+  "tests": [
+   {
+    "game": "cyberpunk",
+    "chip": "RTX 5050",
+    "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5050-Laptop-Benchmarks-and-Specs.934804.0.html",
+    "rows": [
+     {"preset": "Low", "res": 1080, "avg": 111, "laptops": 2},
+     {"preset": "Medium", "res": 1080, "avg": 89, "laptops": 9},
+     {"preset": "High", "res": 1080, "avg": 77, "laptops": 10},
+     {"preset": "Ultra", "res": 1080, "avg": 68, "laptops": 11, "lo": 55, "hi": 77}
+    ]
+   },
+   {
+    "game": "cyberpunk",
+    "chip": "RTX 5060",
+    "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html",
+    "rows": [
+     {"preset": "Low", "res": 1080, "avg": 135, "laptops": 12},
+     {"preset": "Medium", "res": 1080, "avg": 112, "laptops": 18},
+     {"preset": "High", "res": 1080, "avg": 96, "laptops": 20},
+     {"preset": "Ultra", "res": 1080, "avg": 85, "laptops": 22, "lo": 68, "hi": 100}
+    ]
+   }
+  ]
+ }
+}
