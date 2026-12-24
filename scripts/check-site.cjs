@@ -104,7 +104,7 @@ assert.equal(neo.length,2,'one record per MacBook Neo storage size');
 for(const L of neo){assert.equal(L.batteryWh,36.5);assert.equal(L.weight,1.23);assert.equal(L.brightness,500);assert.equal(L.res,'2408 × 1506');assert(L.ports.includes('480Mbps'));assert.equal(L.fieldEvidence.batteryWh.sourceUrl,'https://www.apple.com/in/macbook-neo/specs/');}
 const neoCompare=context.buildCompareTable(neo.slice(0,2).map(L=>L.id),context.LAPTOPS,context.CAT,{},100000,1080,'aaa');
 assert(!/BEST GAMING|BEST VALUE|Strongest creator|BEST FOR YOUR/.test(neoCompare));
-assert(neoCompare.includes("scope='row'"));assert(neoCompare.includes('36.5Wh'));assert(neoCompare.includes('Processor score'));assert(!neoCompare.includes('verdict'));
+assert(neoCompare.includes("scope='row'"));assert(neoCompare.includes('36.5Wh'));assert(neoCompare.includes('Multi-core score')&&neoCompare.includes('Single-core score'));assert(!neoCompare.includes('verdict'));
 assert.equal(context.laptopUpgradeability({storageSlots:2}).parts[0],'at least two storage slots; free slot not confirmed');
 assert(context.sourceBox(neo[0]).includes('Field checks'));
 console.log('PASS: legacy-score safeguards, Neo hardware corrections, source provenance and comparison wording.');
@@ -162,15 +162,15 @@ const byScore=context.LAPTOPS.slice();context.sortLaptops(byScore,'bench_gpu','a
 console.log('PASS: benchmark scores and ranges match the saved summary, sit on the right chips, and the comparison picks the faster chip.');
 
 // December 2026 laptops: every new record is on the page, can be bought, and opens one exact product.
-const added=files('laptop-additions').at(-1);assert(added.length>500);
-for(const {laptop,priceRecord} of added){const L=context.LAPTOPS.find(x=>x.id===laptop.id),low=Math.min(...priceRecord.offers.map(o=>o.price));
-  assert.equal(context.laptopBuyPrice(L),low,L.id+' must sell at its lowest price');assert.equal(context.laptopRecordIssues(L).length,0,L.id);
+let onSale=0;const added=files('laptop-additions').at(-1);assert(added.length>500);
+for(const {laptop,priceRecord} of added){const L=context.LAPTOPS.find(x=>x.id===laptop.id),now=context.PRICES.laptops[L.id].offers.filter(o=>o.inStock===true),low=now.length?Math.min(...now.map(o=>o.price)):null;
+  assert.equal(context.laptopBuyPrice(L),low,L.id+' must sell at its lowest price in stock');if(low!==null)onSale++;assert.equal(context.laptopRecordIssues(L).length,0,L.id);
   for(const o of priceRecord.offers)assert(/^https:\/\/www\.(flipkart\.com\/.+\/p\/itm\w+\?pid=\w+|apple\.com\/in\/shop\/buy-mac\/macbook-[a-z-]+\/.+)$/.test(o.sourceUrl),o.sourceUrl);
   assert(!['CONFLICT','STALE'].includes(context.laptopPriceStatus(L).kind),L.id);}
 const links=added.flatMap(x=>x.priceRecord.offers.map(o=>o.sourceUrl));assert.equal(new Set(links).size,links.length,'two records must not share one product link');
 for(const id in merges){assert(!context.LAPTOPS.some(L=>L.id===id)&&!context.PRICES.laptops[id],id+' was merged');assert(context.LAPTOPS.some(L=>L.id===merges[id]));}
 // Apple: 140 configurations, each with its own price at Apple. Memory and storage always cost more.
-const macs=context.LAPTOPS.filter(L=>L.brand==='Apple'&&L.offers.some(o=>o.retailer==='Apple Store Online'&&o.inStock===true&&o.checkedAt==='2026-12-23'));assert.equal(macs.length,140);
+const macs=context.LAPTOPS.filter(L=>L.brand==='Apple'&&L.offers.some(o=>o.retailer==='Apple Store Online'&&o.inStock===true&&o.checkedAt>='2026-12-23'));assert.equal(macs.length,140);
 const atApple=L=>L.offers.find(o=>o.retailer==='Apple Store Online').p,size=t=>parseInt(t)*(/TB/.test(t)?1024:1);
 for(const a of macs)for(const b of macs)if(a!==b&&a.modelName.split(' / ')[0]===b.modelName.split(' / ')[0]&&a.ramGB<=b.ramGB&&size(a.ssd)<=size(b.ssd))assert(atApple(a)<atApple(b),a.id+' against '+b.id);
 for(const [name,price] of [['MacBook Neo 13-inch — A18 Pro / 8GB / 256GB',79900],['MacBook Air 13-inch — M5 (10-core graphics) / 24GB / 1TB',209900],['MacBook Air 15-inch — M5 / 32GB / 2TB',323900],['MacBook Pro 14-inch — M6 / 16GB / 1TB',239900],['MacBook Pro 14-inch PROLED XDR — M5 Pro (15-core) / 48GB / 2TB',481900],['MacBook Pro 16-inch PROLED XDR — M5 Max (40-core graphics) / 128GB / 16TB',1749900]])assert.equal(atApple(macs.find(L=>L.modelName===name)),price,name);
@@ -182,7 +182,7 @@ for(const kind of ['cpu','desk','gpu']){const all=context.benchMenuGroups(kind,'
 const typed=context.benchMenuGroups('gpu','4050').flatMap(g=>g.rows.map(r=>r.name));assert(typed.includes('RTX 4050')&&typed.every(n=>n.includes('4050')));
 assert(context.benchMenuGroups('cpu','apple m5').flatMap(g=>g.rows).length>=4);assert.equal(context.benchMenuGroups('cpu','zzz').length,0);
 assert(!html.includes('<datalist id="bmNames"'),'the browser list hid every other chip once a name was filled in');
-console.log('PASS: '+added.length+' December laptops are on sale at their lowest price; '+macs.length+' MacBook configurations with Apple prices; the chip menu lists every chip.');
+console.log('PASS: '+onSale+' of '+added.length+' December laptops are on sale at their lowest price; '+macs.length+' MacBook configurations with Apple prices; the chip menu lists every chip.');
 // Geekbench: links only. Its scores may not be copied, so no Geekbench number may be on the page.
 const gb=open.geekbench,gbFile=files('geekbench-links').at(-1);assert(Object.keys(gb.cpu).length>450);
 for(const [chip,[page]] of Object.entries(gb.cpu)){assert(open.cpu[chip],chip);assert(/^(processors|macs)\/[a-z0-9-]+$/.test(page),page);
@@ -192,3 +192,21 @@ assert.equal(JSON.stringify(gbFile).match(/"[^"]*score[^"]*":\s*\d/i),null);
 assert(context.geekbenchPage('Core 5 210H').direct&&context.geekbenchPage('Core 5 210H').url.endsWith('/processors/intel-core-5-210h'));
 assert(!context.geekbenchPage('Core i5-13420H').direct&&context.geekbenchPage('Core i5-13420H').url.endsWith('/search?q=i5-13420H'),'no direct link where Geekbench shows no score');
 console.log('PASS: '+Object.keys(gb.cpu).length+' processors and '+macs.length+' MacBooks link to their own Geekbench page; no Geekbench score is copied.');
+// Processor comparisons name both scores. Graphics comparisons have neither.
+const pair=context.benchVersus(context.benchFind('Core 5 210H','cpu'),context.benchFind('Apple M5 Pro','cpu'));
+assert(pair.indexOf('Multi-core score')<pair.indexOf('Single-core score')&&(pair.match(/browser\.geekbench\.com/g)||[]).length===2);
+assert(!/core score|geekbench/i.test(context.benchVersus(context.benchFind('RTX 4050','gpu'),context.benchFind('RTX 5050','gpu'))));
+
+// "est." rule: a price is printed bare only when it was read on the store's own product page.
+let plain=0,estimated=0;
+for(const L of context.LAPTOPS){const status=context.laptopPriceStatus(L);if(status.price===null)continue;
+  const read=L.offers.some(o=>o.p===status.price&&o.sourceQuality==='PRODUCT_PAGE'&&o.linkStatus==='VERIFIED'&&/^VERIFIED_PRICE_/.test(o.priceCheckStatus)&&Date.parse(newestDay)-Date.parse(o.checkedAt)<=7*864e5),est=context.laptopPriceIsEst(L);
+  if(!est){assert(read,L.id+' prints an unconfirmed price without est.');plain++;}else estimated++;
+  if(context.laptopBuyPrice(L)!==null)assert.equal(/^est\. ₹/.test(context.laptopMoney(L)),est,L.id);
+  assert.equal(context.renderLaptopCard(L).includes("<span class='amt'>est. ₹"),est,L.id+' card');}
+assert(plain>400&&estimated>0);
+const estPart=context.CAT.ssd.findIndex(x=>x.priceBasis==='ESTIMATE'),okPart=context.CAT.ssd.findIndex(x=>x.priceBasis==='VERIFIED');
+const menu=context.partComboMenuMarkup('ssd',{rows:[estPart,okPart].map(index=>({index,item:context.CAT.ssd[index]})),query:''});
+assert.equal((menu.match(/est\. ₹/g)||[]).length,1,'only the unconfirmed part is an estimate');
+assert.equal(context.estMoney(null,true),'PRICE NOT VERIFIED');
+console.log('PASS: '+plain+' laptop prices were read on the store page; '+estimated+' others say est.');

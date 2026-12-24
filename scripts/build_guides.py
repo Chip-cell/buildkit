@@ -113,8 +113,8 @@ laptops('laptops-under-60000', f'Laptops Under ₹60,000 in India ({MONTH})', 'L
 laptops('laptops-under-80000', f'Laptops Under ₹80,000 in India ({MONTH})', 'Laptops from ₹60,000 to ₹80,000',
   f'Laptops between ₹60,000 and ₹80,000 in stock in India on {WHEN}. All have 16GB memory. Prices, strengths and what to check.',
   'Every laptop here has 16GB of memory and a 512GB SSD. You are choosing on weight, screen, processor and warranty.',
-  lambda l: 60000 <= l['price'] < 80000,
-  [('COMGZUYDGFJGHZR4', 'a light metal all-rounder at the lower end.'), ('COMHHHBZF5ZZGCK7', 'the lightest, with a strong processor.'), ('COMHCQ5E5A5TZUVJ', 'an OLED screen, if your software runs on Arm.')],
+  lambda l: l['ram'] == '16GB' and 60000 <= l['price'] < 80000,
+  [('COMGZUYDGFJGHZR4', 'a light metal all-rounder at the lower end.'), ('COMHDZXVH7TGHMJP', 'a smaller 14-inch laptop with a newer processor.'), ('COMHCQ5E5A5TZUVJ', 'an OLED screen, if your software runs on Arm.')],
   '<h2>What to check at this price</h2><ul><li><b>Snapdragon laptops are different.</b> They run Windows on an Arm chip. Everyday apps work, but some engineering software, older printers and many games do not.</li><li><b>Letters matter on Intel chips.</b> A “U” chip saves battery. An “H” chip is faster under load but uses more power.</li><li><b>Compare warranties.</b> The laptops here range from one to three years.</li><li><b>Spending less?</b> See <a href="laptops-under-60000.html">laptops under ₹60,000</a>.</li></ul>')
 gaming = lambda l: 'RTX' in l['gpu']
 laptops('gaming-laptops-under-1-lakh', f'Gaming Laptops Under ₹1 Lakh in India ({MONTH})', 'Gaming laptops under ₹1 lakh',
@@ -125,9 +125,9 @@ laptops('gaming-laptops-under-1-lakh', f'Gaming Laptops Under ₹1 Lakh in India
   '<h2>What to check at this price</h2><ul><li><b>4GB or 6GB of graphics memory.</b> New games often need more than 4GB, even at 1080p. The listing title tells you which one you get.</li><li><b>Graphics power, in watts.</b> The same card runs faster with more power. Sellers often leave it out, so ask or look for a review.</li><li><b>Laptop and desktop cards are not equal.</b> A laptop RTX 3050 is slower than a desktop card with a similar name.</li><li><b>Playing at a desk?</b> A <a href="gaming-pc-build-under-1-lakh.html">₹1 lakh gaming PC</a> is easier to upgrade later.</li></ul>')
 laptops('gaming-laptops-under-1-5-lakh', f'Gaming Laptops Under ₹1.5 Lakh in India ({MONTH})', 'Gaming laptops under ₹1.5 lakh',
   f'Gaming laptops from ₹1 lakh to ₹1.5 lakh in stock in India on {WHEN}. RTX 4050 and RTX 5050 compared, with prices.',
-  'This budget gets you an RTX 4050 with 6GB or an RTX 5050 with 8GB. The two overlap on price, so compare before you pay. There is also one RTX 4050 laptop <a href="gaming-laptops-under-1-lakh.html">under ₹1 lakh</a>.',
-  lambda l: gaming(l) and 100000 <= l['price'] < 150000,
-  [('COMHEAS2VRPZ8ZBC', 'the lowest price here for an RTX 5050.'), ('COMHPQ7ZHJGYRJHH', 'the lowest price here for an RTX 4050.'), ('COMHPPZS4ADVNGZM', 'an RTX 5050 with 1TB of storage.')],
+  'This budget gets you an RTX 4050 with 6GB or an RTX 5050 with 8GB. The cheapest RTX 5050 costs about the same as the dearest RTX 4050 here, so compare before you pay. There is also one RTX 4050 laptop <a href="gaming-laptops-under-1-lakh.html">under ₹1 lakh</a>.',
+  lambda l: gaming(l) and '3050' not in l['gpu'] and 100000 <= l['price'] < 150000,
+  [('COMHHP7KE5B8QNR9', 'the lowest price here for an RTX 5050.'), ('COMHPQ7ZHJGYRJHH', 'the lowest price here for an RTX 4050.'), ('COMHPPZS4ADVNGZM', 'an RTX 5050 with 1TB of storage.')],
   '<h2>RTX 4050 or RTX 5050?</h2><p>The RTX 5050 is newer and has 8GB of graphics memory instead of 6GB. If the prices are close, take the RTX 5050. An RTX 4050 makes sense when it saves you ₹15,000 or more.</p><h2>What to check at this price</h2><ul><li><b>Graphics power, in watts.</b> A higher limit means more speed from the same card.</li><li><b>Cooling.</b> Look for a review that plays games for at least 30 minutes, not one short test.</li><li><b>Storage.</b> Big games can take over 100GB each, so 512GB fills quickly. Check for a second SSD slot.</li></ul>')
 
 pc = data['pc']; total = sum(p['price'] for p in pc)
