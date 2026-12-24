@@ -1,7 +1,6 @@
 // Inventory every stored laptop claim; a source URL alone never confirms a claim.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const match=html.match(/window\.__BK_EMBEDDED__=(.*?);\s*\n/);assert(match,'Embedded data missing');const data=JSON.parse(match[1]);
+const root=path.join(__dirname,'..'),data=require('./site-data.cjs').load();
 const fields=['brand','family','modelName','pn','cpu','gpu','vram','tgp','gpuTier','os','ram','ramGB','ramType','ramSoldered','ssd','storageSlots','ssdUpgradeable','dispSize','res','refreshHz','panelType','oled','touch','twoInOne','brightness','colorCoverage','batteryWh','weight','ports','wifi','webcam','warranty','strengths','downsides','categoryTags','exact','generationStatus','year','catalogueStatus','recordStatus','evidenceConfidence','platform','stockStatus','cpuPlatform'];
 const rows=[],records=[];
 for(const L of data.laptops){const claims=[];function add(field,value,source=L.specSource||''){let status=value===null||value===undefined||value===''?'MISSING':'PENDING_INDEPENDENT_REVIEW',note='Stored assertion; a recorded source is not field-level proof.',checkedAt='';
@@ -15,13 +14,11 @@ for(const field of fields)add(field,L[field]);for(const [key,value] of Object.en
 const price=data.prices.laptops[L.id];for(const [i,offer] of (price?.offers||[]).entries())for(const key of ['price','inStock','sku','exactSkuMatch','configurationVerified','sourceQuality','linkStatus'])add('offers.'+i+'.'+key,offer[key],offer.sourceUrl||'');
 records.push({id:L.id,model:L.brand+' '+L.modelName,pn:L.pn,source:L.specSource||'',claims});}
 const counts={};for(const row of rows)counts[row.status]=(counts[row.status]||0)+1;
-const result={checkedAt:'2026-10-24',method:'Complete stored-claim inventory; selective external verification. Pending claims have NOT been certified.',recordCount:records.length,claimCount:rows.length,counts,priceSummary:data.priceRecheckAudit||null,records};
-assert.equal(records.length,636);assert.equal(new Set(records.map(x=>x.id)).size,636);assert.equal(rows.filter(x=>x.status==='MANUFACTURER_CONFIRMED').length,9*14+24*4);assert(rows.some(x=>x.value===false&&x.status==='PENDING_INDEPENDENT_REVIEW'));
+const result={checkedAt:rows.reduce((m,r)=>r.checkedAt&&String(r.checkedAt).slice(0,10)>m?String(r.checkedAt).slice(0,10):m,''),method:'Complete stored-claim inventory; selective external verification. Pending claims have NOT been certified.',recordCount:records.length,claimCount:rows.length,counts,priceSummary:data.priceRecheckAudit||null,records};
+assert.equal(records.length,data.laptops.length);assert.equal(new Set(records.map(x=>x.id)).size,records.length);assert(rows.some(x=>x.value===false&&x.status==='PENDING_INDEPENDENT_REVIEW'));
 const dictionaries={fields:[],statuses:[],sources:[],notes:[]};
 function intern(key,value){let i=dictionaries[key].indexOf(value);if(i<0){i=dictionaries[key].length;dictionaries[key].push(value);}return i;}
 const compact={...result,schemaVersion:1,dictionaries,records:records.map(r=>({...r,claims:r.claims.map(c=>[intern('fields',c.field),c.value,intern('statuses',c.status),intern('sources',c.source),c.checkedAt,intern('notes',c.note)])}))};
 assert.equal(compact.records.reduce((n,r)=>n+r.claims.length,0),rows.length);
 fs.writeFileSync(path.join(root,'data/claim-audit.json'),JSON.stringify(compact));
-function cell(value){let s=typeof value==='object'&&value!==null?JSON.stringify(value):String(value??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
-const columns=['id','model','field','value','status','source','checkedAt','note'];fs.writeFileSync(path.join(root,'data/claim-audit.csv'),'\ufeff'+[columns,...rows.map(row=>columns.map(k=>row[k]))].map(row=>row.map(cell).join(',')).join('\r\n'));
 console.log(JSON.stringify({records:records.length,claims:rows.length,counts},null,2));

@@ -301,7 +301,7 @@ console.log('PASS: '+builds+' builds across uses, resolutions and goals; '+noFit
 const rtx=context.LAPTOPS.filter(L=>/RTX 5060/.test(L.gpu)&&context.laptopBuyPrice(L)!==null),tgpPair=[rtx.find(L=>L.tgp===85),rtx.find(L=>L.tgp===115)];assert(tgpPair[0]&&tgpPair[1]);
 const pairTable=context.buildCompareTable(tgpPair.map(L=>L.id),context.LAPTOPS,context.CAT,good,100000,1080,'aaa');
 assert(!pairTable.includes('Your PC build'),'two laptops must not bring the desktop build along');
-assert(pairTable.includes('up to 85W')&&pairTable.includes('up to 115W')&&pairTable.includes('no test of these exact laptops'),'one chip at two power limits is explained, not scored as two results');
+assert(pairTable.includes('up to 85W')&&pairTable.includes('up to 115W')&&pairTable.includes("BuildKit can't say how much"),'one chip at two power limits is explained, not scored as two results');
 assert.equal((context.buildCompareTable(rtx.slice(0,6).map(L=>L.id),context.LAPTOPS,context.CAT,good,0,1080,'aaa').match(/scope='col'/g)||[]).length,5,'four systems at most');
 assert.equal(context.buildCompareTable(['desktop'],context.LAPTOPS,context.CAT,good,0,1080,'aaa'),'');
 const fewer=context.buildCompareTable(tgpPair.map(L=>L.id),context.LAPTOPS,context.CAT,good,0,1080,'aaa',true);assert((fewer.match(/scope='row'/g)||[]).length<(pairTable.match(/scope='row'/g)||[]).length&&fewer.includes('matching row'));

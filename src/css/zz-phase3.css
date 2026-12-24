@@ -145,3 +145,10 @@ footer h4{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform
 .lc-blank{aspect-ratio:auto!important;min-height:120px}
 .lcat-status,.brandbar-head .hint{font-size:14px;font-family:var(--body)}.lcat-status b{color:var(--ink)}#evidenceHelp{font-style:normal;font-size:13.5px}.brandbar .bchip{min-height:42px;display:inline-flex;align-items:center;font-size:14px;font-family:var(--body)}
 @media(max-width:940px){.filter-toggle{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink);font:650 15.5px var(--body);cursor:pointer}#filterBody{display:none;padding-top:16px}#filterBody.open{display:block}.modal-id{padding-right:0}}
+.slot{padding:18px 0}.slot .cat{font-size:15px;font-weight:600;text-transform:none;color:var(--ink);font-family:var(--body)}.slot .pr-col{font-size:16px;font-weight:650}.part-combo-input{border-radius:7px 0 0 7px;font-size:15.5px;min-height:46px}.part-combo-toggle{border-radius:0 7px 7px 0;min-height:46px}
+.copybtn{border-radius:7px;border-color:var(--titan);color:var(--ink);font:600 14.5px var(--body);min-height:44px}.copybtn:hover{border-color:var(--ink)}
+.summary{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.budget-note{font-size:14.5px}.goal{border-radius:10px}.side-note{font-size:14px}
+.rig-side{border-radius:12px;border:0;padding:18px 14px;margin-top:18px}.rig-side .rig{max-height:330px}
+@media(max-width:940px){.rig-side{display:none}.config-side{padding:2px}}
+.brandbar-wrap .filter-select{width:auto;max-width:180px;min-height:42px;font-size:14px}
+.cmp-scroll:focus{outline-offset:3px}

@@ -1004,6 +1004,7 @@ function bindPartCombo(input){
   if(wrap)wrap.addEventListener("focusout",function(){window.setTimeout(function(){if(!wrap.contains(document.activeElement))closePartCombo(k,true);},0);});
 }
 function renderSlots(){
+  var rig=byId("buildRig");if(rig&&sel)rig.innerHTML=rigDrawing(homeParts(sel));
   byId("slots").innerHTML=SLOTS.map(function(sl){
     var k=sl[0],item=(CAT[k]||[])[sel[k]]||null,p=priceOfSlot(k,sel[k],ownedMap,CAT,sel),warning=componentValueWarning(k,item),value=partSearch[k]||(item?item.n:"");
     return "<div class='slot'><div class='cat'>"+sl[1]+"</div><div class='slot-main'><div class='part-combo'><input type='search' class='part-combo-input' data-part-combo='"+k+"' value='"+esc(value)+"' placeholder='Search or choose "+esc(sl[1])+"' role='combobox' aria-autocomplete='list' aria-expanded='false' aria-controls='part-list-"+k+"' aria-label='Search or choose "+esc(sl[1])+"' autocomplete='off' spellcheck='false'><button type='button' class='part-combo-toggle' data-part-toggle='"+k+"' aria-label='Show all "+esc(sl[1])+" options' aria-expanded='false' aria-controls='part-list-"+k+"'>▾</button><div class='part-menu' id='part-list-"+k+"' data-part-menu='"+k+"' role='listbox' aria-label='"+esc(sl[1])+" options' hidden></div></div><div class='part-count' id='part-count-"+k+"' aria-live='polite'>"+(CAT[k]||[]).length+" options available</div><div class='slot-controls'><button type='button' data-lock='"+k+"' class='"+(lockedMap[k]?"active":"")+"'>"+(lockedMap[k]?"Locked":"Lock")+"</button><button type='button' data-own='"+k+"' class='"+(ownedMap[k]?"active":"")+"'>"+(ownedMap[k]?"Owned · ₹0":"I own this")+"</button></div>"+componentLinkActions(item)+"<div class='pricecheck'>"+esc(priceNote(k,item))+(warning?"<br><span class='value-warning'>"+warning+"</span>":"")+"</div></div><div class='pr-col'>"+(p===null&&partIsEst(item)?estMoney(componentPrice(item),true):money(p))+"</div></div>";
@@ -1023,9 +1024,9 @@ function sourceBox(item,name){
   var offers=(item.offers||[]),conf=(typeof confOf==="function")?confOf(item):null,o=lowestOffer(item);
   var rows="";
   var specUrl=normalizeExternalUrl(item.specSource);
-  rows+="<dt>Specification source</dt><dd>"+(specUrl?"<a href='"+esc(specUrl)+"' target='_blank' rel='noopener noreferrer'>Open recorded source</a>":"No source recorded")+"</dd>";
-  if(item.modelName)rows+="<dt>Claim audit</dt><dd><a href='audit.html?id="+encodeURIComponent(item.id)+"'>Inspect every stored claim for this laptop</a></dd>";
-  if(item.modelName)rows+="<dt>Evidence limits</dt><dd>"+(item.fieldEvidence?"Some fields have a dated manufacturer check. Other fields still need review.":"Recorded specifications have not had a complete independent field-by-field audit.")+" Editorial scores are not benchmark results.</dd>";
+  rows+="<dt>Where the specifications come from</dt><dd>"+(specUrl?"<a href='"+esc(specUrl)+"' target='_blank' rel='noopener noreferrer'>Open the page</a>":"No source recorded")+"</dd>";
+  if(item.modelName)rows+="<dt>Everything we hold</dt><dd><a href='audit.html?id="+encodeURIComponent(item.id)+"'>See every fact for this laptop and how it is supported</a></dd>";
+  if(item.modelName)rows+="<dt>How sure we are</dt><dd>"+(item.fieldEvidence?"Some facts were checked with the maker on the dates below. The rest are recorded from the page above.":"These facts are recorded from the page above and were not checked one by one.")+" Our own ratings are opinions, not tests.</dd>";
   if(item.fieldEvidence)rows+="<dt>Field checks</dt><dd>"+Object.keys(item.fieldEvidence).map(function(k){return esc(k)+" · "+esc(item.fieldEvidence[k].checkedAt);}).join("<br>")+"</dd>";
   var cons=item.consensus||consensusPrice(item);
   if(cons){

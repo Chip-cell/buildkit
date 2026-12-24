@@ -17,15 +17,16 @@ def rs(n):
     head = re.sub(r'(?<=\d)(?=(\d\d)+$)', ',', head)
     return '₹' + (head + ',' + tail if head else tail)
 
-CSS = ''':root{color-scheme:light;--ink:#111719;--muted:#555C63;--teal:#155E63;--soft:#E9F3F2;--panel:#F5F6F4;--line:#DCE0E3;--bg:#fff;--on:#fff}
-@media(prefers-color-scheme:dark){html:not([data-theme="light"]){color-scheme:dark;--ink:#EEF1F2;--muted:#9BA3A8;--teal:#6FB5B5;--soft:#16292A;--panel:#1A2124;--line:#2E383C;--bg:#111719;--on:#111719}}
-html[data-theme="dark"]{color-scheme:dark;--ink:#EEF1F2;--muted:#9BA3A8;--teal:#6FB5B5;--soft:#16292A;--panel:#1A2124;--line:#2E383C;--bg:#111719;--on:#111719}
+CSS = '''@font-face{font-family:Archivo;src:url(../assets/fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}@font-face{font-family:Archivo;src:url(../assets/fonts/archivo-rupee.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap;unicode-range:U+20B9}
+:root{color-scheme:light;--ink:#101719;--muted:#4D5B61;--teal:#155E63;--soft:#DDECEB;--panel:#EDF2F3;--line:#D2DCDF;--bg:#F8FAFA;--on:#fff}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]){color-scheme:dark;--ink:#EDF2F3;--muted:#A8B5BC;--teal:#74C3BF;--soft:#1D3437;--panel:#1D292D;--line:#2F3E43;--bg:#101719;--on:#0E1517}}
+html[data-theme="dark"]{color-scheme:dark;--ink:#EDF2F3;--muted:#A8B5BC;--teal:#74C3BF;--soft:#1D3437;--panel:#1D292D;--line:#2F3E43;--bg:#101719;--on:#0E1517}
 *{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
 a{color:var(--teal);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
 .in{max-width:860px;margin:0 auto;padding:0 18px}
 header{border-bottom:1px solid var(--line)}header .in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
-.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:22px;letter-spacing:-.05em;color:var(--ink);text-decoration:none}.logo img{width:30px;height:30px;border-radius:9px}
+h1,h2,h3,.logo{font-stretch:112%;letter-spacing:-.012em}.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}.logo img{width:30px;height:30px;border-radius:9px}
 header nav{display:flex;gap:16px;font-size:15px}header nav a{text-decoration:none;padding:10px 0}header nav a{white-space:nowrap}@media(max-width:480px){header nav{gap:13px;font-size:14px}.logo{font-size:20px;gap:7px}.logo img{width:26px;height:26px}}
 .crumb{font-size:14px;color:var(--muted);margin:20px 0 0}
 h1{font-size:clamp(28px,6.4vw,42px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 12px;text-wrap:balance}

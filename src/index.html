@@ -199,7 +199,7 @@
               </div>
               <label class="filter-checkbox"><input type="checkbox" id="wifiReq"> Wi-Fi + Bluetooth required</label>
               <label class="filter-checkbox"><input type="checkbox" id="windowsReq"> Set aside money for Windows</label>
-              <p class="fineprint">Lock fixes a selection. “Own it” keeps compatibility checks but contributes ₹0 to the budget.</p>
+              <p class="fineprint">Lock keeps a part when the budget changes. “I own this” still checks that it fits, but adds nothing to the total.</p>
             </details>
             <div class="build-actions">
               <button class="copybtn" type="button" id="saveBuildBtn">Save</button>
@@ -207,6 +207,7 @@
               <button class="copybtn" type="button" id="shareBuildBtn">Share</button>
             </div>
             <div class="side-note"><b>How BuildKit picks:</b> it compares every set of parts that works together and has a confirmed store price, then keeps the one that scores best for your goal. Speed comes from published game tests and Blender's measured results. <a href="#benchmarks" data-tab-go="benchmarks">See the scores</a></div>
+          <div class="stage rig-side" id="buildRig"></div>
           </aside>
           <div class="config-main">
             <div class="goals" id="goals" role="group" aria-label="Choose a goal"></div>
