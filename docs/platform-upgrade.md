@@ -23,7 +23,7 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 - **Compatibility.** Three answers: Compatible, Incompatible, Requires verification. A missing fact always gives the third.
 - **Prices.** 143 calculated estimates removed. 71 parts have a price read on a store page. A price read on a store page is never thrown out for looking odd. Both stores' prices show where two stores sell a part.
 - **Performance Lab.** Laptop and desktop processors, laptop, desktop and built-in graphics. Up to four chips side by side, search, brand and generation filters, speed per ₹1,000 and per watt, a price against speed chart, share links, and what each score means.
-- **Exact versions.** Each score uses one Blender version. Only chips on Blender 4.5.0 are ranked. Copies are removed, runs under 40% of the middle result are left out and counted, and every score has a confidence level.
+- **Exact versions.** Each score uses one Blender version. Copies are removed, runs under 40% of the middle result are left out and counted, and every score has a confidence level. A chip with fewer than five runs keeps its score: it shows the run count, says low confidence and gets no rank. Ranks need five runs on Blender 4.5.0.
 - **Laptop wording.** Scores are labelled as chip averages. Two laptops with one chip show the same score, their own power limits, and a note that nobody tested those exact machines.
 - **Comparison page.** Up to four systems, searchable pickers, "Only show what is different", best values marked only when every value is known, score bars, what the extra money buys, share link and download.
 - **Guide.** The ₹1 lakh PC guide now matches the builder, and a test keeps them matched.
@@ -58,7 +58,9 @@ Written 24 December 2026 for the branch `performance-lab`. Nothing on this branc
 
 - No complete PC with confirmed prices costs less than about ₹53,300. Budgets below that say so and show the nearest build.
 - The RTX 5090 was out of stock, so the most expensive builds stop at the RTX 5080.
-- 64 laptops lost a processor score because their chip had fewer than five runs on any one Blender version. The MacBook Neo has no graphics score for the same reason: four runs exist, over two versions.
+- 1,043 laptops have a processor score, up from 934 on the live site. 488 chips have fewer than five runs, so their scores are rough guides. They never decide which parts the builder picks.
+- The ASUS Zenbook A14 with the Snapdragon X2E-88-100 has no score. Its runs were in Blender's data on 23 December and not on 24 December.
+- Blender's site asks automated tools not to use the search address these runs were read from. The data itself is free to reuse (CC0). The next refresh should use the download file Blender publishes for this.
 - 138 parts have no price today and stay out of recommendations.
 - 26 laptop records have a model number or processor that needs review. They cannot be recommended.
 - Motherboard power delivery is judged from the board's class. There is no measured test behind it, so demanding processors get "Requires verification".

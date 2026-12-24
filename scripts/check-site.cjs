@@ -141,8 +141,8 @@ const unpriced=context.LAPTOPS.find(L=>context.laptopBuyPrice(L)===null&&/^[A-Z0
 // Benchmarks: every score on the site must equal the saved summary for that exact chip.
 const benchFile=fs.readdirSync(path.join(root,'data')).filter(f=>/^benchmarks-/.test(f)).sort().at(-1),raw=JSON.parse(fs.readFileSync(path.join(root,'data',benchFile),'utf8')),open=context.BENCHMARKS.open;
 const {cpuKey,cpuPlace,gpuKey,cardKey}=require('./chip-names.cjs');
-for(const [list,on,place,least] of [['laptopProcessors',open.cpu,'L',250],['desktopProcessors',open.cpu,'D',200],['laptopGraphics',open.gpu,'L',35],['integratedGraphics',open.gpu,'I',40],['desktopGraphics',open.card,'D',50]]){assert(raw[list].length>=least,list);
-  for(const [name,mid,tests,lo,hi,ver,low] of raw[list]){assert.equal(JSON.stringify(on[name]),JSON.stringify([mid,tests,lo,hi,ver,place,low]),name);assert(tests>=5&&lo<=mid&&mid<=hi,name+' range');assert(open.versions[ver],name+' names its test version');}}
+for(const [list,on,place,least] of [['laptopProcessors',open.cpu,'L',540],['desktopProcessors',open.cpu,'D',400],['laptopGraphics',open.gpu,'L',65],['integratedGraphics',open.gpu,'I',40],['desktopGraphics',open.card,'D',50]]){assert(raw[list].length>=least,list);
+  for(const [name,mid,tests,lo,hi,ver,low] of raw[list]){assert.equal(JSON.stringify(on[name]),JSON.stringify([mid,tests,lo,hi,ver,place,low]),name);assert(tests>=1&&lo<=mid&&mid<=hi,name+' range');assert(open.versions[ver],name+' names its test version');}}
 assert.equal(Object.keys(open.cpu).length,raw.laptopProcessors.length+raw.desktopProcessors.length);
 assert.equal(open.versions[0],'4.5.0');assert(open.versions.every(v=>/^\d+\.\d+\.\d+$/.test(v)),'one exact Blender version per score, never a range');
 assert.equal(cardKey('NVIDIA GeForce RTX 5060 Laptop GPU'),null,'a laptop chip is not a desktop card');
@@ -155,7 +155,7 @@ for(const L of context.LAPTOPS){const [g,c]=open.laptops[L.id]||[];
   if(g&&/^RTX/.test(g))assert.equal(g.replace(/ \dGB$/,''),L.gpu.match(/RTX \d{4}(?: Ti)?/)[0],L.id+' has the score of another graphics chip');
   if(c){assert.equal(open.cpu[c][5],'L');const model=c.split(/[ -]/).filter(x=>/\d{2}|^[MA]\d+$/.test(x))[0];if(!/^X1$|^X1E?P?$/.test(model)&&!/Snapdragon/.test(c))assert(L.cpu.replace(/[^a-z0-9]/gi,'').toUpperCase().includes(model.replace(/G\d$/,'G').toUpperCase()),L.id+' has the score of another processor');}}
 for(const [kind,metric] of [['gpu','render'],['cpu','render'],['desk','render'],['dgpu','render'],['igpu','render'],['desk','game'],['dgpu','game']]){const rows=context.benchRows(kind,metric),ranked=rows.filter(r=>r.rank);assert(rows.length>30,kind);
-  assert(ranked.every((r,i)=>r.rank===i+1&&r.ver===0&&(!i||ranked[i-1].score>=r.score)),kind+' ranks');assert(rows.filter(r=>r.ver).every(r=>r.rank===null),'a score from another test version is never ranked');
+  assert(ranked.every((r,i)=>r.rank===i+1&&r.ver===0&&(!i||ranked[i-1].score>=r.score)),kind+' ranks');assert(rows.filter(r=>r.ver||metric==='render'&&r.tests<5).every(r=>r.rank===null),'a score from another test version, or from a few runs, is never ranked');assert(metric==='game'||rows.filter(r=>r.tests<5).every(r=>/run/.test(context.benchSpan(r))&&/Only \d run/.test(context.benchDetails(r))),'a score from a few runs says so');
   for(const r of rows){assert(['High','Medium','Low'].includes(context.benchTrust(r)[0]));if(r.tests<15&&metric==='render')assert.equal(context.benchTrust(r)[0],'Low',r.name);
     for(const x of r.items)assert.equal(x.price,x.id?context.laptopBuyPrice(context.LAPTOPS.find(L=>L.id===x.id)):context.CAT[kind==='desk'?'cpu':'gpu'].find(c=>c.id===x.part).price);}
   assert(context.benchFilter(rows,'',75000).every(r=>r.from<=75000));assert(context.benchFilter(rows,'','all','AMD').every(r=>/Ryzen|Radeon|Athlon/.test(r.name)));}
@@ -186,8 +186,7 @@ const atApple=L=>L.offers.find(o=>o.retailer==='Apple Store Online').p,size=t=>p
 for(const a of macs)for(const b of macs)if(a!==b&&a.modelName.split(' / ')[0]===b.modelName.split(' / ')[0]&&a.ramGB<=b.ramGB&&size(a.ssd)<=size(b.ssd))assert(atApple(a)<atApple(b),a.id+' against '+b.id);
 for(const [name,price] of [['MacBook Neo 13-inch — A18 Pro / 8GB / 256GB',79900],['MacBook Air 13-inch — M5 (10-core graphics) / 24GB / 1TB',209900],['MacBook Air 15-inch — M5 / 32GB / 2TB',323900],['MacBook Pro 14-inch — M6 / 16GB / 1TB',239900],['MacBook Pro 14-inch PROLED XDR — M5 Pro (15-core) / 48GB / 2TB',481900],['MacBook Pro 16-inch PROLED XDR — M5 Max (40-core graphics) / 128GB / 16TB',1749900]])assert.equal(atApple(macs.find(L=>L.modelName===name)),price,name);
 for(const chip of ['A18 Pro','M1','M1 Pro','M1 Max','M1 Ultra','M2','M2 Pro','M2 Max','M2 Ultra','M3','M3 Pro','M3 Max','M3 Ultra','M4','M4 Pro','M4 Max','M5','M5 Pro','M5 Max','M5 Ultra','M6'])assert(open.cpu['Apple '+chip],'Apple '+chip+' processor score');
-// Blender has only four A18 Pro graphics runs, over two versions, so the MacBook Neo has a processor score only.
-for(const L of macs){const [g,c]=open.laptops[L.id];assert(c&&(g||/A18/.test(L.cpu)),L.id+' needs both scores');}
+for(const L of macs){const [g,c]=open.laptops[L.id];assert(g&&c,L.id+' needs both scores');}
 // The comparison menu offers every chip when it opens, whatever the box already says, and narrows as you type.
 for(const kind of ['cpu','desk','gpu','dgpu','igpu']){const all=context.benchMenuGroups(kind,'');assert.equal(all.reduce((n,g)=>n+g.rows.length,0),context.benchPool(kind).length);assert(all.length>=4);
   for(const g of all)assert(g.rows.every((r,i)=>!i||(g.rows[i-1].ver?1:0)<(r.ver?1:0)||!g.rows[i-1].ver===!r.ver&&g.rows[i-1].score>=r.score),g.label);}
@@ -196,7 +195,7 @@ assert(context.benchMenuGroups('cpu','apple m5').flatMap(g=>g.rows).length>=4);a
 assert(!html.includes('<datalist id="bmNames"'),'the browser list hid every other chip once a name was filled in');
 console.log('PASS: '+onSale+' of '+added.length+' December laptops are on sale at their lowest price; '+macs.length+' MacBook configurations with Apple prices; the chip menu lists every chip.');
 // Geekbench: links only. Its scores may not be copied, so no Geekbench number may be on the page.
-const gb=open.geekbench,gbFile=files('geekbench-links').at(-1);assert(Object.keys(gb.cpu).length>380);
+const gb=open.geekbench,gbFile=files('geekbench-links').at(-1);assert(Object.keys(gb.cpu).length>650);
 for(const [chip,[page]] of Object.entries(gb.cpu)){assert(open.cpu[chip],chip);assert(/^(processors|macs)\/[a-z0-9-]+$/.test(page),page);
   if(page.startsWith('processors/')&&/^(Core|Ryzen|Celeron|Athlon)/.test(chip))assert(page.includes(chip.split(' ').at(-1).toLowerCase()),chip+' links to '+page);}
 for(const L of macs)assert(/^macs\/macbook-/.test(gb.laptops[L.id])&&gbFile.macs.includes(gb.laptops[L.id].slice(5)),L.id+' needs its own Geekbench page');
