@@ -1,6 +1,6 @@
 # Phase 3: what changed, what was tested, what is missing
 
-25 December 2026, branch `phase-3`. Nothing here is live. The live site is still commit `2eae9a3`.
+26 December 2026, branch `phase-3`. Nothing here is live. The live site is still commit `2eae9a3`.
 
 ## Changelog
 
@@ -29,7 +29,10 @@
 - New **Prices** page: price changes at the same store, a watch list and saved builds.
 - Charts: price against speed on the homepage, price history on laptops, and the split of the money on builds.
 - Filters fold away on phones. The guides, the 404 page and the page of facts share the new look.
-- A slot for the separate 3D work, tested with a stand-in script. The Blender project was not touched. See `3d-slot.md`.
+- The finished 3D PC is in, unchanged from the files supplied. See `3d-slot.md`.
+  - Homepage: it follows the chosen build, with six ways to look at it: drawing, assembled, glass off, transparent, exploded and airflow. Computers load it after the page. Phones load it on a tap.
+  - PC builder: a large view with the chosen parts, camera buttons, and a list where each part can be looked at alone or taken out.
+  - It shows the type and usual size of each part, not the exact model. The page says so and lists what differs. BuildKit's own fit check still decides what fits.
 
 ### Under the hood
 
@@ -47,22 +50,25 @@
 | Data, builds, prices, tests and wording (`npm test`) | All pass, including 432 builds and 1,129 laptops |
 | Phase 1 and 2 browser tests, four widths, light and dark | 184 and 354 checks, all pass |
 | New Phase 3 browser tests, phone and computer | 125 checks, all pass |
-| Accessibility checker (axe), 15 states, phone and computer, light and dark | No issues found. A checker can't replace a person using a screen reader |
+| The 3D PC in a browser: loading, every view, every part, broken files, no graphics support | 41 checks, all pass, with software graphics |
+| Accessibility checker (axe), 19 states, phone and computer, light and dark | No issues found. A checker can't replace a person using a screen reader |
 | Loading files that fail | The page says what failed and offers another try |
 
 Loading on a simulated slow phone, middle of three runs with Lighthouse:
 
 | | Phase 2 | Phase 3 |
 | --- | --- | --- |
-| Home, performance score | 60 | 96 |
+| Home, performance score | 60 | 99 |
 | Home, first content | 3.3 s | 0.9 s |
-| Home, time the page is blocked | 1.5 s | 0.2 s |
+| Home, time the page is blocked | 1.5 s | 0.1 s |
 | Laptop finder opened directly, score | 55 | 75 |
 
-The home score on a simulated computer is 100. These are simulations on one machine, not tests on real phones.
+The home score on a simulated computer is 100. These are simulations on one machine without a graphics chip, not tests on real phones, and they leave out the 3D PC, which loads later or on a tap.
 
 ## Known limitations
 
+- **The 3D PC has not been tried on a real budget phone.** Its speed was tested on computers only.
+- **3D boards exist for AM5 and LGA1700 only.** AM4 and LGA1851 builds show the closest one, and the page says so.
 - **Fortnite has no numbers.** No test was found that BuildKit may show.
 - **Game tests are few and some are old.** CS2 is from 2023, Forza Horizon 5 from 2021 and Red Dead Redemption 2 from 2019, on older laptop chips. Desktop tests cover the RTX 5060, plus the RX 7900 XT in CS2.
 - **Notebookcheck numbers are short quotes with links.** Its contact page allows quotes up to 100 words. Written permission would be safer before adding more.

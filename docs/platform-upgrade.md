@@ -55,7 +55,7 @@ See [phase-3.md](phase-3.md) for the changelog, the test results, the known limi
 
 **Phase 4.** Regular price readings and alerts, BuildKit's own game tests, a page for each laptop and part, accounts and saved builds on every device, then community builds.
 
-3D work is planned in a separate brief. Its place on the homepage is ready: see [3d-slot.md](3d-slot.md).
+The 3D PC was made separately and is now on the homepage and in the PC builder: see [3d-slot.md](3d-slot.md).
 
 ## Needs a decision or permission
 

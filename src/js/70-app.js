@@ -2312,7 +2312,7 @@ function init(){
   bkFile("parts").then(function(file){
     try{
       bkApplyParts(file);
-      resolveRestoredManual();validateRestoredDesktopBuild();byId("specFilters").innerHTML=specFilterMarkup();byId("stepupContainer").addEventListener("click",function(e){if(!e.target.closest("#specLoose"))return;SPEC_LOOSE=!SPEC_LOOSE;renderLaptops();var n=byId("specLoose");if(n)n.focus({preventScroll:true});});byId("filterToggle").addEventListener("click",function(){var o=this.getAttribute("aria-expanded")!=="true";this.setAttribute("aria-expanded",String(o));byId("filterBody").classList.toggle("open",o);});bind();bindHome();bindTabKeys();renderQuickLinks();renderHomeLive();renderHome();
+      resolveRestoredManual();validateRestoredDesktopBuild();byId("specFilters").innerHTML=specFilterMarkup();byId("stepupContainer").addEventListener("click",function(e){if(!e.target.closest("#specLoose"))return;SPEC_LOOSE=!SPEC_LOOSE;renderLaptops();var n=byId("specLoose");if(n)n.focus({preventScroll:true});});byId("filterToggle").addEventListener("click",function(){var o=this.getAttribute("aria-expanded")!=="true";this.setAttribute("aria-expanded",String(o));byId("filterBody").classList.toggle("open",o);});bind();bindHome();bindPC3D();bindTabKeys();renderQuickLinks();renderHomeLive();renderHome();
       dirty.laptop=dirty.compare=true;if(currentTab==="build"||/(?:^|[#&])b=/.test(location.hash))ensureDesktop();renderLaptops();renderQuiz();renderGuidePicks();initSearch();initDataPanel();syncBudgetRangeLabels();startAutoRefresh();
       routeFromHash();renderFreshBand();hideLoadingScreen(false);
       /* First sign of use: get the builder ready in the next quiet moment. */

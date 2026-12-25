@@ -1,40 +1,48 @@
-# The slot for the 3D PC
+# The PC in 3D
 
-The homepage shows a drawing of the PC made from the current build. The separate Blender work can take its place without any change to the page code.
+The 3D work arrives as a finished folder, `3d/`. BuildKit uses it as it is and never edits the files inside. The page code around it is in `src/js/56-pc3d.js`.
 
-## How to plug it in
+## Where it appears
 
-1. Put the finished files in a `3d/` folder at the top of the repository.
-2. Add `3d/manifest.json`:
+- **Homepage.** The to-scale drawing comes first. On a computer with a real graphics chip, the 3D PC takes its place in a quiet moment after the page has loaded. On a phone it loads when the visitor taps **See it in 3D**. The same is true for anyone who saves data, prefers less motion, or has under 4GB of memory. The visitor can go back to the drawing at any time.
+- **PC builder.** **See this PC in 3D** opens a large view with the chosen parts, five ways to look at them, camera buttons, and a list where each part can be looked at alone or taken out.
 
-   ```json
-   { "script": "buildkit3d.js", "poster": "pc-light.webp" }
-   ```
+If the files fail to load, WebGL is missing, or the graphics memory is taken away, the drawing stays or comes back.
 
-3. Run `npm run build`. The build checks that the files exist, lets the page load them, and widens the content security policy only for this folder.
-4. Run `npm test`, then look at the homepage on a phone and a computer.
+## What is loaded
+
+| File | Size sent | When |
+| --- | --- | --- |
+| `3d/buildkit3d.js` | about 180 KB | The 3D view starts |
+| `3d/core.json` | about 15 KB | The 3D view starts |
+| `3d/parts/<name>.json` | about 1 to 4 KB each | A part of that shape is in the build |
+
+Everything comes from the same site. No extra permission is needed in the content security policy.
+
+## From real parts to 3D shapes
+
+`pc3dBuild(parts)` picks the closest shape for each part and writes down, in plain words, where the 3D PC differs from the real one. The large view shows that list.
+
+| Part | Rule |
+| --- | --- |
+| Case | By board size. A Lian Li O11 uses the panoramic shape. Cases with 430mm or more of card room use the full tower |
+| Motherboard | By board size, memory slots and class. AM4 is shown as AM5, and LGA1851 as LGA1700. The page says so |
+| Graphics card | The nearest length. If no length is published, a usual length for the card's power, and the page says so |
+| Cooler | Radiator size, or the height and type of an air cooler |
+| Fans | The number that comes with the case. Makers rarely say where they sit, so the places are the usual ones |
+
+The 3D viewer has its own fit rules for its model cases. They never reach the visitor: BuildKit's own fit check uses the real sizes and is the only one that speaks.
+
+## Updating the 3D files
+
+1. Replace the contents of `3d/`, and keep `3d/manifest.json`, which names the script: `{ "script": "buildkit3d.js" }`.
+2. Run `npm run build`, then `npm test`. The test checks that every part in the catalogue leads to a shape that exists.
+3. Look at the homepage and the builder on a phone and a computer.
 
 Without the manifest, nothing about 3D is loaded or mentioned.
 
-## What the page does
+## Not done in the 3D work yet
 
-- The drawing stays until the visitor presses **See it in 3D**. Only then is the script fetched.
-- The button is hidden when the visitor prefers less motion or saves data, when the device has 2GB of memory or less, or when WebGL is missing.
-- If the script fails, the drawing stays and the button offers another try.
-
-## What the script must offer
-
-One global, `BuildKit3D`, with `mount(element, options)`. The page calls:
-
-| Call | When |
-| --- | --- |
-| `mount(element, {theme, poster, onSelect})` | The visitor presses the button |
-| `setBuild({gpu, cooler, case, ram})` | The build changes |
-| `select(part)` | A part in the list is pointed at or focused. `null` clears it |
-
-`gpu` is `none`, `small`, `medium` or `large`. `cooler` is `stock`, `tower` or `liquid`. `case` is `itx`, `matx` or `atx`. `ram` is the number of sticks.
-Parts are named `case`, `motherboard`, `cpu`, `cooler`, `ram`, `gpu`, `ssd` and `psu`.
-
-The first screen is dark graphite in both themes, so `theme` is always `dark` here. The scene needs a transparent background, or one that matches `#101719`.
-
-The page code is in `src/js/55-home.js`: `mount3D`, `rigFor3D` and `rigFocus`.
+- It has not been tried on a real budget Android phone.
+- Only AM5 and LGA1700 boards exist.
+- There are no single-part pictures and no 1200×630 picture for shared links.

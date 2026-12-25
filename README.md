@@ -16,7 +16,7 @@ npm test         # checks on data, builds, prices, tests and wording
 Edit `src/` and `data/`, never `index.html` or `assets/` by hand. Serve the folder with any static server to look at it. For one file that opens without a server: `node scripts/build-site.cjs --standalone preview.html`.
 
 - `docs/architecture.md`: how the parts fit together, saved items, and what the next features need.
-- `docs/3d-slot.md`: how the separate 3D work plugs into the homepage.
+- `docs/3d-slot.md`: how the finished 3D work in `3d/` is used on the homepage and in the PC builder.
 - `docs/platform-upgrade.md`: the plan, the changes in each phase, the assumptions and the known limits.
 
 ## Data

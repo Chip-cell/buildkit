@@ -25,12 +25,19 @@ function licensedPhotos(laptops){
   }
   return out;
 }
-/* The separate 3D work: 3d/manifest.json names its script and still pictures. See docs/3d-slot.md. */
+/* The separate 3D work: 3d/manifest.json names its script. The page fetches it, and one small file per part, only when wanted. See docs/3d-slot.md. */
 function threeSlot(){
   const f=path.join(root,'3d/manifest.json');if(!fs.existsSync(f))return null;
-  const m=JSON.parse(fs.readFileSync(f,'utf8')),ok=x=>/^[\w./-]+$/.test(x)&&!x.includes('..')&&fs.existsSync(path.join(root,'3d',x));
-  if(!ok(m.script)||m.poster&&!ok(m.poster))throw Error('3d/manifest.json names a file that is not in 3d/');
-  return {script:'3d/'+m.script,poster:m.poster?'3d/'+m.poster:null};
+  const m=JSON.parse(fs.readFileSync(f,'utf8'));
+  if(!/^[\w-]+\.js$/.test(m.script)||!fs.existsSync(path.join(root,'3d',m.script))||!fs.existsSync(path.join(root,'3d/core.json')))throw Error('3d/manifest.json names a file that is not in 3d/');
+  return {script:'3d/'+m.script+'?v='+crypto.createHash('sha256').update(read('3d/'+m.script)).digest('hex').slice(0,8)};
+}
+/* One page with everything inside carries the 3D script and its parts as plain text, so nothing runs before it is asked for. */
+function threeInside(){
+  const t=threeSlot();if(!t)return '';
+  const pack=JSON.parse(read('3d/core.json'));for(const f of list('3d/parts','.json'))pack[f.slice(0,-5)]=JSON.parse(read('3d/parts/'+f));
+  const js=read(t.script.split('?')[0]);if(/<\/script|<!--/i.test(js))throw Error('The 3D script cannot be placed inside a page');
+  return '<script>window.__BK_3D__={}</script>\n<script type="text/plain" id="bk3dSource">'+js+'</script>\n<script type="application/json" id="bk3dPack">'+safe(pack)+'</script>\n';
 }
 exports.shape=function(data){
   const b=data.benchmarks,open=b.open,own=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v[5]==='D'));
@@ -64,7 +71,7 @@ exports.standalone=function({minify=false,note=''}={}){
   let fonts=css;for(const f of fs.existsSync(path.join(root,'assets/fonts'))?list('assets/fonts','.woff2'):[])fonts=fonts.split('fonts/'+f).join('data:font/woff2;base64,'+fs.readFileSync(path.join(root,'assets/fonts',f)).toString('base64'));
   return read('src/index.html').replace('<!-- build:csp -->',()=>`<meta http-equiv="Content-Security-Policy" content="${csp("'unsafe-inline'","'none'","data:")}">`+note)
     .replace('<!-- build:theme -->',()=>'<script>\n'+theme+'</script>').replace('<!-- build:css -->',()=>'<style>\n'+(minify?mini(fonts,'css'):fonts)+'</style>')
-    .replace('<!-- build:app -->',()=>'<script id="bk-embedded-data">\nwindow.__BK_EMBEDDED__='+safe(files)+';\n</script>\n<script>\n'+(minify?mini(js,'js'):js)+'\n</script>');
+    .replace('<!-- build:app -->',()=>threeInside()+'<script id="bk-embedded-data">\nwindow.__BK_EMBEDDED__='+safe(files)+';\n</script>\n<script>\n'+(minify?mini(js,'js'):js)+'\n</script>');
 };
 exports.build=function(){
   const files=exports.shape(require('./site-data.cjs').load()),hash=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,10),out=path.join(root,'assets');
@@ -74,9 +81,9 @@ exports.build=function(){
   const map={};for(const [k,v] of Object.entries(files)){const s=JSON.stringify(v),name=`data/${k}.${hash(s)}.json`;fs.writeFileSync(path.join(out,name),s);map[k]='assets/'+name;}
   const css=mini(exports.css(),'css'),js=mini(exports.js(),'js'),cssFile=`assets/site.${hash(css)}.css`,jsFile=`assets/app.${hash(js)}.js`;
   fs.writeFileSync(path.join(root,cssFile),css);fs.writeFileSync(path.join(root,jsFile),js);
-  const three=threeSlot(); // the Blender work brings its own folder; see docs/3d-slot.md
+  const three=threeSlot();
   const boot=(mini(read('src/js/00-theme.js'),'js').trim()+'window.__BK_FILES__='+JSON.stringify(map)+';'+(three?'window.__BK_3D__='+JSON.stringify(three)+';':'')).replace(/\n/g,''),sum=crypto.createHash('sha256').update(boot).digest('base64');
-  const html=read('src/index.html').replace('<!-- build:csp -->',()=>`<meta http-equiv="Content-Security-Policy" content="${csp(`'self' 'sha256-${sum}'${three?" 'wasm-unsafe-eval' blob:":''}`,`'self'${three?' blob: data:':''}`,`'self' data:${three?' blob:':''}`)}${three?"; worker-src 'self' blob:":''}">`)
+  const html=read('src/index.html').replace('<!-- build:csp -->',()=>`<meta http-equiv="Content-Security-Policy" content="${csp(`'self' 'sha256-${sum}'`,"'self'","'self' data:")}">`)
     .replace('<!-- build:theme -->',()=>'<script>'+boot+'</script>')
     .replace('<!-- build:css -->',()=>`<link rel="stylesheet" href="${cssFile}">\n  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="preload" href="${map.parts}" as="fetch" type="application/json" crossorigin>`)
     .replace('<!-- build:app -->',()=>`<script src="${jsFile}" defer></script>`).replace(/<!--(?!\[if)[\s\S]*?-->\n?/g,'').replace(/\n{2,}/g,'\n').replace(/^[ \t]+/gm,'');

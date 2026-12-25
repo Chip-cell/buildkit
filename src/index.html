@@ -129,11 +129,10 @@
         </div>
         <div class="hero-cta"><button class="btn" type="button" id="openFullBuild">Open this build</button><button type="button" class="hero-secondary" data-tab="laptop">Find a laptop instead</button></div>
       </div>
-      <div class="rig-view">
-        <!-- The picture. #rig3d is the slot for the separate 3D work: see docs/3d-slot.md. -->
-        <div class="rig-art" id="rigArt"><div class="rig-wait" aria-hidden="true"></div></div>
-        <div class="rig-3d" id="rig3d" hidden></div>
-        <button type="button" class="rig-3d-btn" id="rig3dBtn" hidden>See it in 3D</button>
+      <div class="rig-view" id="rigView">
+        <!-- The drawing comes first. The 3D PC takes its place when it has loaded: see docs/3d-slot.md. -->
+        <div class="rig-pic"><div class="rig-art" id="rigArt"><div class="rig-wait" aria-hidden="true"></div></div><div class="pc3d" id="rig3d"></div></div>
+        <div class="pic-bar" id="picBar" hidden><button type="button" class="see3d" id="rig3dBtn">See it in 3D</button><div class="pc-seg" id="picModes" role="group" aria-label="How to show the PC" hidden></div><p id="picNote"></p></div>
       </div>
       <div class="rig-split" id="rigSplit" role="group" aria-label="How the money is split"></div>
       <div class="rig-parts home-build-preview" id="homeBuildPreview" role="status" aria-live="polite" aria-atomic="false"></div>
@@ -207,12 +206,13 @@
               <button class="copybtn" type="button" id="shareBuildBtn">Share</button>
             </div>
             <div class="side-note"><b>How BuildKit picks:</b> it compares every set of parts that works together and has a confirmed store price, then keeps the one that scores best for your goal. Speed comes from published game tests and Blender's measured results. <a href="#benchmarks" data-tab-go="benchmarks">See the scores</a></div>
-          <div class="stage rig-side" id="buildRig"></div>
+          <div class="stage rig-side"><div id="buildRig"></div><button type="button" class="see3d" data-open3d hidden>See this PC in 3D</button></div>
           </aside>
           <div class="config-main">
             <div class="goals" id="goals" role="group" aria-label="Choose a goal"></div>
             <p class="fineprint" id="goalsNote" aria-live="polite"></p>
             <div class="summary" id="summary" role="status" aria-live="polite"></div>
+            <button type="button" class="see3d see3d-inline" data-open3d hidden>See this PC in 3D</button>
             <div class="budget-note" id="budgetNote"></div>
             <div class="repair-note" id="repairNote" role="status" aria-live="polite" hidden></div>
             <div id="slots"></div>
@@ -783,6 +783,13 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- BUG 3: modal sits outside the main region so inerting main cannot disable it -->
+<dialog class="stage pc-view" id="pcView" aria-labelledby="pcTitle">
+  <div class="pc-head"><h2 id="pcTitle">Your PC in 3D</h2><button type="button" id="pcClose">Close</button></div>
+  <div class="pc-stage" id="pcStage"><div class="pc-wait" id="pcWait"></div></div>
+  <div class="pc-controls" id="pcControls" hidden><div class="pc-seg" id="pcModes" role="group" aria-label="How to show the PC"></div><div class="pc-seg pc-cams" id="pcViews" role="group" aria-label="Camera"></div><p id="pcSay" role="status"></p></div>
+  <div class="pc-side"><p class="pc-fit"><span id="pcFit"></span> <button type="button" id="pcCheck">See the fit check</button></p><ul class="pc-parts" id="pcParts"></ul>
+    <details class="pc-diff" id="pcDiff"><summary>Where the 3D PC differs from the real one</summary><ul id="pcNotes"></ul></details></div>
+</dialog>
 <div class="modal-overlay" id="laptopModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="modal-close" type="button" id="modalCloseBtn">Close</button><div id="modalContent"></div></div></div>
 
 

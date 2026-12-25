@@ -1,9 +1,11 @@
 /* ---------- Homepage ----------
    The first screen is a working builder: move the budget and the PC, the parts and the split of the money change with it. */
 var RIG_PARTS=[["gpu","Graphics card"],["cpu","Processor"],["mobo","Motherboard"],["ram","Memory"],["ssd","Storage"],["psu","Power supply"],["cool","Cooler"],["kase","Case"]];
+/* Some liquid coolers carry their radiator size only in their name. */
+function radiatorOf(c){return c.radiatorSize||c.aioRad||(/liquid|\baio\b/i.test(c.n)?+(/\b(120|240|280|360|420)(mm)?\b/.exec(c.n)||[])[1]||null:null);}
 function partSizeNote(k,it,s){
   if(k==="gpu")return it.includedWithCpu?"Inside the processor":Number.isFinite(it.lengthMm)?it.lengthMm+"mm long. The case fits up to "+s.kase.gpuClearanceMm+"mm.":"Length not published for this listing. The case fits up to "+s.kase.gpuClearanceMm+"mm.";
-  if(k==="cool")return Number.isFinite(it.coolH)?it.coolH+"mm tall. The case fits up to "+s.kase.maxCoolerHeightMm+"mm.":it.aioRad?"Liquid cooler with a "+it.aioRad+"mm radiator.":"Height not published.";
+  if(k==="cool")return Number.isFinite(it.coolH)?it.coolH+"mm tall. The case fits up to "+s.kase.maxCoolerHeightMm+"mm.":radiatorOf(it)?"Liquid cooler with a "+radiatorOf(it)+"mm radiator.":"Height not published.";
   if(k==="mobo")return it.ff+", "+it.socket+", "+it.ddr+".";
   if(k==="ram")return it.gb+"GB "+it.ddr+(ramSticksCount(it)?", "+ramSticksCount(it)+(ramSticksCount(it)===1?" stick":" sticks"):"")+".";
   if(k==="psu")return it.w+"W.";if(k==="cpu")return it.cores+" cores, "+it.threads+" threads.";if(k==="ssd")return driveSize(it)+", PCIe "+it.gen+".0.";
@@ -17,7 +19,7 @@ function rigDrawing(s){
   part("kase",box(x0,y0,W,H,16,"rig-shell")+box(x0+9,y0+9,W-18,H-18,9,"rig-inner")+fans+"<path class='rig-shroud' d='M"+(x0+9).toFixed(1)+" "+(y0+H-104)+"H"+(x0+W-9).toFixed(1)+"'/>");
   part("mobo",box(bx,by,ff[0],ff[1],5,"rig-board")+box(bx+3,by+14,26,96,4,"rig-io")+box(bx+40,by+12,104,18,4,"rig-vrm")+box(bx+46,by+ff[1]-34,54,22,3,"rig-vrm"));
   part("cpu",box(cx-20,cy-20,40,40,3,"rig-die"));
-  part("cool",s.cool.aioRad?box(x0+34,y0+13,Math.min(W-80,s.cool.aioRad+34),24,4,"rig-rad")+"<path class='rig-tube' d='M"+(cx+20)+" "+(cy-8)+"C"+(cx+90)+" "+(cy-30)+" "+(cx+70)+" "+(y0+58)+" "+(cx+66)+" "+(y0+38)+"M"+(cx+20)+" "+(cy+8)+"C"+(cx+112)+" "+(cy-14)+" "+(cx+94)+" "+(y0+60)+" "+(cx+90)+" "+(y0+38)+"'/><circle cx='"+cx+"' cy='"+cy+"' r='31' class='rig-pump'/><circle cx='"+cx+"' cy='"+cy+"' r='21' class='rig-ring'/>":fan(cx,cy,s.cool.cls>0||s.cool.coolH>100?52:42));
+  part("cool",radiatorOf(s.cool)?box(x0+34,y0+13,Math.min(W-80,radiatorOf(s.cool)+34),24,4,"rig-rad")+"<path class='rig-tube' d='M"+(cx+20)+" "+(cy-8)+"C"+(cx+90)+" "+(cy-30)+" "+(cx+70)+" "+(y0+58)+" "+(cx+66)+" "+(y0+38)+"M"+(cx+20)+" "+(cy+8)+"C"+(cx+112)+" "+(cy-14)+" "+(cx+94)+" "+(y0+60)+" "+(cx+90)+" "+(y0+38)+"'/><circle cx='"+cx+"' cy='"+cy+"' r='31' class='rig-pump'/><circle cx='"+cx+"' cy='"+cy+"' r='21' class='rig-ring'/>":fan(cx,cy,s.cool.cls>0||s.cool.coolH>100?52:42));
   var ram="";for(var r=0;r<n;r++)ram+=box(bx+166+r*13,by+18,8,Math.min(133,ff[1]-60),2,"rig-stick");part("ram",ram);
   part("ssd",box(bx+58,by+158,80,22,2,"rig-m2"));
   if(!own){var gy=Math.min(by+ff[1]-slots-6,by+188);part("gpu",box(x0+13,gy,len,slots,6,known?"rig-card":"rig-card rig-guess")+box(x0+13,gy,5,slots+10,1,"rig-bracket")+(len>200?fan(x0+13+len*0.27,gy+slots/2,Math.min(slots/2-4,24))+fan(x0+13+len*0.62,gy+slots/2,Math.min(slots/2-4,24)):fan(x0+13+len*0.45,gy+slots/2,Math.min(slots/2-4,24)))+"<path class='rig-rule' d='M"+(x0+13)+" "+(gy+slots+22).toFixed(1)+"H"+(x0+13+clr-6).toFixed(1)+"m0-5v10M"+(x0+13)+" "+(gy+slots+17).toFixed(1)+"v10'/><text class='rig-note' x='"+(x0+13+clr-10)+"' y='"+(gy+slots+38).toFixed(1)+"' text-anchor='end'>"+(known?len+"mm card, ":"card length not published, ")+clr+"mm of room</text>");}
@@ -43,25 +45,8 @@ function renderHomeLive(){
   if(window.bkHomeBuild)window.bkHomeBuild();mount3D(it);
   persist();
 }
-function rigFocus(k){byId("tab-home").querySelectorAll("[data-rig]").forEach(function(e){e.classList.toggle("on",e.dataset.rig===k);});byId("rigArt").classList.toggle("has-on",Boolean(k));if(BK3D)try{BK3D.select(k?{kase:"case",mobo:"motherboard",cool:"cooler"}[k]||k:null);}catch(ignore){}}
-/* ---------- The slot for the 3D PC ----------
-   The Blender work arrives as its own 3d/ folder with a manifest. Until then the drawing above is the picture, and it stays
-   if anything fails. Nothing 3D is fetched before the visitor asks for it. See docs/3d-slot.md. */
-var BK3D=null,bk3dWait=null;
-function rigFor3D(it){return {gpu:it.gpu.includedWithCpu?"none":(it.gpu.lengthMm||(it.gpu.tdp>=280?320:250))>=300?"large":(it.gpu.lengthMm||(it.gpu.tdp<160?220:260))<235?"small":"medium",cooler:it.cool.aioRad?"liquid":it.cool.cls>0||it.cool.coolH>100?"tower":"stock",case:/ITX/.test(it.kase.ff)?"itx":/mATX/i.test(it.kase.ff)?"matx":"atx",ram:ramSticksCount(it.ram)||2};}
-function mount3D(it){
-  var cfg=window.__BK_3D__,btn=byId("rig3dBtn");if(!cfg||!btn)return;
-  var small=navigator.deviceMemory&&navigator.deviceMemory<=2,saver=navigator.connection&&navigator.connection.saveData;btn.hidden=Boolean(small||saver||loadingPrefersReducedMotion()||!window.WebGLRenderingContext);
-  if(BK3D){BK3D.setBuild(rigFor3D(it));return;}
-  if(btn.dataset.on)return;btn.dataset.on="1";
-  btn.addEventListener("click",function(){
-    if(bk3dWait)return;btn.textContent="Loading 3D";
-    bk3dWait=new Promise(function(ok,no){var s=document.createElement("script");s.src=cfg.script;s.onload=ok;s.onerror=no;document.head.appendChild(s);}).then(function(){
-      var host=byId("rig3d");host.hidden=false;BK3D=window.BuildKit3D.mount(host,{theme:"dark",poster:cfg.poster||null,onSelect:function(p){rigFocus({case:"kase",motherboard:"mobo",cooler:"cool"}[p]||p);}});
-      BK3D.setBuild(rigFor3D(homeParts(optimizeDesktop(homeBudget,homeUc,homeRes,{},{},{},CAT,0,false))));byId("rigArt").hidden=true;btn.hidden=true;
-    }).catch(function(){bk3dWait=null;byId("rig3d").hidden=true;byId("rigArt").hidden=false;btn.textContent="3D didn't load. Try again";});
-  });
-}
+/* `from3D` stops a tap in the 3D view from being sent straight back to it. */
+function rigFocus(k,from3D){byId("tab-home").querySelectorAll("[data-rig]").forEach(function(e){e.classList.toggle("on",e.dataset.rig===k);});byId("rigArt").classList.toggle("has-on",Boolean(k));if(PIC.v&&!from3D)PIC.v.select(PC3D_TO[k]||k||null,true);}
 /* ---------- The rest of the homepage ----------
    Sections below the first screen are drawn when the visitor gets near them. */
 var nearWaits={};

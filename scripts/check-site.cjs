@@ -6,7 +6,7 @@ function element(value=''){return {value,textContent:'',innerHTML:'',hidden:fals
 const context={console,URL,Date,setTimeout,clearTimeout,document:{addEventListener(){},querySelectorAll(){return [];},getElementById(id){return nodes[id]||null;}},location:{search:'',hash:''},navigator:{},localStorage:{getItem(){return null;}},performance:{now(){return 0;}}};
 context.window=context;context.addEventListener=()=>{};vm.createContext(context);
 let scripts=0;
-for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)){vm.runInContext(m[1],context,{filename:'inline-'+(++scripts)});}
+for(const m of html.matchAll(/<script(?! type=)\b[^>]*>([\s\S]*?)<\/script\s*>/gi)){vm.runInContext(m[1],context,{filename:'inline-'+(++scripts)});}
 context.deskDone=true;
 vm.runInContext('bkApplyParts(window.__BK_EMBEDDED__.parts);bkApplyLaptops(window.__BK_EMBEDDED__.laptops,window.__BK_EMBEDDED__.scores);bkApplyDetails(window.__BK_EMBEDDED__.details);var __check=validateBuildKitData(CAT,LAPTOPS,PRICES);',context);
 assert.equal(context.__check.errors.length,0,'data errors: '+JSON.stringify(context.__check.errors.slice(0,3)));
@@ -388,3 +388,17 @@ for(const kind of ['gpu','cpu','igpu'])for(const r of context.benchRows(kind,'re
 assert(context.benchFilter(context.benchRows('dgpu','game'),'','all','any','any','16','200').every(r=>r.vram.some(v=>v>=16)&&r.watts<=200));
 for(const L of context.LAPTOPS.filter(L=>context.laptopBench(L).gpu?.kind==='gpu').slice(0,60))for(const x of context.LAPTOPS.filter(x=>context.laptopCloseTo(x,L)))assert(context.laptopBench(x).gpu?.kind==='gpu'&&x.ramGB>=(L.ramGB||0),x.id+' is not a real alternative to '+L.id);
 console.log('PASS: every laptop says what is not known about its speed; laptop value rankings use confirmed prices; cheaper alternatives do the same work.');
+// The 3D PC: every part in the catalogue leads to a shape the 3D folder really has, and nothing in it reaches outside the site.
+if(fs.existsSync(path.join(root,'3d/manifest.json'))){
+  const src=fs.readFileSync(path.join(root,'3d/buildkit3d.js'),'utf8'),box={console,performance,setTimeout,clearTimeout,TextDecoder,TextEncoder,navigator:{userAgent:''}};box.self=box.window=box;vm.createContext(box);vm.runInContext(src,box);
+  for(const bad of ['eval(','new Function','XMLHttpRequest','WebSocket','localStorage','importScripts','WebAssembly'])assert(!src.includes(bad),'3D script uses '+bad);
+  const have=new Set([...Object.keys(JSON.parse(fs.readFileSync(path.join(root,'3d/core.json'),'utf8'))),...fs.readdirSync(path.join(root,'3d/parts')).map(f=>f.replace('.json',''))]);
+  context.window.BuildKit3D=box.BuildKit3D;let seen=0,moved={};const base=vm.runInContext('homeParts(optimizeDesktop(100000,"aaa",1080,{},{},{},CAT,0,false))',context);
+  const tryOne=it=>{const want=context.pc3dBuild(it),r=box.BuildKit3D.resolve(want.build);for(const x of box.BuildKit3D.place(r.build).items)assert(have.has(x.part),'3D file missing: '+x.part);
+    for(const k of Object.keys(want.build)){assert(want.build[k]!==undefined&&!Number.isNaN(want.build[k]),'3D '+k);if(String(r.build[k])!==String(want.build[k]))moved[k]=(moved[k]||0)+1;}seen++;return want;};
+  for(const [k,list] of Object.entries(context.CAT))for(const c of list)tryOne({...base,[k]:c});
+  for(const b of [30000,50000,75000,100000,150000,200000,300000,500000,1000000])for(const u of ['esports','aaa','creator']){context.__a=[b,u];const it=vm.runInContext('(function(){var s=optimizeDesktop(__a[0],__a[1],1440,{},{},{},CAT,0,false);return s&&homeParts(s);})()',context);if(it)tryOne(it);}
+  for(const [k,x] of Object.entries({am4:['mobo',m=>m.socket==='AM4'],lga1851:['mobo',m=>m.socket==='LGA1851'],card:['gpu',g=>!g.includedWithCpu&&!Number.isFinite(g.lengthMm||g.len)]})){const c=context.CAT[x[0]].find(x[1]);if(c)assert(tryOne({...base,[x[0]]:c}).notes.length>=2,'The 3D view must say that it differs: '+k);}
+  for(const n in context.PC3D_CARD)assert.equal(Math.round(box.BuildKit3D.PARTS['gpu_'+n].L),context.PC3D_CARD[n],'3D card length '+n);
+  console.log('PASS: '+seen+' PCs map to 3D shapes that exist'+(Object.keys(moved).length?' ('+Object.entries(moved).map(([k,v])=>k+' adjusted '+v+' times').join(', ')+')':'')+'.');
+}
