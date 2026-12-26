@@ -35,7 +35,7 @@ function pc3dBuild(it){
   b.psu=/SFX-?L/i.test(it.psu.n)?"sfxl":/SFX/i.test(it.psu.n)?"sfx":"atx";b.psuMod=/full/i.test(it.psu.modular||"")?"full":/semi/i.test(it.psu.modular||"")?"semi":"non";
   b.m2=it.ssd.interface==="SATA"?0:1;b.ssd25=it.ssd.interface==="SATA"?1:0;b.m2hs=false;b.hdd35=0;
   const f=fanLayout(it,b);
-  notes.push(f.included+" case fans included. "+fanLine(f)+". Mounts are approximate.");
+  notes.push(...(f.warnings||[]));notes.push(f.included+" case fans included. "+fanLine(f)+". Mounts are approximate.");
   return {build:{...f.b,case:b.case,gpu:b.gpu,cooler:b.cooler},notes,fans:f};
 }
 var PC3D_LOAD=null;
@@ -61,10 +61,14 @@ function pc3dEnd(v){v.ended=true;v.destroy();}
 function pc3dOpen(host,it,options,gone){
   return pc3dLoad().then(function(){
     if(!pc3dGL(false))throw new Error("no WebGL");
-    var pack=byId("bk3dPack"),o={base:"3d/",theme:"light",force:true,now:true,build:pc3dBuild(it).build},v;
+    var pack=byId("bk3dPack"),o={quality:window.matchMedia("(max-width:780px), (prefers-reduced-motion:reduce)").matches||navigator.hardwareConcurrency<=4?"phone":undefined,base:"3d/",theme:"light",force:true,now:true,build:pc3dBuild(it).build},v;
     if(pack)o.pack=window.__BK_3D_PACK__=window.__BK_3D_PACK__||JSON.parse(pack.textContent);
     Object.keys(options).forEach(function(k){o[k]=options[k];});
     v=window.BuildKit3D.mount(host,o);
+    if(window.IntersectionObserver&&v.pause&&v.resume){
+      const visibility=new IntersectionObserver(entries=>{if(!v.ended){if(entries[0].isIntersecting)v.resume();else v.pause();}});
+      visibility.observe(host);const destroy=v.destroy.bind(v);v.destroy=()=>{visibility.disconnect();destroy()};
+    }
     return v.ready.then(function(ok){
       if(!ok){pc3dEnd(v);throw new Error("3D did not start");}
       v.cv.addEventListener("webglcontextlost",function(){if(v.ended)return;pc3dEnd(v);gone();});
@@ -159,7 +163,7 @@ function openPC3D(){
   if(PIC.v&&window.matchMedia("(pointer:coarse)").matches){pc3dEnd(PIC.v);PIC.v=null;picPaint();}
   var n=compatCount(compatChecks(s,CAT,Boolean(byId("wifiReq")&&byId("wifiReq").checked)));
   byId("pcFit").textContent=n.fail?n.fail+(n.fail===1?" thing does":" things do")+" not fit in this build.":n.verify?"Nothing clashes. "+n.verify+(n.verify===1?" detail":" details")+" to check before you buy.":"Every part is confirmed to fit.";
-  byId("pcModes").innerHTML=pc3dButtons(PC3D_MODES,"pc-mode");byId("pcViews").innerHTML=pc3dButtons(PC3D_VIEWS,"pc-cam").replace(/ aria-pressed='false'/g,"")+"<button type='button' data-pc-zoom='.8' aria-label='Zoom in'>+</button><button type='button' data-pc-zoom='1.25' aria-label='Zoom out'>−</button>";
+  byId("pcModes").innerHTML=pc3dButtons(PC3D_MODES,"pc-mode")+"<button type='button' id='pcZoomMode' aria-pressed='false'>Zoom</button>";byId("pcViews").innerHTML=pc3dButtons(PC3D_VIEWS,"pc-cam").replace(/ aria-pressed='false'/g,"")+"<button type='button' data-pc-zoom='.8' aria-label='Zoom in'>+</button><button type='button' data-pc-zoom='1.25' aria-label='Zoom out'>−</button><button type='button' data-pc-cam='hero'>Reset</button>";
   bigMode("assembled");byId("pcNotes").innerHTML=pc3dBuild(BIG.it).notes.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
   byId("pcDiff").open=window.matchMedia("(min-width:941px)").matches;byId("pcWait").innerHTML="<p>Loading 3D</p>";byId("pcWait").hidden=false;byId("pcControls").hidden=true;
   var host=document.createElement("div");host.className="pc3d";byId("pcStage").querySelectorAll(".pc3d").forEach(function(x){x.remove();});byId("pcStage").appendChild(host);
@@ -171,7 +175,7 @@ function openPC3D(){
   }).catch(bad);
 }
 function closePC3D(){
-  var d=byId("pcView");BIG.run++;if(BIG.v){pc3dEnd(BIG.v);BIG.v=null;}byId("pcStage").querySelectorAll(".pc3d").forEach(function(x){x.remove();});
+  var d=byId("pcView");d.classList.remove("immersive");BIG.run++;if(BIG.v){pc3dEnd(BIG.v);BIG.v=null;}byId("pcStage").querySelectorAll(".pc3d").forEach(function(x){x.remove();});
   document.body.style.overflow="";if(d.open){if(d.close)d.close();else d.removeAttribute("open");}
 }
 function bindPC3D(){
@@ -184,6 +188,11 @@ function bindPC3D(){
     else if(b.id==="pcCheck"){closePC3D();document.querySelector(".compat").scrollIntoView({behavior:loadingPrefersReducedMotion()?"auto":"smooth"});}
     else if(b.dataset.pcPart)bigPick(BIG.sel===b.dataset.pcPart?null:b.dataset.pcPart);
     else if(!v)return;
+    else if(b.id==="pcZoomMode"){
+      let active=d.classList.toggle("immersive");
+      b.textContent=active?"Exit zoom":"Zoom";b.setAttribute("aria-pressed",String(active));
+      d.scrollTop=0;requestAnimationFrame(()=>v.resize());
+    }
     else if(b.dataset.pcMode)bigMode(b.dataset.pcMode);
     else if(b.dataset.pcCam)v.view(b.dataset.pcCam);
     else if(b.dataset.pcZoom)v.zoom(+b.dataset.pcZoom);

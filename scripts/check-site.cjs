@@ -87,7 +87,7 @@ context.optimizeDesktop=optimize;
 // The homepage PC: the parts and the split come from the same build, and the total is the builder's total.
 for(const b of [30000,50000,75000,100000,150000,250000,500000,1000000])for(const u of ['esports','aaa','creator']){
   context.homeBudget=b;context.homeUc=u;context.homeRes=b>200000?2160:1080;context.renderHomeLive();const s=optimize(b,u,context.homeRes,{},{},{},context.CAT,0,false),h=nodes.homeBuildPreview.innerHTML;if(!s)continue;
-  const it=context.homeParts(s),total=context.buildCost(s,{},context.CAT,0);assert(h.includes(context.fmt(total))&&(total<=b||s.__noFit===true&&/No complete PC fits/.test(h)),'home total at '+b);for(const k of Object.keys(it))assert(h.includes(context.esc(it[k].n)),k+' is listed at '+b);
+  const it=context.homeParts(s),total=context.buildCost(s,{},context.CAT,0);if(total>b){assert(s.__noFit===true&&h.includes('No complete build')&&!nodes.rigSplit.innerHTML);continue;}assert(h.includes(context.fmt(total)),'home total at '+b);for(const k of Object.keys(it).filter(k=>k!=="fanContext"))assert(h.includes(context.esc(it[k].n)),k+' is listed at '+b);
   const shares=[...nodes.rigSplit.innerHTML.matchAll(/flex-grow:([\d.]+)/g)].reduce((n,m)=>n+Number(m[1]),0);assert(Math.abs(shares-100)<0.5,'split adds up to '+shares);
   assert(!/NaN|undefined|Infinity/.test(h),'homepage PC at '+b+' '+u);if(!it.gpu.includedWithCpu)assert(Number.isFinite(it.gpu.lengthMm)?h.includes(it.gpu.lengthMm+'mm long'):/Length not published/.test(h),'the card says its length, or that there is none');
 }
@@ -145,7 +145,7 @@ assert.equal(neo.length,2,'one record per MacBook Neo storage size');
 for(const L of neo){assert.equal(L.batteryWh,36.5);assert.equal(L.weight,1.23);assert.equal(L.brightness,500);assert.equal(L.res,'2408 × 1506');assert(L.ports.includes('480Mbps'));assert.equal(L.fieldEvidence.batteryWh.sourceUrl,'https://www.apple.com/in/macbook-neo/specs/');}
 const neoCompare=context.buildCompareTable(neo.slice(0,2).map(L=>L.id),context.LAPTOPS,context.CAT,{},100000,1080,'aaa');
 assert(!/BEST GAMING|BEST VALUE|Strongest creator|BEST FOR YOUR/.test(neoCompare));assert(!cellsOf(neoCompare,'Graphics score\\*').includes('Fastest'),'one chip cannot beat itself');
-assert(neoCompare.includes("scope='row'"));assert(neoCompare.includes('36.5Wh'));assert(neoCompare.includes('Multi-core score')&&neoCompare.includes('Single-core score'));assert(!neoCompare.includes('verdict'));
+assert(neoCompare.includes("scope='row'"));assert(neoCompare.includes('36.5Wh'));assert(neoCompare.includes('Blender CPU rendering')&&neoCompare.includes('Single-core score'));assert(!neoCompare.includes('verdict'));
 assert.equal(context.laptopUpgradeability({storageSlots:2}).parts[0],'at least two storage slots; free slot not confirmed');
 assert(context.sourceBox(neo[0]).includes('Field checks'));
 console.log('PASS: legacy-score safeguards, Neo hardware corrections, source provenance and comparison wording.');
@@ -246,7 +246,13 @@ assert(!context.geekbenchPage('Core i5-13420H').direct&&context.geekbenchPage('C
 console.log('PASS: '+Object.keys(gb.cpu).length+' processors and '+macs.length+' MacBooks link to their own Geekbench page; no Geekbench score is copied.');
 // Processor comparisons name both scores. Graphics comparisons have neither.
 const pair=context.benchVersus([context.benchFind('Core 5 210H','cpu'),context.benchFind('Apple M5 Pro','cpu')]);
-assert(pair.indexOf('Multi-core score')<pair.indexOf('Single-core score')&&(pair.match(/browser\.geekbench\.com/g)||[]).length===2);
+assert(pair.includes("Blender CPU rendering")&&!pair.includes("Single-core score"));
+for(const mode of ["single","multi"]){
+ const choices=context.benchRows("desk",mode);
+ assert(choices.length>10&&choices.every(r=>r.score===null&&r.rank===null&&r.value===null));
+ const result=context.benchVersus(choices.slice(0,4));
+ assert(!/blender|faster|%|median/i.test(result)&&result.includes("unavailable")&&result.includes("geekbench.com"));
+}
 assert(!/core score|geekbench/i.test(context.benchVersus([context.benchFind('RTX 4050 Laptop','gpu'),context.benchFind('RTX 5050 Laptop','gpu')])));
 
 // "est." rule: a price is printed bare only when it was read on the store's own product page.
@@ -404,3 +410,43 @@ if(fs.existsSync(path.join(root,'3d/manifest.json'))){
   console.log('PASS: '+seen+' PCs map to 3D shapes that exist'+(Object.keys(moved).length?' ('+Object.entries(moved).map(([k,v])=>k+' adjusted '+v+' times').join(', ')+')':'')+'.');
 }
 {const L=context.LAPTOPS.find(x=>x.pn==='M1607GA-MB029WS'),link=L&&context.buyLinksFor(L).find(x=>x.buyable);assert(L&&/M1607GA-MB029WS/.test(L.modelName)&&L.batteryWh===42&&link&&link.offer.p>0&&/lid=/.test(link.offer.url||link.offer.sourceUrl||link.url||''),'The Vivobook 16 M1607GA-MB029WS has its model number, facts and exact listing');}
+// Phase 4 invariants on the delivered catalogue, running the same 3D solver.
+if(context.BuildKit3D){
+  const stats=vm.runInContext(`(()=>{
+   const ok=(x,label)=>{if(!x)throw new Error(label)};
+   const s=optimizeDesktop(150000,"aaa",1080,{},{},{},CAT,0,false);
+   const it=homeParts(s);let checks=0,bills=0,excluded=0;
+   for(const kase of CAT.kase)for(const cool of CAT.cool){
+     ok(CASE_MAP[kase.id.slice(5)],kase.id);
+     for(const profile of ["silent","balanced","performance"]){
+       const cfg={...it,kase,cool,fanContext:{zone:"build",base:98500,limit:100000}};
+       fanPrefs.build=safeFans({profile,cap:9000});
+       const f=pc3dBuild(cfg).fans;
+       ok(f.cost<=1500&&f.cost<=2000&&f.cost>=0,"fan cap");
+       ok(f.cost===partsBill(f.item,f.qty,false).cost,"included fans billed");
+       ok(f.rads.every(r=>!f.sides.includes(r.side)&&!parseInt(f.b[r.side])),"occupied mount");
+       const flows=BuildKit3D.place(f.b).flows;
+       ok(flows.filter(x=>!x.rad).length===f.total,"quantity mismatch "+kase.id);
+       ok(f.sides.every(k=>f.spec.mounts[k]&&(!parseInt(f.b[k])||f.allowed[k].includes(f.b[k]))),"unsupported mount");
+       ok(f.pressure==='Insufficient information',"invented pressure");
+       if(f.qty)bills++;else excluded++;checks++;
+     }
+   }
+   const c={...it,kase:CAT.kase.find(c=>c.id==="case_deepcool_ch370"),cool:CAT.cool.find(c=>!radiatorOf(c)),fanContext:{zone:"build",base:70000,limit:100000}};
+   for(const cap of [0,249,500,1999,50000])for(const hub of [false,true]){
+     fanPrefs.build=safeFans({cap,hub});let f=pc3dBuild(c).fans;
+     ok(f.cost<=Math.min(2000,cap),"ceiling");
+     if(hub&&f.qty)ok(f.cost>=1199+500,"hub omitted");
+     if(cap===0)ok(!f.qty&&!f.cost,"included only");
+   }
+   fanPrefs.build=safeFans();const a=pc3dBuild(c).fans;
+   fanPrefs.build=safeFans({layout:a.key,mounts:{front:3,gpufan:2},reverse:["front"]});
+   const b=pc3dBuild(c).fans;
+   ok(b.cost===1350&&b.qty===3&&!parseInt(b.b.gpufan)&&b.b.reverse.front,"custom mounts and pack");
+   ok(BuildKit3D.place(b.b).flows.filter(f=>f.side==='front').every(f=>f.dir<0),"reversal");
+   ok(compatChecks(s,CAT,false).some(r=>JSON.stringify(r).includes("Fan power")&&JSON.stringify(r).includes("verify")),"header verification");
+   fanPrefs.build=safeFans();
+   return {checks,bills,excluded};
+  })()`,context);
+  console.log('PASS: case × cooler × profile structural stress checks',stats,'including invalid hardware combinations. Custom caps, powered hub, 3-pack, reversal and header verification passed.');
+}

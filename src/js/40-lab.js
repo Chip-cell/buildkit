@@ -25,7 +25,7 @@ function laptopBench(L){
 function laptopBenchLine(L){
   var b=laptopBench(L),bits=[];
   if(b.gpu)bits.push("graphics "+benchScore(b.gpu.score));
-  if(b.cpu)bits.push("multi-core "+benchScore(b.cpu.score));
+  if(b.cpu)bits.push("Blender CPU "+benchScore(b.cpu.score));
   return bits.length?"<p class='card-date'><b>Chip average</b> across many computers: "+bits.join(", ")+". Not a test of this laptop.</p>":"";
 }
 function benchBrand(name){return /^RTX|^GTX|^GeForce/.test(name)?"NVIDIA":/^Ryzen|^Radeon|^Athlon/.test(name)?"AMD":/^Apple/.test(name)?"Apple":/^Snapdragon/.test(name)?"Qualcomm":"Intel";}
@@ -61,6 +61,7 @@ function benchDesign(name,kind){
 }
 /* How far a score can be trusted: how many computers, how closely they agree, and whether the chip has the main test version. */
 function benchTrust(r){
+  if(r.score===null)return ["Unavailable","No comparable observations."];
   if(r.metric!=="render")return metricTrust(r);
   var spread=(r.hi-r.lo)/r.score,main=r.ver===0,n=runCount(r);
   if(r.tests>=50&&spread<=0.25&&main)return ["High",n+" that agree closely."];
@@ -68,8 +69,9 @@ function benchTrust(r){
   return ["Low",r.tests<15?"Only "+n+".":"Only "+n+", and they vary widely."];
 }
 function benchRows(kind,metric){
-  metric=metric&&metric!=="single"&&(BM_CHOICES[kind]||[]).indexOf(metric)>=0?metric:"render";
+  metric=metric||"render";
   if(!BM_CACHE)BM_CACHE={};var slot=kind+"|"+metric;if(BM_CACHE[slot])return BM_CACHE[slot];
+  if(P4_JOBS[metric])return BM_CACHE[slot]=identityRows(kind,metric,benchData());
   var d=benchData(),out=metric==="game"?gameRows(kind):metric==="render"?renderRows(kind,d):metricRows(kind,metric);
   out.sort(function(a,b){return (a.ver?1:0)-(b.ver?1:0)||b.score-a.score||a.name.localeCompare(b.name);});
   var counts=function(r){return !r.ver&&!fewRuns(r);},ranked=out.filter(counts).length,n=0;out.byName={};out.byKey={};
@@ -125,6 +127,7 @@ function benchFilter(rows,query,limit,brand,gen,mem,watt){
   });
 }
 function benchSort(rows,sort){
+  if(rows.length&&rows.every(r=>r.score===null))return rows.slice().sort((a,b)=>a.name.localeCompare(b.name));
   var big=1e12;
   return rows.slice().sort(function(a,b){
     if(sort==="price")return (a.from===null?big:a.from)-(b.from===null?big:b.from)||b.score-a.score;
@@ -133,12 +136,7 @@ function benchSort(rows,sort){
     return (a.ver?1:0)-(b.ver?1:0)||b.score-a.score;
   });
 }
-function benchBar(r,max,only,base){
-  base=base&&base<=max?"<span class='bm-base' style='left:"+(base/max*100).toFixed(1)+"%'></span>":"";
-  if(only)return "<span class='bm-track' aria-hidden='true'><span class='bm-bar' style='width:"+(only/max*100).toFixed(1)+"%'></span>"+base+"</span>";
-  var pc=function(n){return (n/max*100).toFixed(1)+"%";};
-  return "<span class='bm-track' aria-hidden='true'><span class='bm-bar"+(r.ver||r.metric==="game"&&!r.tested?" bm-soft":"")+"' style='width:"+pc(r.score)+"'></span>"+(r.lo===r.hi?"":"<span class='bm-range' style='left:"+pc(r.lo)+";width:"+pc(Math.max(0,r.hi-r.lo))+"'></span>")+base+"</span>";
-}
+function benchBar(r,max,only,base){return p4Scale(r,max,only,base);}
 function benchStock(r){return r.from===null?(r.listed?"No price today":""):hasPrices(r.kind)?"from "+fmt(r.from):r.items.length+" laptop"+(r.items.length===1?"":"s")+" from "+estMoney(r.from,r.est);}
 function benchVersion(r){return "Blender "+(benchData().versions[r.ver]||"4.5.0");}
 function perThousand(r){return r.value>=100?Math.round(r.value):r.value.toFixed(r.value<10?2:1);}
@@ -153,27 +151,26 @@ function geekbenchLink(name,text,L){var p=geekbenchPage(name,L),t=text||(p.direc
 /* What a score means for someone buying a computer. */
 function benchMeaning(r){
   if(r.metric!=="game"&&r.metric!=="render")return metricMeaning(r);
-  if(r.metric==="game")return r.kind==="dgpu"?(r.score>=175?"Averages about 60 frames a second or more at 4K with top settings in published tests of new games.":r.score>=100?"Averages about 60 frames a second or more at 1440p with top settings in published tests of new games.":r.score>=68?"Averages about 60 frames a second or more at 1080p with top settings in published tests of new games.":"Below 60 frames a second at 1080p with top settings in new games. Turn settings down or use upscaling.")+(r.tested?"":" This card has no published test here, so treat it as a guide.")
-    :"With a very fast graphics card at 1080p, this processor reaches about "+Math.round(r.game/2.51/5)*5+"% of the fastest gaming processor's speed. With a mid-range card you will see less difference.";
+  if(r.metric==="game")return "Gaming index relative to "+BM_BASE[r.kind+"|game"]+" at 100. Use Game Check for specific titles and settings.";
   var b=benchRow(r.kind,BM_BASE[r.kind+"|render"]);
-  if(!b||b===r||b.ver!==r.ver)return isGraphics(r.kind)?"A guide to speed in 3D rendering.":"A guide to speed in video export and 3D work.";
+  if(!b||b===r||b.ver!==r.ver)return isGraphics(r.kind)?"A guide to speed in 3D rendering.":"CPU rendering throughput only.";
   return "A 3D render that takes 10 minutes on "+(/^[AEIOU]|^RTX|^RX/.test(b.name)?"an ":"a ")+b.name+" takes about "+benchMinutes(10*b.score/r.score)+" here.";
 }
 function benchDetails(r,limit){
-  var all=benchRows(r.kind,r.metric),base=benchBase(r.kind,r.metric),near=all.filter(function(x){return x!==r&&!x.ver===!r.ver;}).sort(function(a,b){return Math.abs(a.score-r.score)-Math.abs(b.score-r.score);}).slice(0,3),t=benchTrust(r),facts=[];
+  var all=benchRows(r.kind,r.metric),base=benchBase(r.kind,r.metric),near=all.filter(function(x){return x!==r&&x.ver===r.ver;}).sort(function(a,b){return Math.abs(a.score-r.score)-Math.abs(b.score-r.score);}).slice(0,3),t=benchTrust(r),facts=[];
   if(r.metric!=="render")facts=metricFacts(r);
-  else if(!isGraphics(r.kind))facts.push(["Multi-core score",benchScore(r.score)],["Single-core score",null]);
-  if(base&&base!==r&&!base.ver===!r.ver)facts.push(["Against the baseline",base.name+" is the baseline. This is "+against(r.score,base.score)+"."]);
+  else if(!isGraphics(r.kind))facts.push(["Blender CPU rendering",benchScore(r.score)]);
+  if(base&&base!==r&&base.ver===r.ver)facts.push(["Against the baseline",base.name+" is the baseline. This is "+against(r.score,base.score)+"."]);
   if(r.metric==="render")facts.push([fewRuns(r)?"Lowest to highest":"Typical range",benchRange(r)]);
   facts.push(["Rank",r.rank?r.rank+" of "+r.of+" "+BM_WORD[r.kind]:r.ver?"Not ranked: tested on "+benchVersion(r):"Not ranked: only "+runCount(r)]);
   if(r.metric==="render")facts.push(["Runs",runCount(r)+", "+benchVersion(r)]);
   facts.push(["Confidence",t[0]+". "+t[1]]);
   if(r.cores)facts.push(["Cores",r.cores+" cores, "+r.threads+" threads"]);
   if(r.vram)facts.push(["Graphics memory",r.vram.slice().sort(function(a,b){return a-b;}).join("GB or ")+"GB"]);
-  if(r.watts)facts.push([r.kind==="desk"?"Rated peak power":"Rated board power",r.watts+"W"]);if(r.watts&&(r.metric==="render"||r.metric==="game"))facts.push(["Points per watt",r.perWatt.toFixed(r.perWatt<10?2:1)]);
+  if(r.watts)facts.push([r.kind==="desk"?"Rated peak power":"Rated board power",r.watts+"W"]);if(r.watts&&(r.metric==="render"||r.metric==="game"))facts.push(["Estimated points per rated watt",r.perWatt.toFixed(r.perWatt<10?2:1)]);
   if(r.tgp)facts.push(["Power in our laptops",r.tgp[0]===r.tgp[1]?r.tgp[0]+"W":r.tgp[0]+"W to "+r.tgp[1]+"W"]);
   if(r.design)facts.push(["Design",r.design]);
-  if(r.value&&r.metric!=="watt")facts.push(["Points per \u20B91,000"+(hasPrices(r.kind)?"":" of the cheapest laptop"),perThousand(r)]);
+  if(r.value&&r.metric!=="watt")facts.push([r.metric==="play"?"FPS per ₹1,000":"Points per ₹1,000"+(hasPrices(r.kind)?"":" of the cheapest laptop"),perThousand(r)]);
   facts.push(["Similar speed",near.map(function(x){return x.name;}).join(", ")]);
   var items=r.items.filter(function(x){return !limit||limit==="stock"||limit==="all"||x.price<=Number(limit);});
   return "<div class='bm-more-info'><p class='bm-mean'>"+evTag(metricEvidence(r))+" "+esc(benchMeaning(r))+"</p><dl class='bm-facts'>"+facts.map(function(f){return "<div><dt>"+esc(f[0])+"</dt><dd>"+(f[1]===null?geekbenchLink(r.key):esc(f[1]))+"</dd></div>";}).join("")+"</dl>"+
@@ -201,7 +198,7 @@ function pickKey(){var m=poolMetric();return BM_KIND+(m==="render"?"":"|"+m);}
 /* ---------- Searchable pickers ----------
    One menu for the chip boxes (bmA to bmD) and the comparison boxes (cmpA to cmpD). */
 var MENUS={
-  bm:{groups:function(q){return benchMenuGroups(BM_KIND,q).map(function(g){return {label:g.label,rows:g.rows.map(function(r){return {v:r.name,t:r.name,s:[r.ver?"Tested on "+benchVersion(r)+", not ranked":"",fewRuns(r)?"Only "+runCount(r):""].filter(Boolean).join(". "),x:benchScore(r.score)};})};});},
+  bm:{groups:function(q){return benchMenuGroups(BM_KIND,q).map(function(g){return {label:g.label,rows:g.rows.map(function(r){return {v:r.name,t:r.name,s:[r.ver?"Tested on "+benchVersion(r)+", not ranked":"",fewRuns(r)?"Only "+runCount(r):""].filter(Boolean).join(". "),x:r.score==null?"Unavailable":benchScore(r.score)};})};});},
     none:function(){return "Try a shorter name, such as "+(isGraphics(BM_KIND)?"4060 or 9070":"13420H or 9600X")+".";},
     now:function(id){return byId(id).value.trim();},was:function(id){var t=byId(id).value.trim();return !t||benchFind(t,BM_KIND)?t:BM_PICK[pickKey()][BM_IDS.indexOf(id)]||"";},
     typed:function(id){if(benchFind(byId(id).value,BM_KIND))renderVersus();},pick:function(id,v){byId(id).value=v;},done:function(){renderVersus();}},
@@ -274,24 +271,26 @@ function andList(l){return l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and 
 function benchVersus(list){
   list=list.filter(function(r,i){return list.indexOf(r)===i;});
   if(list.length<2)return "<p class='bm-vs-say'>Pick two different chips.</p>";
+  if(list.some(r=>r.score==null||r.metric!==list[0].metric))return list.map(unavailableCard).join("")+"<button type='button' class='bm-link' id='bmShare'>Copy comparison link</button>";
   var metric=list[0].metric,info=BM_INFO[metric],index=metric!=="render",game=metric==="game",main=list.filter(function(r){return r.ver===list[0].ver;}),odd=list.filter(function(r){return r.ver!==list[0].ver;}),by=main.slice().sort(function(a,b){return b.score-a.score;}),fast=by[0],slow=by[by.length-1],max=by.reduce(function(m,r){return Math.max(m,r.hi,r.score);},0),gpu=isGraphics(fast.kind),mixed=gpu&&!index&&by.some(function(r){return r.brand!==fast.brand;});
   var ahead=function(a,b){return Math.round((a.score/b.score-1)*100);},say;
   if(by.length<2)say="These chips were tested on different Blender versions, so their scores can't be compared.";
   else if(by.length===2){
     var gap=ahead(fast,slow);
-    say=gap<(metric==="play"?10:5)?"<b>About the same"+(metric==="watt"?" efficiency":" speed")+".</b> "+(index?info.same:"The cooling in each computer will matter more than the chip."):"<b>"+esc(fast.name)+" is "+gap+"% "+info.won+".</b> "+(index?"":"A render that takes 10 minutes on "+esc(slow.name)+" takes about "+benchMinutes(10*slow.score/fast.score)+" on "+esc(fast.name)+"."+(slow.hi>=fast.lo?" Their typical ranges overlap, so a well-cooled "+esc(slow.name)+" can match a poorly cooled "+esc(fast.name)+".":""));
+    say=gap<(metric==="play"?10:5)?"<b>About the same"+(metric==="watt"?" proxy score":" speed")+".</b> "+(index?info.same:"The cooling in each computer will matter more than the chip."):"<b>"+esc(fast.name)+" is "+gap+"% "+info.won+".</b> "+(index?"":"A render that takes 10 minutes on "+esc(slow.name)+" takes about "+benchMinutes(10*slow.score/fast.score)+" on "+esc(fast.name)+"."+(slow.hi>=fast.lo?" Their typical ranges overlap, so a well-cooled "+esc(slow.name)+" can match a poorly cooled "+esc(fast.name)+".":""));
   }else say="<b>"+esc(fast.name)+" is the "+info.best+".</b> It is "+andList(by.slice(1).map(function(r){return ahead(fast,r)+"% ahead of "+esc(r.name);}))+".";
+  if(list.some(r=>metricEvidence(r)==="est"))say="Estimate included. "+say;
   if(odd.length&&by.length>1)say+=" "+andList(odd.map(function(r){return esc(r.name);}))+(odd.length===1?" was":" were")+" only tested on "+(odd.length===1?benchVersion(odd[0]):"other Blender versions")+", so "+(odd.length===1?"it is":"they are")+" not compared here.";
   var thin=by.length>1?by.filter(fewRuns):[];if(thin.length)say+=" "+andList(thin.map(function(r){return esc(r.name)+" has only "+runCount(r);}))+", so treat "+(thin.length===1?"its score":"those scores")+" as a rough guide.";
   if(mixed)say+=" This test favours NVIDIA, so across brands use it for 3D rendering only."+(by.every(function(r){return r.kind==="dgpu";})?" For games, choose Games above.":"");
   if(game&&fast.kind==="desk")say+=" The gap shrinks with a mid-range graphics card or at 1440p and 4K.";
-  var base=benchBase(fast.kind,metric),bar=function(r){return "<div class='bm-vs-row'><span class='bm-name'>"+esc(r.name)+"</span>"+benchBar(r,max,null,index&&base?base.score:null)+"<span class='bm-score'>"+benchScore(r.score)+(r===slow?"":"<small>+"+ahead(r,slow)+"%</small>")+"</span></div>";};
+  var base=benchBase(fast.kind,metric),bar=function(r){return "<div class='bm-vs-row'><span class='bm-name'>"+esc(r.name)+p4Meta(r)+"</span>"+benchBar(r,max,null,null)+"<span class='bm-score'>"+benchScore(r.score)+(r===slow?"":"<small>+"+ahead(r,slow)+"%</small>")+"</span></div>";};
   var row=function(name,get){var v=list.map(get);return v.some(function(x){return x!==null&&x!==undefined&&x!=="";})?[[name].concat(v.map(function(x){return x===null||x===undefined||x===""?"Not known":x;}))]:[];};
-  var rows=[].concat(index?[]:row("Typical range",benchRange),index?[]:row("Runs",function(r){return runCount(r)+", "+benchVersion(r);}),row("Confidence",function(r){return benchTrust(r)[0];}),row("Rank",function(r){return r.rank?r.rank+" of "+r.of+" "+BM_WORD[r.kind]:"Not ranked";}),
+  var rows=[].concat(metric==="play"?row("Laptop range",benchRange):index?[]:row("Typical range",benchRange),index?[]:row("Runs",function(r){return runCount(r)+", "+benchVersion(r);}),row("Confidence",function(r){return benchTrust(r)[0];}),row("Rank",function(r){return r.rank?r.rank+" of "+r.of+" "+BM_WORD[r.kind]:"Not ranked";}),
     row("Cores",function(r){return r.cores?r.cores+" cores, "+r.threads+" threads":null;}),row("Graphics memory",function(r){return r.vram?r.vram.slice().sort(function(a,b){return a-b;}).join("GB or ")+"GB":null;}),row("Design",function(r){return r.design||null;}),row("Rated power",function(r){return r.watts?r.watts+"W":r.tgp?r.tgp[0]+"W to "+r.tgp[1]+"W in our laptops":null;}),
-    row("Price today",function(r){return benchStock(r)||null;}),metric==="watt"?[]:row("Points per \u20B91,000",function(r){return r.value&&hasPrices(r.kind)?String(perThousand(r)):null;}),index&&!game?[]:row("Points per watt",function(r){return r.perWatt?r.perWatt.toFixed(r.perWatt<10?2:1):null;}));
-  return "<p class='bm-vs-say'>"+say+"</p>"+(by.length>1?"<p class='bm-vs-k'>"+evTag(info.ev)+" "+(index?info.title+" <span>"+esc(baseLine(fast.kind,metric))+"</span>":gpu?"3D rendering score <span>higher is faster</span>":"Multi-core score <span>all cores together, for video and 3D work</span>")+"</p>"+by.map(bar).join(""):"")+
-    (gpu||index?"":"<p class='bm-vs-k'>Single-core score <span>one core, for browsing, documents and most games</span></p>"+list.map(function(r){return "<div class='bm-vs-sc'><span class='bm-name'>"+esc(r.name)+"</span>"+geekbenchLink(r.key)+"</div>";}).join(""))+
+    row("Score",r=>benchScore(r.score)),row("Observed price",function(r){return benchStock(r)?benchStock(r)+" · "+snapshotDateLabel(hasPrices(r.kind)?COMPONENT_PRICE_LAST_VERIFIED:LAPTOP_PRICE_LAST_VERIFIED):null;}),metric==="watt"?[]:row(metric==="play"?"FPS per ₹1,000":"Points per ₹1,000",function(r){return r.value?String(perThousand(r)):null;}),index&&!game?[]:row("Estimated points per rated watt",function(r){return r.perWatt?r.perWatt.toFixed(r.perWatt<10?2:1):null;}));
+  return "<p class='bm-vs-say'>"+say+"</p>"+(by.length>1?"<p class='bm-vs-k'>"+evTag(by.some(r=>metricEvidence(r)==="est")?"est":by.some(r=>metricEvidence(r)==="calc")?"calc":info.ev)+" "+(index?info.title+" <span>"+esc(baseLine(fast.kind,metric))+"</span>":gpu?"Blender GPU rendering <span>samples per minute</span>":"Blender CPU rendering <span>samples per minute</span>")+"</p>"+"<p class='bm-count'>Percentages compare with "+esc(slow.name)+". "+(index?"":"Dot = median · Whiskers show the middle half, or full range below five runs.")+"</p>"+by.map(bar).join(""):"")+
+    '<p class="p4-ref">'+(metric==='render'?outLink('https://opendata.blender.org/download/',benchVersion(fast)+' · Blender Open Data'):metric==='play'?outLink(fast.url,'Reviewer results'):outLink(TOMS[fast.kind==='desk'?'cpu':'gpu'],'Gaming test basis'))+'</p>'+
     "<details class='bm-vs-d'"+(window.matchMedia&&window.matchMedia("(max-width:700px)").matches?"":" open")+"><summary>All details</summary><div class='bm-vs-scroll'><table class='bm-vs-t'><thead><tr><td></td>"+list.map(function(r){return "<th scope='col'>"+esc(r.name)+"</th>";}).join("")+"</tr></thead><tbody>"+rows.map(function(r){return "<tr><th scope='row'>"+esc(r[0])+"</th>"+r.slice(1).map(function(c){return "<td>"+esc(c)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody></table></div></details>"+
     "<div class='bm-acts'><button type='button' class='bm-link' id='bmShare'>Copy a link to this comparison</button></div>";
 }
@@ -321,6 +320,7 @@ function fillVersus(){
 }
 function setBenchKind(kind){
   BM_KIND=kind;BM_METRIC=BM_METRICS[kind]||"render";BM_SHOWN=25;byId("bmSearch").value="";byId("bmPrice").innerHTML="";
+  if(P4_JOBS[BM_METRIC]&&!BM_PICK[pickKey()])BM_PICK[pickKey()]=(BM_PICK[kind]||[]).slice();
   var own=BM_CHOICES[kind];byId("bmMetric").hidden=own.length<2;byId("bmMetric").innerHTML=own.map(function(m){return "<button type='button' class='chip' data-bmm='"+m+"' aria-pressed='"+(m===BM_METRIC)+"'>"+metricLabel(kind,m)+"</button>";}).join("");
   closeBenchMenu();fillVersus();renderVersus();renderBenchmarks();
 }
@@ -338,29 +338,31 @@ function renderBenchmarks(){
     var sizes=[6,8,12,16].filter(function(n){var k=rows.filter(function(r){return (r.vram||[]).some(function(v){return v>=n;});}).length;return k&&k<rows.length;});byId("bmMemBox").hidden=!(kind==="gpu"||kind==="dgpu")||!sizes.length;
     mem.innerHTML="<option value='any'>Any amount</option>"+sizes.map(function(n){return "<option value='"+n+"'>"+n+"GB or more</option>";}).join("");
     byId("bmWattBox").hidden=!priced;byId("bmMemBox").parentNode.dataset.n=5+(byId("bmMemBox").hidden?0:1)+(priced?1:0);watt.innerHTML="<option value='any'>Any power</option>"+(kind==="desk"?[100,150,200]:[150,200,250,300]).map(function(n){return "<option value='"+n+"'>Up to "+n+"W</option>";}).join("");
-    sort.innerHTML="<option value='score'>Fastest</option><option value='price'>Lowest price</option>"+"<option value='value'>Speed per rupee</option>"+(priced&&(BM_METRIC==="render"||game)?"<option value='watt'>Speed per watt</option>":"");
+    sort.innerHTML="<option value='score'>Fastest</option><option value='price'>Lowest price</option>"+"<option value='value'>Speed per rupee</option>"+(priced&&(BM_METRIC==="render"||game)?"<option value='watt'>Estimated efficiency proxy</option>":"");
   }
   document.querySelectorAll("[data-bm]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.bm===kind));});
+  if(P4_JOBS[BM_METRIC]){byId("bmWattBox").hidden=true;return unrankedView(kind,rows);}
+  sort.disabled=false;
   byId("bmListTitle").textContent=index||single?BM_WORD[kind].replace(/^./,function(c){return c.toUpperCase();})+info.list:"All "+BM_WORD[kind];byId("bmWhat").innerHTML=metricIntro(kind,BM_METRIC);
   byId("bmSearch").placeholder=priced?"Chip name":"Chip or laptop name";
   var limit=sel.value,show=benchSort(benchFilter(rows,byId("bmSearch").value,limit,brand.value,gen.value,byId("bmMemBox").hidden?"any":mem.value,byId("bmWattBox").hidden?"any":watt.value),sort.value);
-  if(sort.value==="value")show=show.filter(function(r){return r.value;});if(sort.value==="watt")show=show.filter(function(r){return r.perWatt;});
-  var total=show.length,by=sort.value==="value"?"value":sort.value==="watt"?"perWatt":null,max=show.reduce(function(m,r){return by?Math.max(m,r[by]):Math.max(m,r.hi,r.score);},0),two=function(n){return n>=100?String(Math.round(n)):n.toFixed(n<10?2:1);};show=show.slice(0,BM_SHOWN);
-  var unit=by==="value"?"points for each \u20B91,000":"points for each watt";
-  byId("bmCount").textContent=total?(total>show.length?"Showing "+show.length+" of "+total+" chips. ":total+(total===1?" chip. ":" chips. "))+(by?"Bars show "+unit+(by==="perWatt"?" of rated power.":priced?" at today's lowest price.":" of the cheapest laptop with the chip, at a confirmed price. That price pays for the whole laptop."):single?"Open Geekbench to see each score.":index?baseLine(kind,BM_METRIC)+(game?" Paler bars are estimates.":""):"Thick bar: middle score. Thin line: where half of all results fall."+(base?" The upright mark is "+withA(base.name)+", the baseline.":"")):"No chip matches. Try a shorter name, another brand or a higher price.";
+  if(sort.value==="value")show=show.filter(function(r){return r.value&&r.rank;});if(sort.value==="watt")show=show.filter(function(r){return r.perWatt&&r.rank;});
+  var total=show.length,by=sort.value==="value"?"value":sort.value==="watt"?"perWatt":null,max=show.reduce(function(m,r){return r.ver?m:by?Math.max(m,r[by]):Math.max(m,r.hi,r.score);},0),two=function(n){return n>=100?String(Math.round(n)):n.toFixed(n<10?2:1);};show=show.slice(0,BM_SHOWN);
+  var unit=by==="value"?(BM_METRIC==="play"?"FPS":"points")+" for each ₹1,000":"points for each watt";
+  byId("bmCount").textContent=total?(total>show.length?"Showing "+show.length+" of "+total+" chips. ":total+(total===1?" chip. ":" chips. "))+(by?"Bars show "+unit+(by==="perWatt"?" of rated power.":priced?" at today's lowest price.":" of the cheapest laptop with the chip, at a confirmed price. That price pays for the whole laptop."):single?"Open Geekbench to see each score.":index?baseLine(kind,BM_METRIC)+(game?" Striped bars indicate estimates.":""):"Dot = median · Whiskers show the middle 50% or full range below five runs."+(base?" Reference in details · "+base.name+" ("+benchScore(base.score)+" samples/min).":"")):"No chip matches. Try a shorter name, another brand or a higher price.";
   list.innerHTML=show.map(function(r){
     if(single)return "<div class='bm-row bm-link-row'><span class='bm-name'>"+esc(r.name)+"<span class='bm-sub'>"+esc(benchStock(r)||"")+"</span></span>"+geekbenchLink(r.key)+"</div>";
     var stock=by==="value"&&!priced?"laptops from "+fmt(r.valueFrom):benchStock(r),sub=(by?"Score "+benchScore(r.score)+(by==="perWatt"?", "+r.watts+"W":""):index?metricSub(r):benchSpan(r).charAt(0).toUpperCase()+benchSpan(r).slice(1))+(stock?" \u00B7 "+stock:"")+(r.ver?" \u00B7 "+benchVersion(r)+", not ranked":"");
-    return "<details class='bm-row' data-bmname='"+esc(r.name)+"'><summary><span class='bm-name'>"+esc(r.name)+"<span class='bm-sub'>"+esc(sub)+"</span></span>"+benchBar(r,max,by&&r[by],by||!base?null:base.score)+"<span class='bm-score'><span class='sr-only'>"+(by?unit+" ":"Score ")+"</span>"+(by?two(r[by]):benchScore(r.score))+(BM_METRIC==="play"&&!by?"<small> fps</small>":"")+"</span></summary></details>";
+    return "<details class='bm-row' data-bmname='"+esc(r.name)+"'><summary><span class='bm-name'>"+esc(r.name)+"<span class='bm-sub'>"+esc(sub)+"</span>"+p4Meta(r)+"</span>"+(r.ver?"<span class='p4-meta'>Separate version · "+benchVersion(r)+"</span>":benchBar(r,max,by&&r[by],null))+"<span class='bm-score'><span class='sr-only'>"+(by?unit+" ":"Score ")+"</span>"+(by?two(r[by]):benchScore(r.score))+(BM_METRIC==="play"&&!by?"<small> fps</small>":"")+"</span></summary></details>";
   }).join("");
   byId("bmMore").hidden=total<=show.length;
   if(window.bkBars)window.bkBars();
-  renderScatter(kind,rows);byId("bmNotes").innerHTML=metricNotes(kind,BM_METRIC)||benchNotes(kind,rows);
+  renderScatter(kind,rows);if(by)byId("bmPlot").hidden=true;byId("bmNotes").innerHTML=metricNotes(kind,BM_METRIC)||benchNotes(kind,rows);
 }
 /* Price against speed for parts with a confirmed price. Drawn at the width it is shown, so the text keeps its size on a phone. */
 function renderScatter(kind,rows,boxId,hostId,sayId){
-  var box=byId(boxId||"bmPlot"),host=byId(hostId||"bmPlotSvg"),pts=rows.filter(function(r){return r.from!==null&&!r.ver;}).sort(function(a,b){return a.from-b.from||b.score-a.score;});
-  box.hidden=!hasPrices(kind)||pts.length<4||!boxId&&(BM_METRIC==="single"||BM_METRIC==="watt");if(box.hidden)return;
+  var box=byId(boxId||"bmPlot"),host=byId(hostId||"bmPlotSvg"),pts=rows.filter(function(r){return r.from!==null&&!r.ver&&Number.isFinite(r.score)&&r.score>0;}).sort(function(a,b){return a.from-b.from||b.score-a.score;});
+  box.hidden=!hasPrices(kind)||pts.length<4||!boxId&&(P4_JOBS[BM_METRIC]||BM_METRIC==="watt"||["watt","value"].includes(byId("bmSort").value));if(box.hidden)return;
   var W=Math.max(300,Math.min(860,host.clientWidth||720)),small=W<520,H=small?300:400,L=46,R=14,T=16,B=46,nice=function(v){var p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;};
   var hiX=pts[pts.length-1].from,hiY=pts.reduce(function(m,r){return Math.max(m,r.score);},0),sx=nice(hiX/(small?3:5)),sy=nice(hiY/4),X=hiX*1.06,Y=Math.ceil(hiY*1.04/sy)*sy;
   var x=function(v){return L+v/X*(W-L-R);},y=function(v){return H-B-v/Y*(H-T-B);},best=0,svg="",names="",boxes=[];
@@ -407,7 +409,7 @@ function laptopCloseTo(x,L){
 }
 function benchModal(L){
   var b=laptopBench(L),out=[b.gpu,b.cpu].filter(Boolean).map(function(r){
-    return "<li><b>"+(isGraphics(r.kind)?"Graphics chip average":"Multi-core chip average")+":</b> "+benchScore(r.score)+" for "+esc(r.name)+", "+benchSpan(r)+"."+(r.rank?" Number "+r.rank+" of "+r.of+" "+BM_WORD[r.kind]+".":"")+" "+benchTrust(r)[0]+" confidence.</li>";
+    return "<li><b>"+(isGraphics(r.kind)?"Graphics chip average":"Blender CPU median")+":</b> "+benchScore(r.score)+" for "+esc(r.name)+", "+benchSpan(r)+"."+(r.rank?" Number "+r.rank+" of "+r.of+" "+BM_WORD[r.kind]+".":"")+" "+benchTrust(r)[0]+" confidence.</li>";
   });
   var own=((benchData().geekbench||{}).laptops||{})[L.id],chip=chipSearchName({c:b.cpu,cpu:L.cpu}),gb=chip?"<li><b>Single-core score:</b> "+geekbenchLink(chip,!own&&!geekbenchPage(chip).direct?null:"See this "+(own&&/^macs/.test(own)?"MacBook":"processor")+" on Geekbench",L)+"</li>":"";
   return (out.length||gb?"<h4>Speed tests</h4><p class='verified-facts-note'>"+(exactTests(L).length?"":"<b>Nobody has tested this exact laptop for BuildKit.</b> ")+"These are averages for its chips across many computers.</p><ul class='mini-list'>"+out.join("")+gb+"</ul>":"")+laptopSpeedBlock(L);
@@ -488,7 +490,7 @@ function gameResultPc(g){
   else out="<p class='bm-vs-say'>"+gameHeadline(hit,g,me)+"</p>";
   /* Native, upscaled and generated frames are different things, so they never share a list. */
   return out+[["Without upscaling",function(t){return t.up===false&&t.fg!==true;}],["Upscaling not stated by the maker",function(t){return t.up===null&&t.fg!==true;}],["With upscaling (DLSS, FSR or XeSS)",function(t){return t.up===true&&t.fg!==true;}],["With upscaling and frame generation",function(t){return t.fg===true;}]].map(function(s){
-    var rows=list.filter(function(x){return s[1](x.t);});return rows.length?"<h2 class='gm-h'>"+evTag("maker")+" "+s[0]+"</h2><div class='gm-list'>"+rows.map(function(x){return gameRow(x,g,list.length===1);}).join("")+"</div>":"";}).join("")+gameSource(g)+gameTestsBlock("desktop",g,me.gpu);
+    var rows=list.filter(function(x){return s[1](x.t);});return rows.length?"<h2 class='gm-h'>"+evTag("maker")+" "+s[0]+"</h2><div class='gm-list'>"+rows.map(function(x){return gameRow(x,g,list.length===1);}).join("")+"</div>":"";}).join("")+gameSource(g)+(gameAsked()?"":gameTestsBlock("desktop",g,me.gpu));
 }
 function gameLaptops(query){
   var words=benchWords(query),rows=[];
@@ -528,7 +530,7 @@ function setLabView(v){
   LAB_VIEW=v==="games"?"games":"chips";
   document.querySelectorAll("[data-lab]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lab===LAB_VIEW));});
   byId("labChips").hidden=LAB_VIEW!=="chips";byId("labGames").hidden=LAB_VIEW!=="games";closeBenchMenu();
-  if(LAB_VIEW==="games")renderGames();else renderBenchmarks();
+  if(currentTab==="benchmarks"&&READY.laptops)Lab41.show(LAB_VIEW==="games"?"games":"legacy");else if(LAB_VIEW==="games")renderGames();else renderBenchmarks();
 }
 function renderGames(){
   var out=byId("gmOut");if(!out||!CAT||!LAPTOPS.length)return;
@@ -538,9 +540,9 @@ function renderGames(){
   sel1.value=g.id;["cpu","gpu","lap"].forEach(function(k){var id="gm"+k.charAt(0).toUpperCase()+k.slice(1);if(!BM_MENU||BM_MENU.id!==id)byId(id).value=gameBoxText(id);});
   byId("gmRam").value=GM.ram+"x"+GM.sticks;["res","q","rt","up","fg"].forEach(function(k){byId("gm_"+k).value=GM[k];});
   document.querySelectorAll("[data-gmk]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.gmk===GM.kind));});
-  byId("gmPc").hidden=!pc;byId("gmLapBox").hidden=pc;byId("gmFine").hidden=!pc||!g.tiers.length;
-  byId("gmReset").hidden=!pc||!g.tiers.length||!gameAsked();byId("gmMine").hidden=!pc;
-  out.innerHTML=pc?gameResultPc(g):gameResultLaptop(g);
+  byId("gmPc").hidden=!pc;byId("gmLapBox").hidden=pc;byId("gmFine").hidden=false;
+  byId("gmReset").hidden=!gameAsked();byId("gmMine").hidden=!pc;
+  out.innerHTML=gameAsked()?filteredTests(g,pc)+(pc&&g.tiers.length?"<h2 class='gm-h'>Manufacturer requirements</h2>"+gameResultPc(g):""):(pc?gameResultPc(g):gameResultLaptop(g))+"<p class='bm-count'>Validated FPS estimate unavailable. Chip tests have limited predictive confidence for another configuration.</p>";
 }
 
 /* ---------- Comparison ----------
@@ -568,7 +570,7 @@ function compareRows(list){
   return [
     ["Price","Price today",function(s){return [s.price===null?"No price today":estMoney(s.price,s.priceEst),s.price];},"lo","Lowest"],
     ["Speed","Graphics score*",score("g"),sameGpu||!brands?"":"hi","Fastest"],
-    ["Speed","Multi-core score*",score("c"),fairCpu?"hi":"","Fastest"],
+    ["Speed","Blender CPU rendering*",score("c"),fairCpu?"hi":"","Fastest"],
     ["Speed","Single-core score",function(s){return ["",null,false,null,geekbenchLink(chipSearchName(s),null,s.L)];},"",""],
     ["Speed","Graphics power",function(s){return [s.watts?"Up to "+s.watts+"W":s.g&&s.g.kind==="igpu"||!s.g&&!s.L?"Shared with the processor":null,s.watts,!s.L];},sameGpu?"hi":"","Highest"],
     ["Speed","Tested in a game",function(s){if(!list.some(function(x){return x.L&&exactTests(x.L).length;}))return [null,null];var t=s.L&&exactTests(s.L)[0];return [t?t.avg+" fps in "+gameById(t.game).name+", 1080p Ultra (this model)":s.L?"No test of this model":null,null];},"",""],

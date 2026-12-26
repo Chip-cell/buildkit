@@ -30,7 +30,7 @@ function psuConnectorState(psu,gpu){
   if(connector==="2x8-pin")return Number.isFinite(psu.pcie8PinCount)?psu.pcie8PinCount>=2:null;
   return true;
 }
-function radiatorFits(kase,size){if(!size)return true;var sizes=(kase.radiatorFront||[]).concat(kase.radiatorTop||[]);return sizes.length?sizes.indexOf(size)>=0:null;}
+function radiatorFits(kase,size){if(!size)return true;var sizes=Object.values(radiatorLocations(kase)).flat();return sizes.length?sizes.indexOf(size)>=0:null;}
 function coolerPhysicalState(cool,kase){
   if(cool.radiatorSize||cool.aioRad)return radiatorFits(kase,cool.radiatorSize||cool.aioRad);
   var h=cool.heightMm===undefined?cool.coolH:cool.heightMm,max=kase.maxCoolerHeightMm||kase.maxCoolH;
@@ -105,6 +105,8 @@ function compatChecks(s,CAT,wifiReq){
   else state(Number.isFinite(m.m2)?m.m2>=1:null,"Drive slot","The board has "+m.m2+" M.2 slot"+(m.m2===1?"":"s")+". This build uses one.","The number of M.2 slots is not recorded.","The board has no M.2 slot.");
   if(k.frontUsbc===true){var header=boardHasFrontUsbcHeader(m);state(header,"Front USB-C","The case's USB-C port has a matching plug on the board.","The board's front USB-C plug is not recorded. Without one, the port on the case will not work.","The board has no plug for the case's front USB-C port, so that port will not work.");}
   if(wifiReq)state(m.wifi===true&&m.bluetooth===true?true:m.wifi===false?false:null,"Wi-Fi and Bluetooth","Both are on the board.","The board's wireless details are incomplete.","The board has no Wi-Fi.");
+  row("verify","Fan power","Check the board manual for PWM/DC modes, spare headers, startup current, SATA power and RGB voltage.");
+  if(radiatorOf(cool))row("verify","Radiator clearance","Confirm total stack depth, tube reach, pump orientation and clearance above memory, power heatsinks and the graphics card.");
   var fans=k.includedFans||k.fans;
   state(k.frontMesh===true&&fans>=2||fans>=3?true:null,"Case airflow",(k.frontMesh===true?"Mesh front with ":"Comes with ")+fans+" fans.",Number.isFinite(fans)&&fans<2?"The case comes with "+(fans?"one fan":"no fans")+". Plan for at least two.":"The front panel or number of fans is not recorded.","");
   return out;

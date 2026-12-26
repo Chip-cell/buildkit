@@ -215,7 +215,7 @@
             <button type="button" class="see3d see3d-inline" data-open3d hidden>See this PC in 3D</button>
             <div class="budget-note" id="budgetNote"></div>
             <div class="repair-note" id="repairNote" role="status" aria-live="polite" hidden></div>
-            <div id="fanBreakdown"></div><div id="slots"></div>
+            <div id="p4Total"></div><details id="p4Build"></details><div id="fanBreakdown"></div><div id="slots"></div>
             <div class="compat"><h2 class="bm-h">Do these parts work together?</h2><div id="compat"></div></div>
             <div class="perf"><h2 class="bm-h">What to expect</h2><dl class="outlook" id="outlook"></dl><p class="fineprint">Game levels come from how each card and processor ranks in published tests of 11 new games, not from a test of this PC. For frame rates in each game, see <a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener noreferrer">Tom's Hardware ↗</a>.</p><div class="bm-acts"><button type="button" class="bm-link" id="olGames">Check a game with this PC</button></div></div>
             <div class="why-build-box" id="whyBuild"></div>
@@ -299,8 +299,8 @@
             <option value="lowest_price">Lowest price</option>
             <optgroup label="Value for one kind of use">
               <option value="value_games">Value for games (tested)</option>
-              <option value="value_video">Value for video export</option>
-              <option value="value_render">Value for 3D work</option>
+              <option value="value_video">Value for CPU rendering</option>
+              <option value="value_render">Value for GPU rendering</option>
               <option value="value_study">Value for study and office</option>
             </optgroup>
             <optgroup label="Test scores">
@@ -370,7 +370,7 @@
 
   <section class="tab" id="tab-benchmarks" role="tabpanel" aria-labelledby="tabbtn-benchmarks" tabindex="0" hidden>
     <div class="wrap" style="padding-top:34px">
-            <div class="lab-view" role="group" aria-label="What to look at"><button type="button" data-lab="chips" aria-pressed="true">Chip scores</button><button type="button" data-lab="games" aria-pressed="false">Game check</button></div>
+            <div id="research"></div><div class="lab-view" role="group" aria-label="What to look at"><button type="button" data-lab="chips" aria-pressed="true">Chip scores</button><button type="button" data-lab="games" aria-pressed="false">Game check</button></div>
       <div id="labGames" hidden>
       <h1 class="page-title">Can your computer run it?</h1>
       <p class="sec-lead">Pick your parts and a game. BuildKit shows what the game&#39;s maker says you need, then what reviewers measured. The two stay in separate lists.</p>
@@ -392,7 +392,7 @@
       <details class="bm-method"><summary>How the check works</summary><ul class="mini-list"><li>Every frame rate here comes from a game's maker or from a named test. BuildKit never works one out itself.</li><li>Your processor and graphics card are placed on BuildKit's gaming index, and so are the parts the maker lists. Yours has to be clearly ahead to count as "covered". Within about 3% to 10%, it says "about level".</li><li>"Below the list" doesn't mean the game won't run well. Some makers list faster parts than a target needs.</li><li>Many of the makers' parts are too old to be in the catalogue. Their levels are BuildKit estimates, set from where they sit in <a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html" target="_blank" rel="noopener noreferrer">Tom's Hardware's table of older cards ↗</a>.</li><li>Your card is compared with the maker's card of the same brand first. With ray tracing on, it is only compared with the same brand.</li><li>Makers' targets don't include 1% lows or a range, and they don't say how every scene runs. So confidence is never high.</li><li>Frames made by upscaling or frame generation are kept in their own lists. They look different from fully drawn frames, and frame generation adds delay.</li></ul></details>
       </div>
       <div id="labChips">
-      <h1 class="page-title">How fast is each chip?</h1>
+      <h1 class="page-title">Performance Lab</h1>
       <p class="sec-lead">Rank processors and graphics chips by what you will use them for. Every list has one kind of number, and says whether it was measured or worked out.</p>
       <div class="chips bm-kinds" role="group" aria-label="Type of chip">
         <button type="button" class="chip" data-bm="cpu" aria-pressed="true">Laptop processors</button>
@@ -410,7 +410,7 @@
         <div id="bmVsOut" aria-live="polite"></div>
       </section>
       <h2 class="bm-h" id="bmListTitle">All laptop processors</h2>
-      <div class="bm-ctl">
+      <details class="p4-controls" open><summary>Search, filters &amp; sorting</summary><div class="bm-ctl">
         <label for="bmSearch" class="bm-wide">Search<input type="search" id="bmSearch" placeholder="Chip or laptop name" autocomplete="off"></label>
         <label for="bmPrice" class="bm-show">Show<select id="bmPrice"></select></label>
         <label for="bmBrand">Brand<select id="bmBrand"></select></label>
@@ -419,7 +419,7 @@
         <label for="bmWatt" id="bmWattBox">Rated power<select id="bmWatt"></select></label>
         <label for="bmSort">Sort by<select id="bmSort"></select></label>
       </div>
-      <p class="bm-count" id="bmCount" role="status" aria-live="polite"></p>
+      </details><p class="bm-count" id="bmCount" role="status" aria-live="polite"></p>
       <div id="bmList"></div>
       <button type="button" class="btn bm-more" id="bmMore" hidden>Show more</button>
       <figure class="bm-plot" id="bmPlot" hidden>

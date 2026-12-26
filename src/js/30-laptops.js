@@ -539,7 +539,7 @@ function laptopFinderGrouped(budget,LAPTOPS,use,priority,sort){
     if(p===null){if(mode==="catalogue"&&lbudgetAll)inBudget.push(L);return;}
     if(p>=band.min&&(band.maxInclusive?p<=band.max:p<band.max))inBudget.push(L);
   });
-  if(VALUE_USES[sort])inBudget=inBudget.filter(function(L){return laptopUseValue(L,sort)!==null;});
+  if(VALUE_USES[sort]&&sort!=="value_games")inBudget=inBudget.filter(function(L){return laptopUseValue(L,sort)!==null;});
   sortLaptops(inBudget,sort,uses,priorities);
   return {inBudget:inBudget,stretch:[],unverifiedWithin:[],unverifiedOther:[],unverified:[],band:band};
 }

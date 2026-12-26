@@ -41,17 +41,17 @@ function fillSpecFilters(){SPEC_FILTERS.forEach(function(f){if(typeof f.opts!=="
 /* ---------- Value for one kind of use ----------
    Each ranking uses a number that belongs to that use. A laptop without that number is left out, never guessed. */
 var VALUE_USES={
-  value_games:{name:"Value for games",ev:"measured",unit:"frames for each \u20B91,000",say:"Cyberpunk 2077 frame rate of the graphics chip, for each \u20B91,000 of today's price. Only chips with a test BuildKit may show are listed.",
+  value_games:{name:"Value for games",ev:"measured",unit:"frames for each \u20B91,000",say:"Cyberpunk 2077 frame rate of the graphics chip, for each \u20B91,000 of today's price. Chip average only. Unranked laptops lack a comparable chip test or confirmed price.",
     get:function(L){var b=laptopBench(L).gpu,r=b&&b.kind==="gpu"?benchRows("gpu","play").byKey[b.key]:null;return r?r.score:null;}},
   value_render:{name:"Value for 3D work",ev:"measured",unit:"points for each \u20B91,000",say:"Blender score of the graphics chip, for each \u20B91,000 of today's price. This is for rendering, not for games.",
     get:function(L){var b=laptopBench(L).gpu;return b&&b.kind==="gpu"&&!b.ver&&!fewRuns(b)?b.score:null;}},
-  value_video:{name:"Value for video export",ev:"measured",unit:"points for each \u20B91,000",say:"Multi-core score of the processor, for each \u20B91,000 of today's price. A graphics chip can also speed up export in some apps.",
+  value_video:{name:"Value for CPU rendering",ev:"measured",unit:"points for each \u20B91,000",say:"Blender rendering median of the processor, for each \u20B91,000 of today's price. A graphics chip can also speed up export in some apps.",
     get:function(L){var b=laptopBench(L).cpu;return b&&!b.ver&&!fewRuns(b)?b.score:null;}},
   value_study:{name:"Value for study and office",ev:"calc",unit:"",say:"The cheapest laptops that meet a fixed list: 16GB of memory, 512GB of storage, and a published weight of 1.8kg or less.",
     get:function(L){return (L.ramGB||0)>=16&&(capacityGB(L.ssd)||0)>=475&&Number.isFinite(L.weight)&&L.weight<=1.8?1:null;}}
 };
 function laptopUseValue(L,sort){
-  var u=VALUE_USES[sort],p=laptopBuyPrice(L);if(!u||p===null)return null;
+  var u=VALUE_USES[sort],p=laptopBuyPrice(L);if(!u||p===null||laptopPriceIsEst(L)||!(p>0))return null;
   var x=u.get(L);return x===null?null:sort==="value_study"?1e6/p:x/p*1000;
 }
 function useValueLine(L,sort){

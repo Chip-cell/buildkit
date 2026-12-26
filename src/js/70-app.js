@@ -362,7 +362,7 @@ function switchTab(name,focus,skipHash){
   if(name!=="home"&&name!=="laptop"&&name!=="guide"&&name!=="quiz")ensureDesktop();
   if(name==="laptop"&&dirty.laptop){renderLaptops();dirty.laptop=false;}
   if(name==="compare"&&dirty.compare){fillCompare();dirty.compare=false;}
-  if(name==="benchmarks")renderBenchmarks();
+  if(name==="benchmarks")Lab41.open();
   if(name==="prices")renderPrices();
   updateGuideProgress();
 }
@@ -394,6 +394,7 @@ function isShareHash(){
   try{return new URLSearchParams((location.hash||"").slice(1)).has("b");}catch(e){return false;}
 }
 function routeFromHash(){
+  if(location.hash.startsWith("#research=")){if(currentTab!=="benchmarks")switchTab("benchmarks",false,true);else Lab41.open();return;}
   var h=(location.hash||"").replace("#","").split("?")[0];
   var valid=["home","build","laptop","quiz","compare","benchmarks","prices","guide"];
   if(valid.indexOf(h)>=0){switchTab(h,false,true);return;}
@@ -611,7 +612,7 @@ function renderDesktop(){
   } else sel=solved;
   var total=desktopTotal(),estTotal=Number.isFinite(total)?null:desktopEstimatedTotal(),checks=desktopChecks(),count=compatCount(checks),fails=count.fail,used=Number.isFinite(total)?Math.round(total/budget*100):null,estUsed=estTotal!==null?Math.round(estTotal/budget*100):null;
   byId("budgetOut").textContent=fmt(budget);
-  byId("summary").innerHTML="<div class='sum-cell'><div class='k'>Total</div><div class='v'>"+(estTotal!==null?estMoney(estTotal,true):estMoney(total,false))+"</div></div><div class='sum-cell'><div class='k'>Budget used</div><div class='v'>"+(used!==null?used+"%":estUsed!==null?"est. "+estUsed+"%":"UNKNOWN")+"</div></div><div class='sum-cell'><div class='k'>Compatibility</div><div class='v "+(fails?"bad":count.verify?"":"good")+"'>"+(fails?fails+" incompatible":count.pass+" fine"+(count.verify?", "+count.verify+" to check":""))+"</div></div><div class='sum-cell'><div class='k'>Target</div><div class='v'>"+(res===2160?"4K":res+"p")+" · "+(uc==="creator"?"Gaming + editing":uc==="esports"?"Esports":"AAA gaming")+"</div></div>";
+  byId("summary").innerHTML="<div class='sum-cell'><div class='k'>"+(total>budget&&sel.__noFit?"No fit · minimum":"Total")+"</div><div class='v'>"+(estTotal!==null?estMoney(estTotal,true):estMoney(total,false))+"</div></div><div class='sum-cell'><div class='k'>Budget used</div><div class='v'>"+(used!==null?used+"%":estUsed!==null?"est. "+estUsed+"%":"UNKNOWN")+"</div></div><div class='sum-cell'><div class='k'>Compatibility</div><div class='v "+(fails?"bad":count.verify?"":"good")+"'>"+(fails?fails+" incompatible":count.pass+" fine"+(count.verify?", "+count.verify+" to check":""))+"</div></div><div class='sum-cell'><div class='k'>Target</div><div class='v'>"+(res===2160?"4K":res+"p")+" · "+(uc==="creator"?"Gaming + editing":uc==="esports"?"Esports":"AAA gaming")+"</div></div>";
   var note=byId("budgetNote");if(estTotal!==null){note.className="budget-note";note.textContent="This total is an estimate because at least one part has no confirmed price. "+(estTotal>budget?"It is about "+fmt(estTotal-budget)+" over budget. ":"")+"Check that part before you buy.";}else if(!Number.isFinite(total)){note.className="budget-note bad";note.textContent="One or more selected parts has no verified price. Mark an already-owned part or choose a priced alternative.";}else if(total>budget&&sel&&sel.__noFit===true){note.className="budget-note bad";note.textContent="No complete PC fits "+fmt(budget)+" at current prices. The least expensive one that works together costs "+fmt(total)+".";}
   else if(total>budget){note.className="budget-note bad";note.textContent="This selection is "+fmt(total-budget)+" over budget.";}
   else{note.className="budget-note ok";note.textContent=leftoverNote(sel,budget,total);}
@@ -620,7 +621,7 @@ function renderDesktop(){
   renderGoals();
   byId("outlook").innerHTML=buildOutlook(sel,CAT).map(function(o){return "<div class='ol-row'><dt>"+esc(o[0])+"</dt><dd><b>"+esc(o[1])+"</b> "+esc(o[2])+"</dd></div>";}).join("");
   byId("whyBuild").innerHTML=whyMarkup(sel);
-  var up=getUpgradePath(sel,CAT,uc,res,ownedMap,wifiReq);
+  var up=getUpgradePath(sel,CAT,uc,res,ownedMap,wifiReq);analyzeBuild(homeParts(sel),total,count,up);
   byId("upgradePath").innerHTML="<h2 class='bm-h'>Upgrade path</h2>"+(up.length?up.map(function(x){
     /* Everything is coerced and escaped: no undefined, null, NaN or [object Object] can reach the page. */
     var money_=function(v){return Number.isFinite(v)&&v>0?fmt(v):null;};
@@ -1473,7 +1474,10 @@ function drawLaptops(showMore){
   /* The band + count line moved into the merged status banner above. */
   function section(title,list,badge){if(!list.length)return "";return "<h2 class='lsection-title'>"+title+"</h2><div class='lgrid'>"+list.map(function(L){return renderLaptopCard(L,badge||"");}).join("")+"</div>";}
   var ranked=laptopEvidenceMode()!=="catalogue"&&["best_fit","best_overall","best_value"].indexOf(effectiveLaptopSort())>=0;
-  html+=ranked?section("Your shortlist",g.inBudget.slice(0,4),"SHORTLIST")+section("More matches",g.inBudget.slice(4,laptopVisibleLimit),""):section("Matching laptops",g.inBudget.slice(0,laptopVisibleLimit),"");
+  if(effectiveLaptopSort()==="value_games"){
+    const scores=g.inBudget.filter(L=>laptopUseValue(L,"value_games")!==null),missing=g.inBudget.filter(L=>laptopUseValue(L,"value_games")===null);
+    html+=section("Ranked · chip FPS per ₹1,000",scores.slice(0,laptopVisibleLimit),"")+section("Unranked · no comparable test or confirmed price",missing.slice(0,Math.max(0,laptopVisibleLimit-scores.length)),"");
+  }else html+=ranked?section("Your shortlist",g.inBudget.slice(0,4),"SHORTLIST")+section("More matches",g.inBudget.slice(4,laptopVisibleLimit),""):section("Matching laptops",g.inBudget.slice(0,laptopVisibleLimit),"");
   if(!g.inBudget.length){
     renderNoMatches(byId("lresults"));
   }else{
@@ -2349,7 +2353,7 @@ function needLaptops(){
     bkApplyLaptops(x[0],x[1]);
     dirty.laptop=dirty.compare=true;renderFreshBand();
     if(currentTab==="laptop"){renderLaptops();dirty.laptop=false;}
-    if(currentTab==="compare"){fillCompare();dirty.compare=false;}if(currentTab==="benchmarks")renderBenchmarks();
+    if(currentTab==="compare"){fillCompare();dirty.compare=false;}if(currentTab==="benchmarks")Lab41.open();
     /* A shared comparison or test link could not open until now. */
     if(/(?:^|[#&])(?:cmp|lab|play|laptop)=/.test(location.hash))routeFromHash();
     document.dispatchEvent(new CustomEvent("bk:laptops"));
@@ -2431,7 +2435,7 @@ function bkApplyDetails(file){
     clickIn("slots",v.map(function(x){return x.value;}),v.map(function(x){return x.closest(".part-combo");}));
   };
   /* Score bars race out from zero when a list opens or a new pair is compared, not on every keystroke. */
-  function raceRow(row,d,quiet){  /* quiet: the numbers sit in a region that is read aloud, so they do not count */
+  function raceRow(row,d,quiet){if(row.querySelector(".p4-chart"))return;  /* quiet: the numbers sit in a region that is read aloud, so they do not count */
     var bar=row.querySelector(".bm-bar"),range=row.querySelector(".bm-range"),score=row.querySelector(".bm-score"),num=score&&score.lastChild;
     if(bar)play(bar,[{transform:"scaleX(0)",transformOrigin:"0 50%"},{transform:"none",transformOrigin:"0 50%"}],720,d);
     if(range)play(range,[{opacity:0},{opacity:1}],260,d+480);

@@ -1,0 +1,8 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert');
+(async()=>{let browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});try{
+for(let width of [390]){
+let p=await browser.newPage({hasTouch:width<500,viewport:{width,height:width===1300?900:844},colorScheme:width===390?'dark':'light'});p.setDefaultTimeout(60000);let errs=[];p.on('pageerror',e=>{errs.push(e.message);console.log(e.stack.slice(0,450))});
+await p.goto('file://'+require('path').resolve(process.argv[2] || 'BuildKit-Phase-4.1.html')+'#benchmarks');
+await p.waitForSelector('.rbox');await p.evaluate(()=>switchTab('build',true));await p.locator('[data-open3d]:visible').first().click();await p.locator('[data-pc-mode=airflow]').click();await p.locator('#pcZoomMode').click();await p.waitForTimeout(500);
+let c=await p.context().newCDPSession(p),touch=(type,xs)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:xs.map((x,i)=>({x,y:350,id:i+1}))}),read=()=>p.evaluate(()=>[BIG.v.goal.k,BIG.v.goal.az]);let before=await read();await touch('touchStart',[145,245]);await touch('touchMove',[115,275]);await touch('touchEnd',[]);await p.waitForTimeout(400);let after=await read();console.log('pinch',before,after);assert(before[0]!==after[0]);await touch('touchStart',[130]);await touch('touchMove',[170]);await touch('touchMove',[205]);await touch('touchEnd',[]);await p.waitForTimeout(400);assert((await read())[1]!==after[1]);await p.locator('#pcViews button').last().click();assert.equal((await read())[0],1);await p.locator('#pcZoomMode').click();await p.locator('[data-pc-part]').first().click();console.log(await p.evaluate(()=>[BIG.sel,BIG.v.getAirflow().groups.length]));assert.deepEqual(errs,[]);console.log('PASS gestures')
+}}finally{await browser.close()}})()

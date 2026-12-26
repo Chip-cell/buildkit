@@ -18,18 +18,18 @@ var BM_CHOICES={cpu:["render","single"],desk:["game","render","single","watt"],g
 var BM_INFO={
   render:{ev:"measured",list:"",won:"faster",best:"fastest"},
   single:{ev:"measured",list:": single-core scores",won:"faster",best:"fastest"},
-  game:{ev:"calc",title:"Gaming index",list:" for games",won:"faster in games",best:"fastest in games",same:"You would not notice the difference."},
-  rt:{ev:"calc",title:"Ray tracing index",list:" for ray tracing",won:"faster with ray tracing",best:"fastest with ray tracing",same:"You would not notice the difference."},
-  watt:{ev:"calc",title:"Efficiency index",list:" by efficiency",won:"more efficient",best:"most efficient",same:"Pick on speed and price instead."},
+  game:{ev:"calc",title:"Gaming index",list:" for games",won:"higher on the gaming index",best:"highest on the gaming index",same:"The index gap is small."},
+  rt:{ev:"calc",title:"Ray tracing index",list:" for ray tracing",won:"higher on the ray tracing index",best:"highest on the ray tracing index",same:"The index gap is small."},
+  watt:{ev:"calc",title:"Estimated efficiency proxy",list:" by efficiency",won:"higher on the rated-power proxy",best:"highest on the rated-power proxy",same:"Pick on speed and price instead."},
   play:{ev:"measured",title:"Cyberpunk 2077, frames a second",list:" in Cyberpunk 2077",won:"faster in Cyberpunk 2077",best:"fastest in Cyberpunk 2077",same:"Laptops with the same chip differ by more than this."}
 };
 function withA(n){return (/^[AEIOU]|^RTX|^RX/.test(n)?"an ":"a ")+n;}
-function poolMetric(){return BM_METRIC==="single"?"render":BM_METRIC;}
+function poolMetric(){return BM_METRIC;}
 function benchBase(kind,metric){var n=BM_BASE[kind+"|"+metric],t=n&&benchRows(kind,metric);return t?t.byKey[n]||t.byName[n]||null:null;}
 function against(a,b){var p=Math.round((a/b-1)*100);return p===0?"level with it":Math.abs(p)+"% "+(p>0?"above":"below")+" it";}
-function metricLabel(kind,m){return {render:isGraphics(kind)?"3D rendering":"Multi-core",single:"Single-core",game:"Games",rt:"Ray tracing",watt:"Efficiency",play:"Cyberpunk 2077 tests"}[m];}
-function baseLine(kind,metric){var b=benchBase(kind,metric);return metric==="play"?"Average frame rate at 1080p, Ultra settings, no upscaling. Thin line: slowest to fastest laptop.":b?b.name.replace(/ \d+GB$/,"")+" is 100, the upright mark."+(metric==="watt"?" Higher does more for each watt.":" Not a frame rate."):"";}
-function metricEvidence(r){return r.metric==="game"?r.tested?"calc":"est":BM_INFO[r.metric].ev;}
+function metricLabel(kind,m){return P4_JOBS[m]?.[0]||{render:"Blender rendering",single:"Single-core",game:"Games",rt:"Ray tracing",watt:"Efficiency proxy",play:"Cyberpunk 2077 tests"}[m];}
+function baseLine(kind,metric){var b=benchBase(kind,metric);return metric==="play"?"Average frame rate at 1080p, Ultra settings, no upscaling. Whiskers span the tested laptops.":b?b.name.replace(/ \d+GB$/,"")+" is 100, the reference."+(metric==="watt"?" Rated limits only. Measured watts and joules per task are unavailable.":" Not a frame rate."):"";}
+function metricEvidence(r){if(r.metric==="watt"&&r.kind==="dgpu"&&!r.tested)return "est";if(r.metric==="play"&&r.averaged)return "calc";return r.metric==="game"?r.tested?"calc":"est":BM_INFO[r.metric].ev;}
 function metricRows(kind,metric){
   var d=benchData(),copy=function(r,o){var x={};Object.keys(r).forEach(function(k){x[k]=r[k];});Object.keys(o).forEach(function(k){x[k]=o[k];});x.metric=metric;x.lo=o.lo||x.score;x.hi=o.hi||x.score;x.ver=0;x.low=0;return x;};
   if(metric==="rt")return gameRows("dgpu").filter(function(r){return r.rt;}).map(function(r){return copy(r,{score:r.rt,tested:true});});
@@ -45,7 +45,7 @@ function chipFrames(){return gameTests("laptop",null,"cyberpunk").reduce(functio
 function metricTrust(r){
   if(r.metric==="game")return r.tested?["High","Published game tests cover this part."]:["Low","BuildKit's estimate from parts with the same design. No published test of this one."];
   if(r.metric==="rt")return ["Medium","Eight games with ray tracing, all at 1080p. New drivers can move cards a little."];
-  if(r.metric==="watt")return ["Medium","It uses the maker's rated power. Real power use depends on the game or the job."];
+  if(r.metric==="watt")return [r.kind==="dgpu"&&!r.tested?"Low":"Medium","It uses the maker's rated power. Real power use depends on the game or the job."];
   return r.laptops>=10?["Medium",r.laptops+" laptops tested. One laptop can still be well above or below."]:["Low","Only "+r.laptops+" laptops tested."];
 }
 function metricSub(r){
@@ -57,23 +57,23 @@ function metricSub(r){
 function metricFacts(r){
   if(r.metric==="game")return [["Gaming index",benchScore(r.score)+(r.tested?"":" (estimate)")]];
   if(r.metric==="rt")return [["Ray tracing index",benchScore(r.score)],["Gaming index",benchScore(r.game)]];
-  if(r.metric==="watt")return [["Efficiency index",benchScore(r.score)],[r.kind==="desk"?"Multi-core score":"Gaming index",benchScore(r.speed)]];
+  if(r.metric==="watt")return [["Estimated efficiency proxy",benchScore(r.score)],[r.kind==="desk"?"Blender CPU score":"Gaming index",benchScore(r.speed)]];
   return [["Average",r.score+" frames a second"],["Slowest to fastest laptop",r.hi>r.lo?r.lo+" to "+r.hi:"Not noted"],["Laptops tested",String(r.laptops)+(r.averaged?", averaged by BuildKit":"")],["1% low","Not noted"],["Tested",r.when]];
 }
 function metricMeaning(r){
-  if(r.metric==="rt")return r.score>=175?"One of the few cards that keeps ray tracing smooth at higher resolutions.":r.score>=100?"Handles ray tracing at 1080p in most games. Upscaling helps in the heavy ones.":r.score>=70?"Ray tracing works in lighter games. Expect to need upscaling in heavy ones.":"Too slow for ray tracing in most new games. Leave it off.";
-  if(r.metric==="watt")return r.kind==="desk"?"How much video or 3D work it does for each watt of its peak power rating. A higher number means less heat and a smaller cooler for the same work.":"How much gaming speed it gives for each watt of its board power rating. A higher number means less heat and a smaller power supply for the same speed.";
+  if(r.metric==="rt")return "Relative ray tracing index at 1080p. Use a game-specific test for frame rates.";
+  if(r.metric==="watt")return "Estimated efficiency proxy. Rated limits are not measured watts. Energy per task and sustained power are unavailable.";
   return "Average of "+r.laptops+" laptops with this chip. Yours can be faster or slower, because each maker sets its own power limit and cooling.";
 }
 function outLink(url,text){return "<a href='"+esc(url)+"' target='_blank' rel='noopener noreferrer'>"+esc(text)+" \u2197</a>";}
 var TOMS={gpu:"https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",cpu:"https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"};
 function metricIntro(kind,m){
   var t={
-    render:"<b>"+(isGraphics(kind)?"3D rendering in Blender.":"Every core working at once, in Blender.")+"</b> "+(isGraphics(kind)?"It favours NVIDIA chips and is not a guide to games.":"A good guide to video export and 3D work."),
+    render:"<b>"+(isGraphics(kind)?"3D rendering in Blender.":"Every core working at once, in Blender.")+"</b> "+(isGraphics(kind)?"It favours NVIDIA chips and is not a guide to games.":"Measures rendering throughput in samples per minute."),
     single:"<b>One core working alone.</b> It decides how quick a computer feels in browsing, documents and many games. BuildKit has no single-core test it is allowed to publish, so each chip links to its Geekbench page.",
     game:kind==="desk"?"<b>Processor speed in games.</b> Tested with the fastest graphics card at 1080p, so the gaps are as large as they get.":"<b>Speed in games without ray tracing.</b>",
     rt:"<b>Speed in games with ray tracing on.</b> Only cards with a published test are listed.",
-    watt:kind==="desk"?"<b>Multi-core work for each watt of rated peak power.</b>":"<b>Gaming speed for each watt of rated board power.</b>",
+    watt:kind==="desk"?"<b>Estimated proxy · Blender throughput per rated peak watt.</b>":"<b>Estimated proxy · Gaming index per rated board watt.</b>",
     play:"<b>Frame rates of laptop chips in one game.</b> Five chips have enough tests that BuildKit may show."
   }[m];
   return (m==="single"?"":evTag(BM_INFO[m].ev)+" ")+t;
@@ -100,7 +100,7 @@ function exactTests(L,id){
 }
 function testConditions(t,rows){
   var cpus=rows.map(function(r){return r.cpu||t.cpu;}).filter(function(x,i,a){return x&&a.indexOf(x)===i;}),watts=rows.map(function(r){return r.watts;}).filter(function(x,i,a){return x&&a.indexOf(x)===i;});
-  return [["Tested",t.tested],["Processor",cpus.join(", ")||"Not noted"],watts.length===1?["Graphics power",watts[0]]:null,["Upscaling",t.upscaling==="off"?"Off":t.upscaling==="on"?"On":"Not stated"],["Frame generation",t.fg==="off"?"Off":t.fg==="on"?"On":"Not stated"],["Game version",t.version||"Not noted"],t.scene?["Scene",t.scene]:null].filter(Boolean);
+  return [["Tested",t.tested],["Processor",cpus.join(", ")||"Not noted"],["RAM",t.ram||"Not reported"],["Ray tracing",t.rt==null?"Not reported":String(t.rt)],watts.length===1?["Graphics power",watts[0]]:null,["Upscaling",t.upscaling==="off"?"Off":t.upscaling==="on"?"On":"Not stated"],["Frame generation",t.fg==="off"?"Off":t.fg==="on"?"On":"Not stated"],["Game version",t.version||"Not noted"],t.scene?["Scene",t.scene]:null].filter(Boolean);
 }
 function testCard(x,g,named){
   var t=x.t,many=x.rows.some(function(r){return r.chip!==x.rows[0].chip;})||named,low=x.rows.some(function(r){return r.low1;}),range=x.rows.some(function(r){return r.lo;}),count=x.rows.some(function(r){return r.n>1;}),watts=x.rows.some(function(r){return r.watts;})&&many;

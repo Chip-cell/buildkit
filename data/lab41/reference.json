@@ -1,0 +1,145 @@
+{
+  "version": "BK-2026.12-r1",
+  "blender": "4.5.0",
+  "scales": {
+    "cpu.render": {
+      "ceiling": 606.5,
+      "n": 219
+    },
+    "desk.render": {
+      "ceiling": 716.4,
+      "n": 199
+    },
+    "gpu.render": {
+      "ceiling": 7891.1,
+      "n": 31
+    },
+    "igpu.render": {
+      "ceiling": 7065,
+      "n": 39
+    },
+    "dgpu.render": {
+      "ceiling": 14966.1,
+      "n": 55
+    },
+    "cpu.face": {
+      "ceiling": 39.212,
+      "n": 53
+    },
+    "cpu.video": {
+      "ceiling": 8.18,
+      "n": 50
+    },
+    "desk.face": {
+      "ceiling": 97.64,
+      "n": 53
+    },
+    "desk.video": {
+      "ceiling": 31.051,
+      "n": 50
+    },
+    "dgpu.ocean": {
+      "ceiling": 14355.017,
+      "n": 55
+    },
+    "dgpu.az1080": {
+      "ceiling": 1478.538,
+      "n": 58
+    },
+    "dgpu.az1440": {
+      "ceiling": 956.648,
+      "n": 57
+    },
+    "dgpu.az2160": {
+      "ceiling": 632.58,
+      "n": 57
+    },
+    "dgpu.face": {
+      "ceiling": 939.363,
+      "n": 34
+    },
+    "dgpu.video": {
+      "ceiling": 530.303,
+      "n": 36
+    },
+    "dgpu.tone": {
+      "ceiling": 1392.083,
+      "n": 26
+    },
+    "gpu.az1080": {
+      "ceiling": 1160.894,
+      "n": 28
+    },
+    "gpu.az1440": {
+      "ceiling": 547.776,
+      "n": 29
+    },
+    "gpu.az2160": {
+      "ceiling": 242.564,
+      "n": 29
+    },
+    "gpu.face": {
+      "ceiling": 651.526,
+      "n": 9
+    },
+    "gpu.ocean": {
+      "ceiling": 8203.701,
+      "n": 18
+    },
+    "gpu.video": {
+      "ceiling": 243.056,
+      "n": 10
+    },
+    "igpu.az1080": {
+      "ceiling": 187.848,
+      "n": 7
+    },
+    "igpu.az1440": {
+      "ceiling": 81.971,
+      "n": 7
+    },
+    "igpu.az2160": {
+      "ceiling": 38.657,
+      "n": 6
+    },
+    "igpu.ocean": {
+      "ceiling": 1121.52,
+      "n": 3
+    },
+    "igpu.tone": {
+      "ceiling": 186.464,
+      "n": 3
+    },
+    "igpu.face": {
+      "ceiling": 71.734,
+      "n": 1
+    },
+    "igpu.video": {
+      "ceiling": 42.14,
+      "n": 1
+    },
+    "desk.game": {
+      "ceiling": 251,
+      "n": 18
+    },
+    "dgpu.game": {
+      "ceiling": 290,
+      "n": 28
+    },
+    "dgpu.rt": {
+      "ceiling": 307,
+      "n": 28
+    },
+    "gpu.play": {
+      "ceiling": 98,
+      "n": 5
+    }
+  },
+  "unitBudget": {
+    "desk": 20000,
+    "dgpu": 40000,
+    "cpu": 75000,
+    "gpu": 100000,
+    "igpu": 75000
+  }
+}

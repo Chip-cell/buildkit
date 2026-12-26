@@ -364,6 +364,7 @@ function coolerSupportsCpu(cool, cpu){
 }
 function caseFits(kase, board, gpu, cool){
   if (!kase) return false;
+  if(kase.id==="case_fractal_north"&&cool?.radiatorSize===360&&(gpu?.lengthMm||gpu?.len)>300)return false;
   if (board && !boardFormFits(kase, board)) return false;
   if (gpu) {
     if (gpuPhysicalState(gpu, kase) === false) return false;
@@ -877,7 +878,7 @@ function buildOutlook(s,CAT){
   var top=CAT.cpu.reduce(function(m,c){return Math.max(m,c.pi||0);},1),part=Math.round((cpu.pi||0)/top*100/5)*5;
   rows.push(["Fast esports games",part>=80?"Very good":part>=65?"Good":part>=45?"Fair":"Limited","The processor sets the pace in these. This one reaches about "+part+"% of the fastest gaming processor."+(ramSticksCount(ram)===1?" A second memory stick would help here.":"")]);
   var r=benchRow("desk",benchData().parts[cpu.id]);
-  rows.push(["Video and 3D work",!r?"Not measured":!r.rank?"Not ranked":r.rank<=r.of*0.2?"Very good":r.rank<=r.of*0.45?"Good":r.rank<=r.of*0.7?"Fair":"Limited",!r?"There are no public results for this processor.":!r.rank?"Multi-core score "+benchScore(r.score)+" from "+runCount(r)+(r.ver?" on "+benchVersion(r)+", which can't be ranked against the others.":". Too few to rank it."):"Multi-core score "+benchScore(r.score)+", number "+r.rank+" of "+r.of+" desktop processors. Measured in "+runCount(r)+" by Blender users."]);
+  rows.push(["CPU rendering",!r?"Not measured":!r.rank?"Not ranked":r.rank<=r.of*0.2?"Very good":r.rank<=r.of*0.45?"Good":r.rank<=r.of*0.7?"Fair":"Limited",!r?"There are no public results for this processor.":!r.rank?"Blender median "+benchScore(r.score)+" from "+runCount(r)+(r.ver?" on "+benchVersion(r)+", which can't be ranked against the others.":". Too few to rank it."):"Blender median "+benchScore(r.score)+", number "+r.rank+" of "+r.of+" desktop processors. Measured in "+runCount(r)+" by Blender users."]);
   var next=[];if(SOCKET_FUTURE[cpu.socket])next.push("AMD has promised new processors for this socket until 2029");else next.push("no newer processors are coming for this socket");
   if(Number.isFinite(board.dimmSlots)&&ramSticksCount(ram)&&ramSticksCount(ram)<board.dimmSlots)next.push((board.dimmSlots-ramSticksCount(ram))+" memory slot"+(board.dimmSlots-ramSticksCount(ram)===1?"":"s")+" free");
   if(board.m2>=2)next.push((board.m2-1)+" drive slot"+(board.m2===2?"":"s")+" free");

@@ -2,7 +2,7 @@
    The first screen is a working builder: move the budget and the PC, the parts and the split of the money change with it. */
 var RIG_PARTS=[["gpu","Graphics card"],["cpu","Processor"],["mobo","Motherboard"],["ram","Memory"],["ssd","Storage"],["psu","Power supply"],["cool","Cooler"],["kase","Case"]];
 /* Some liquid coolers carry their radiator size only in their name. */
-function radiatorOf(c){return c.radiatorSize||c.aioRad||(/liquid|\baio\b/i.test(c.n)?+(/\b(120|240|280|360|420)(mm)?\b/.exec(c.n)||[])[1]||null:null);}
+function radiatorOf(c){return c.radiatorSize||c.aioRad||(/liquid|\baio\b/i.test(c.n)?+(/\b(120|140|240|280|360|420)(mm)?\b/.exec(c.n)||[])[1]||null:null);}
 function partSizeNote(k,it,s){
   if(k==="gpu")return it.includedWithCpu?"Inside the processor":Number.isFinite(it.lengthMm)?it.lengthMm+"mm long. The case fits up to "+s.kase.gpuClearanceMm+"mm.":"Length not published for this listing. The case fits up to "+s.kase.gpuClearanceMm+"mm.";
   if(k==="cool")return Number.isFinite(it.coolH)?it.coolH+"mm tall. The case fits up to "+s.kase.maxCoolerHeightMm+"mm.":radiatorOf(it)?"Liquid cooler with a "+radiatorOf(it)+"mm radiator.":"Height not published.";
@@ -16,6 +16,7 @@ function renderHomeLive(){
   byId("homeBudget").value=homeBudget;byId("homeBudgetOut").textContent=fmt(homeBudget);byId("homeBudget").setAttribute("aria-valuetext",fmt(homeBudget));
   document.querySelectorAll("[data-home-uc]").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.homeUc===homeUc).toString());});document.querySelectorAll("[data-home-res]").forEach(function(b){b.setAttribute("aria-pressed",(+b.dataset.homeRes===homeRes).toString());});
   var s=optimizeDesktop(homeBudget,homeUc,homeRes,{},{},{},CAT,0,false),out=byId("homeBuildPreview"),split=byId("rigSplit");byId("rigPic").classList.toggle("none",!s);
+  if(s&&buildCost(s,{},CAT,0)>homeBudget){byId("rigPic").classList.add("none");s=null}
   if(!s){
     byId("homeFans").hidden=true;split.innerHTML="";
     out.innerHTML="<p class='home-preview-title'>No complete build at "+fmt(homeBudget)+"</p><p class='home-preview-why'>The parts with a confirmed price today don't add up to a full PC for this choice. Try a higher budget or another use.</p>";return;

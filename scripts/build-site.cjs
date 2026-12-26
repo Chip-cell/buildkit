@@ -59,7 +59,7 @@ exports.shape=function(data){
       if(x.price>0&&x.observedAt)seen[x.observedAt.slice(0,10)+'|'+(x.retailer||'Store')]=x.price;
     const rows=Object.entries(seen).map(([k,p])=>{const [d,s]=k.split('|');return [d,si(s),p];}).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]);if(rows.length)out[id]=rows;}return out;};
   const history={laptops:trail(pl),parts:trail(pc),stores};
-  return {parts,laptops,scores:b,details,history};
+  const lab41=Object.fromEntries(['release','reference','observations','sources','specs'].map(k=>[k,JSON.parse(read('data/lab41/'+k+'.json'))]));return {parts,laptops,scores:{...b,lab41},details,history};
 };
 exports.css=()=>list('src/css','.css').map(f=>read('src/css/'+f)).join('\n');
 exports.js=()=>'"use strict";\n'+list('src/js','.js').filter(f=>f!=='00-theme.js').map(f=>read('src/js/'+f)).join('\n');
