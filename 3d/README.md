@@ -30,19 +30,22 @@ The container needs a height. For the homepage hero, add `returnHome: true, zoom
 | `setExploded(true)` / `setMode('assembled' / 'open' / 'xray' / 'exploded' / 'airflow')` | View modes |
 | `inspect('gpu')` / `inspect(null)` | One part alone, from any angle |
 | `hide('cooler', true)` | Take a part out or put it back |
-| `select(part)`, `view('front')`, `zoom(.8)`, `getAirflow()`, `pause()`, `resume()`, `destroy()` | |
+| `select(part)`, `view('front')`, `zoom(.8)`, `pause()`, `resume()`, `destroy()` | |
+| `getAirflow()` | Rough pressure estimate, plus `groups`: what each set of fans is for, in plain words. An illustration, not CFD |
 
-Full values: case `sff mini mid full eatx pano` · form `itx matx atx eatx` · tier `low mid high` · socket `am5 lga1700` · cooler `stock_amd stock_intel low tower_s tower_d1 tower_d2 aio120 aio240 aio280 aio360 aio420` · gpu `none lp single dualc dual triple over blower liquid` · ramGen `ddr4 ddr5` · ramKind `std lp tall lit ws` · ramCount `1 2 4` · psu `atx sfx sfxl` · psuMod `non semi full` · m2, ssd25, hdd35 `0 1 2` · front, top, rear, bottom, side for example `3x120`.
+Full values: case `sff mini mid full eatx pano` · form `itx matx atx eatx` · tier `low mid high` · socket `am5 lga1700` · cooler `stock_amd stock_intel low tower_s tower_d1 tower_d2 aio120 aio240 aio280 aio360 aio420` · gpu `none lp single dualc dual triple over blower liquid` · ramGen `ddr4 ddr5` · ramKind `std lp tall lit ws` · ramCount `1 2 4` · psu `atx sfx sfxl` · psuMod `non semi full` · m2, ssd25, hdd35 `0 1 2` · fans: `front`, `shroud`, `gpufan`, `side`, `bottom`, `top`, `rear`, for example `3x120`, or `0` for none.
+
+Fan layout: `fanPlan` is `auto` by default. A large, oversized or liquid-cooled card then brings the high-end layout: 3 front fans, 2 on the power supply shroud, 2 beside the card, 2 on top and 1 at the rear, where the case has the mounts. Changing a side by hand switches it to `custom` and keeps that choice.
 
 ## Sizes, compressed
 
 | File | Size | Limit |
 |---|---|---|
-| Script | 180 KB | 250 KB |
+| Script | 183 KB | 250 KB |
 | Models for the first view (`core.json`) | 15 KB | 700 KB |
-| All 84 part files, loaded only when chosen | 123 KB | |
-| First still, light / dark | 86 / 87 KB | 90 KB |
-| Small still, light / dark | 24 / 24 KB | 25 KB |
+| All 84 part files, loaded only when chosen | 124 KB | |
+| First still, light / dark | 88 / 78 KB | 90 KB |
+| Small still, light / dark | 24 / 25 KB | 25 KB |
 
 Serve `.js` and `.json` with gzip or brotli. Board artwork, brushed grain and mesh patterns are drawn in the browser, so there are no texture downloads.
 
@@ -52,10 +55,13 @@ Measured in Chrome with the default build turning at full detail, waiting for th
 
 | Graphics | Window | Time per frame | About |
 |---|---|---|---|
-| Intel integrated (Core Ultra 7 265K) | 1280 × 900 | 9.2 ms | 109 fps |
-| Intel integrated | 1920 × 1080 | 13.3 ms | 75 fps |
-| Intel integrated | 1440 × 900 on a 2x screen | 22 ms | 45 fps, below the 60 aim; resolution then steps down by itself |
-| RX 9070 XT | 1920 × 1080 | 2.4 ms | 400 fps |
+| Intel integrated (Core Ultra 7 265K) | 1280 × 900 | 10.3 ms | 97 fps |
+| Intel integrated | 1920 × 1080 | 14 ms | 71 fps |
+| Intel integrated | 1440 × 900 on a 2x screen, full resolution | 17 to 23 ms | 44 to 58 fps, below the 60 aim |
+| Intel integrated | the same after one automatic resolution step | 13.5 to 15 ms | 66 to 74 fps |
+| RX 9070 XT | 1920 × 1080 | 2.6 ms | 380 fps |
+
+Airflow view takes about the same time per frame.
 
 Not measured on a real budget Android phone. The 30 fps aim there is still to be confirmed.
 Nothing is drawn while the picture is still, off screen or in a hidden tab.

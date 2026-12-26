@@ -86,7 +86,7 @@ exports.build=function(){
   const html=read('src/index.html').replace('<!-- build:csp -->',()=>`<meta http-equiv="Content-Security-Policy" content="${csp(`'self' 'sha256-${sum}'`,"'self'","'self' data:")}">`)
     .replace('<!-- build:theme -->',()=>'<script>'+boot+'</script>')
     .replace('<!-- build:css -->',()=>`<link rel="stylesheet" href="${cssFile}">\n  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="preload" href="${map.parts}" as="fetch" type="application/json" crossorigin>`)
-    .replace('<!-- build:app -->',()=>`<script src="${jsFile}" defer></script>`).replace(/<!--(?!\[if)[\s\S]*?-->\n?/g,'').replace(/\n{2,}/g,'\n').replace(/^[ \t]+/gm,'');
+    .replace('<!-- build:app -->',()=> (three?'<script src="'+three.script+'" defer></script>':'')+`<script src="${jsFile}" defer></script>`).replace(/<!--(?!\[if)[\s\S]*?-->\n?/g,'').replace(/\n{2,}/g,'\n').replace(/^[ \t]+/gm,'');
   fs.writeFileSync(path.join(root,'index.html'),html);
   return {html,css,js,files:map};
 };

@@ -122,7 +122,7 @@
           <input type="range" id="homeBudget" min="30000" max="1000000" step="5000" value="100000" aria-label="Homepage desktop budget in rupees">
           <div class="range-ends" data-budget-ends="desktop"><span>₹30K</span><span>₹10L</span></div>
           <div class="qbudgets" id="qbudgets" role="group" aria-label="Quick PC budgets"></div>
-          <div class="rig-picks">
+          <details class="fan-panel" id="homeFans" hidden></details><div class="rig-picks">
             <div role="group" aria-label="Homepage desktop use"><button class="chip" type="button" data-home-uc="esports" aria-pressed="false">Esports</button><button class="chip" type="button" data-home-uc="aaa" aria-pressed="true">New games</button><button class="chip" type="button" data-home-uc="creator" aria-pressed="false">Gaming and editing</button></div>
             <div role="group" aria-label="Homepage target resolution"><button class="chip" type="button" data-home-res="1080" aria-pressed="true">1080p</button><button class="chip" type="button" data-home-res="1440" aria-pressed="false">1440p</button><button class="chip" type="button" data-home-res="2160" aria-pressed="false">4K</button></div>
           </div>
@@ -188,7 +188,7 @@
               <button class="chip rchip" type="button" data-res="1440" aria-pressed="false">1440p</button>
               <button class="chip rchip" type="button" data-res="2160" aria-pressed="false">4K</button>
             </div>
-            <details class="more-options" id="buildMoreOptions">
+            <details class="fan-panel" id="buildFans" hidden></details><details class="more-options" id="buildMoreOptions">
               <summary>More options</summary>
               <div class="field-label">Keep money aside for</div>
               <div class="aside-grid">
@@ -215,7 +215,7 @@
             <button type="button" class="see3d see3d-inline" data-open3d hidden>See this PC in 3D</button>
             <div class="budget-note" id="budgetNote"></div>
             <div class="repair-note" id="repairNote" role="status" aria-live="polite" hidden></div>
-            <div id="slots"></div>
+            <div id="fanBreakdown"></div><div id="slots"></div>
             <div class="compat"><h2 class="bm-h">Do these parts work together?</h2><div id="compat"></div></div>
             <div class="perf"><h2 class="bm-h">What to expect</h2><dl class="outlook" id="outlook"></dl><p class="fineprint">Game levels come from how each card and processor ranks in published tests of 11 new games, not from a test of this PC. For frame rates in each game, see <a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener noreferrer">Tom's Hardware ↗</a>.</p><div class="bm-acts"><button type="button" class="bm-link" id="olGames">Check a game with this PC</button></div></div>
             <div class="why-build-box" id="whyBuild"></div>
@@ -787,7 +787,7 @@
   <div class="pc-head"><h2 id="pcTitle">Your PC in 3D</h2><button type="button" id="pcClose">Close</button></div>
   <div class="pc-stage" id="pcStage"><div class="pc-wait" id="pcWait"></div></div>
   <div class="pc-controls" id="pcControls" hidden><div class="pc-seg" id="pcModes" role="group" aria-label="How to show the PC"></div><div class="pc-seg pc-cams" id="pcViews" role="group" aria-label="Camera"></div><p id="pcSay" role="status"></p></div>
-  <div class="pc-side"><p class="pc-fit"><span id="pcFit"></span> <button type="button" id="pcCheck">See the fit check</button></p><ul class="pc-parts" id="pcParts"></ul>
+  <div class="pc-side"><p class="pc-fit"><span id="pcFit"></span> <button type="button" id="pcCheck">See the fit check</button></p><details class="fan-panel" id="viewFans" hidden></details><ul class="pc-parts" id="pcParts"></ul>
     <details class="pc-diff" id="pcDiff"><summary>Where the 3D PC differs from the real one</summary><ul id="pcNotes"></ul></details></div>
 </dialog>
 <div class="modal-overlay" id="laptopModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="modal-close" type="button" id="modalCloseBtn">Close</button><div id="modalContent"></div></div></div>

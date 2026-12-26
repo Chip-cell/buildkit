@@ -551,7 +551,7 @@ function compareChipRow(id,k,place){var d=benchData(),n=(k==="cpu"?d.parts:d.car
 function compareSystem(value,LAPTOPS,CAT,deskSel){
   if(value==="desktop"){
     if(!deskSel)return null;
-    var c=CAT.cpu[deskSel.cpu],g=CAT.gpu[deskSel.gpu],r=CAT.ram[deskSel.ram],s=CAT.ssd[deskSel.ssd],m=CAT.mobo[deskSel.mobo],cost=buildCost(deskSel,ownedMap,CAT,0),known=Number.isFinite(cost),est=!known&&deskSel===sel&&desktopEstimatedTotal()!==null?desktopEstimatedTotal()-setupCost():null;
+    var c=CAT.cpu[deskSel.cpu],g=CAT.gpu[deskSel.gpu],r=CAT.ram[deskSel.ram],s=CAT.ssd[deskSel.ssd],m=CAT.mobo[deskSel.mobo],cost=buildCost(deskSel,ownedMap,CAT,0)+(deskSel===sel?fanPrice():0),known=Number.isFinite(cost),est=!known&&deskSel===sel&&desktopEstimatedTotal()!==null?desktopEstimatedTotal()-setupCost():null;
     return {value:value,desktop:true,title:"Your PC build",short:"your PC build",price:known?cost:est,priceEst:!known,priceNote:"PC only, without a monitor, keyboard or Windows",cpu:c.n,gpu:g.includedWithCpu?"Built into the processor":g.n,g:g.includedWithCpu?null:compareChipRow(g.id,"gpu","dgpu"),c:compareChipRow(c.id,"cpu","desk"),
       watts:g.includedWithCpu?null:g.tdp,vram:g.vram||null,ramGB:r.gb,ram:r.n,ssdGB:s.tb?s.tb*1024:null,ssd:s.n,ports:[m.lanGbps?m.lanGbps+"Gb network port":"",m.rearUsbc?"USB-C on the back":""].filter(Boolean).join(", ")||null,wifi:m.wifi?"Wi-Fi built into the motherboard":"No Wi-Fi on this motherboard",upgrade:"Every part can be replaced"};
   }
@@ -651,7 +651,7 @@ function compareIdeas(){
   add("RTX 4050 or RTX 5050 laptop",chip("RTX 4050")[0],chip("RTX 5050")[0]);
   var power=chip("RTX 5060").filter(function(L){return Number.isFinite(L.tgp);}).sort(function(a,b){return a.tgp-b.tgp;});if(power.length>1&&power[0].tgp<power[power.length-1].tgp)add("RTX 5060 at "+power[0].tgp+"W or "+power[power.length-1].tgp+"W",power[0],power[power.length-1]);
   add("MacBook Neo or MacBook Air",mac("MacBook Neo"),mac("MacBook Air"));
-  var total=sel?buildCost(sel,ownedMap,CAT,0):NaN;if(Number.isFinite(total)&&!CAT.gpu[sel.gpu].includedWithCpu){var near=priced.filter(function(L){var g=laptopBench(L).gpu;return g&&g.kind==="gpu";}).sort(function(a,b){return Math.abs(laptopBuyPrice(a)-total)-Math.abs(laptopBuyPrice(b)-total);})[0];add("Your PC build or a laptop at that price","desktop",near);}
+  var total=sel?buildCost(sel,ownedMap,CAT,0)+fanPrice():NaN;if(Number.isFinite(total)&&!CAT.gpu[sel.gpu].includedWithCpu){var near=priced.filter(function(L){var g=laptopBench(L).gpu;return g&&g.kind==="gpu";}).sort(function(a,b){return Math.abs(laptopBuyPrice(a)-total)-Math.abs(laptopBuyPrice(b)-total);})[0];add("Your PC build or a laptop at that price","desktop",near);}
   return ideas;
 }
 /* The button just pressed is gone. Move focus to the result, not to a box, which would open a phone keyboard. */

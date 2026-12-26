@@ -11,19 +11,19 @@ function partSizeNote(k,it,s){
   if(k==="psu")return it.w+"W.";if(k==="cpu")return it.cores+" cores, "+it.threads+" threads.";if(k==="ssd")return driveSize(it)+", PCIe "+it.gen+".0.";
   return it.ff+" case, "+it.fans+" fans included.";
 }
-function homeParts(s){var o={};SLOTS.forEach(function(x){o[x[0]]=CAT[x[0]][s[x[0]]];});return o;}
+function homeParts(s,zone="build"){const home=zone==="home";var o={fanContext:{zone,limit:home?homeBudget:budget,base:buildCost(s,home?{}:ownedMap,CAT,home?0:setupCost())}};SLOTS.forEach(function(x){o[x[0]]=CAT[x[0]][s[x[0]]];});return o;}
 function renderHomeLive(){
   byId("homeBudget").value=homeBudget;byId("homeBudgetOut").textContent=fmt(homeBudget);byId("homeBudget").setAttribute("aria-valuetext",fmt(homeBudget));
   document.querySelectorAll("[data-home-uc]").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.homeUc===homeUc).toString());});document.querySelectorAll("[data-home-res]").forEach(function(b){b.setAttribute("aria-pressed",(+b.dataset.homeRes===homeRes).toString());});
   var s=optimizeDesktop(homeBudget,homeUc,homeRes,{},{},{},CAT,0,false),out=byId("homeBuildPreview"),split=byId("rigSplit");byId("rigPic").classList.toggle("none",!s);
   if(!s){
-    split.innerHTML="";
+    byId("homeFans").hidden=true;split.innerHTML="";
     out.innerHTML="<p class='home-preview-title'>No complete build at "+fmt(homeBudget)+"</p><p class='home-preview-why'>The parts with a confirmed price today don't add up to a full PC for this choice. Try a higher budget or another use.</p>";return;
   }
-  var it=homeParts(s),total=buildCost(s,{},CAT,0),rest=homeBudget-total,cost={};RIG_PARTS.forEach(function(p){cost[p[0]]=priceOfSlot(p[0],s[p[0]],{},CAT,s)||0;});
+  var it=homeParts(s,"home"),fan=pc3dBuild(it).fans,total=it.fanContext.base+fan.cost,rest=homeBudget-total,cost={};RIG_PARTS.forEach(function(p){cost[p[0]]=priceOfSlot(p[0],s[p[0]],{},CAT,s)||0;});
   var o=gameOutlook(it.cpu,it.gpu,it.ram,homeRes),n=compatCount(compatChecks(s,CAT,false)),resName=homeRes===2160?"4K":homeRes+"p";
-  split.innerHTML=RIG_PARTS.filter(function(p){return cost[p[0]]>0;}).map(function(p){var share=cost[p[0]]/total*100;return "<button type='button' class='split-"+p[0]+"' data-rig='"+p[0]+"' style='flex-grow:"+share.toFixed(2)+"' ><span"+(share>=13?"":" class='sr-only'")+">"+p[1].replace("Graphics card","Graphics").replace("Power supply","Power")+"</span><b"+(share>=8?"":" class='sr-only'")+">"+Math.round(share)+"%</b></button>";}).join("");
-  out.innerHTML="<div class='rig-total'><div><span class='home-preview-title'>Whole PC</span><b class='rig-price'>"+money(total)+"</b></div><p"+(rest<0?" class='rig-over'":"")+">"+(rest<0?"No complete PC fits "+fmt(homeBudget)+" at today's prices. This is the least expensive one that works, "+fmt(-rest)+" more":rest>=500?fmt(rest)+" left over":"Uses the whole budget")+". "+(n.fail?"Parts clash.":n.verify?n.verify+(n.verify===1?" detail":" details")+" to check before you buy.":"Every part is confirmed to fit.")+"</p></div>"+
+  split.innerHTML=RIG_PARTS.filter(function(p){return cost[p[0]]>0;}).map(function(p){var share=cost[p[0]]/total*100;return "<button type='button' class='split-"+p[0]+"' data-rig='"+p[0]+"' style='flex-grow:"+share.toFixed(2)+"' ><span"+(share>=13?"":" class='sr-only'")+">"+p[1].replace("Graphics card","Graphics").replace("Power supply","Power")+"</span><b"+(share>=8?"":" class='sr-only'")+">"+Math.round(share)+"%</b></button>";}).join("")+(fan.cost?'<span class="split-fan" title="Case fans · '+fmt(fan.cost)+'" style="flex-grow:'+fan.cost/total*100+'"></span>':'');
+  out.innerHTML="<div class='rig-total'><div><span class='home-preview-title'>Whole PC</span><b class='rig-price'>"+money(total)+"</b></div><p"+(rest<0?" class='rig-over'":"")+">"+(rest<0?"No complete PC fits "+fmt(homeBudget)+" at today's prices. This is the least expensive one that works, "+fmt(-rest)+" more":rest>0?fmt(rest)+" left over":"Uses the whole budget")+". "+(n.fail?"Parts clash.":n.verify?n.verify+(n.verify===1?" detail":" details")+" to check before you buy.":"Every part is confirmed to fit.")+"</p>"+fanReceipt(fan,"homeFans")+"</div>"+
     "<ul class='rig-list'>"+RIG_PARTS.map(function(p){var k=p[0],c=it[k];return "<li><button type='button' class='home-preview-cell' data-rig='"+k+"'><i class='split-"+k+"' aria-hidden='true'></i><span class='k'>"+p[1]+"</span><span class='v'>"+esc(c.n)+"</span><span class='p'>"+(cost[k]?fmt(cost[k]):"Included")+"</span><small>"+esc(partSizeNote(k,c,it))+"</small></button></li>";}).join("")+"</ul>"+
     "<p class='home-preview-why'>"+evTag("calc")+" "+esc(it.gpu.includedWithCpu?"The graphics are built into the processor. Good for everyday work and light games. Add a graphics card later for new AAA games.":homeUc==="esports"?s.__why.parts.cpu||"":"New games at "+resName+": "+o[1])+"</p>";
   if(window.bkHomeBuild)window.bkHomeBuild();mount3D(it);
@@ -93,7 +93,7 @@ function savedNow(i){
 /* A saved build keeps part ids only, so it always shows today's prices and today's checks. */
 function savedBuild(i){
   var s={},ok=true;if(!i.parts)return null;SLOTS.forEach(function(x){var at=(CAT[x[0]]||[]).findIndex(function(c){return c.id===i.parts[x[0]];});if(at<0)ok=false;s[x[0]]=at;});if(!ok)return null;
-  var n=compatCount(compatChecks(s,CAT,false)),miss=SLOTS.filter(function(x){return priceOfSlot(x[0],s[x[0]],{},CAT,s)===null;}).length;return {s:s,total:miss?null:buildCost(s,{},CAT,0),note:n.fail?"Parts clash":miss?miss+(miss===1?" part has":" parts have")+" no price today":""};
+  var n=compatCount(compatChecks(s,CAT,false)),miss=SLOTS.filter(function(x){return priceOfSlot(x[0],s[x[0]],{},CAT,s)===null;}).length;return {s:s,total:miss?null:buildCost(s,{},CAT,0)+(Number(i.data?.fanCost)||0),note:n.fail?"Parts clash":miss?miss+(miss===1?" part has":" parts have")+" no price today":""};
 }
 function renderSaved(){
   var box=byId("savedList");if(!box)return;var items=BKStore.list();
@@ -105,12 +105,12 @@ function renderSaved(){
 function renderPrices(){if(!READY.parts)return;needLaptops().then(needHistory).then(function(){renderMoves();renderSaved();}).catch(function(){byId("moveList").innerHTML="<li class='saved-empty'>The price history didn't load. Check your connection and open this page again.</li>";});renderMoves();renderSaved();}
 function saveBuild(){
   ensureDesktop();var parts={};SLOTS.forEach(function(x){var c=CAT[x[0]][sel[x[0]]];parts[x[0]]=c?c.id:null;});
-  var g=CAT.gpu[sel.gpu],total=buildCost(sel,{},CAT,0),id=SLOTS.map(function(x){return parts[x[0]];}).join("|"),h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))|0;
-  BKStore.add({type:"build",id:"b"+(h>>>0).toString(36),name:CAT.cpu[sel.cpu].n+(g.includedWithCpu?"":" with "+gpuKind(g)),price:total||0,at:today(),parts:parts,data:{budget:budget,uc:uc,res:res}});
+  var g=CAT.gpu[sel.gpu],total=buildCost(sel,{},CAT,0)+fanPrice(),id=SLOTS.map(function(x){return parts[x[0]];}).join("|")+JSON.stringify(fanPrefs.build),h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))|0;
+  BKStore.add({type:"build",id:"b"+(h>>>0).toString(36),name:CAT.cpu[sel.cpu].n+(g.includedWithCpu?"":" with "+gpuKind(g)),price:total||0,at:today(),parts:parts,data:{fans:fanPrefs.build,fanCost:fanPrice(),budget:budget,uc:uc,res:res}});
 }
 function openSavedBuild(id){
   var i=BKStore.list("build").filter(function(x){return x.id===id;})[0],b=i&&savedBuild(i);if(!b)return;
-  budget=clampDesktopBudget(i.data&&i.data.budget||budget);uc=safeEnum(i.data&&i.data.uc,DESKTOP_USES,uc);res=safeNum(i.data&&i.data.res,DESKTOP_RES,res);manual={};lockedMap={};ownedMap={};SLOTS.forEach(function(x){manual[x[0]]=b.s[x[0]];lockedMap[x[0]]=true;});
+  fanPrefs.build=safeFans(i.data?.fans||{cap:0});budget=clampDesktopBudget(i.data&&i.data.budget||budget);uc=safeEnum(i.data&&i.data.uc,DESKTOP_USES,uc);res=safeNum(i.data&&i.data.res,DESKTOP_RES,res);manual={};lockedMap={};ownedMap={};SLOTS.forEach(function(x){manual[x[0]]=b.s[x[0]];lockedMap[x[0]]=true;});
   renderDesktop();switchTab("build",true);
 }
 function bindHome(){

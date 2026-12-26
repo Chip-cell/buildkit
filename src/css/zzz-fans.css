@@ -1,0 +1,28 @@
+
+.fan-panel{margin:12px 0;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:14px;min-width:0}
+.fan-panel summary{cursor:pointer;padding:11px 12px;font-weight:650}
+.fan-panel summary span{float:right;color:var(--teal);font-size:13px}
+.fan-body{padding:0 12px 12px;display:grid;gap:8px}
+.fan-body p{font-size:12px;line-height:1.45;margin:0;color:var(--muted)}
+.fan-body label,.fan-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+.fan-body select,.fan-actions button{font:inherit;border:1px solid var(--line);color:inherit;background:var(--panel);border-radius:8px;min-height:35px;padding:4px 8px;cursor:pointer}
+.fan-actions button{flex:auto}.fan-actions button[aria-pressed=true]{color:white;background:#155e63}
+.fan-body select{width:122px;max-width:55%}
+
+
+.fan-panel sup,.fan-panel .fan-tip,.fan-bill a{color:var(--teal)}
+.fan-panel .fan-tip{font-weight:550}
+.fan-body input{max-width:52%;width:135px;min-width:0;background:var(--panel);border:1px solid var(--line);color:inherit;border-radius:8px;padding:10px;font:inherit}
+.fan-body .fan-product{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.fan-product select{width:100%;max-width:100%}
+.fan-body>*{min-width:0}
+.fan-bill{border-block:1px solid var(--line);padding:10px 0;display:grid;gap:4px;font-size:13px}
+.fan-bill a{text-decoration:underline}
+.fan-mounts summary{padding:6px 0;font-size:13px}
+.fan-mounts label{margin:6px 0}
+.split-fan{background:#bc8b42;min-width:3px}
+.fan-receipt{margin:14px 0;padding:12px 0;border-block:1px solid var(--line);display:grid;gap:5px}
+.fan-receipt button{padding:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;color:var(--teal);border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:650;text-align:left}
+.fan-receipt button:hover{text-decoration:underline}
+.fan-receipt button b{font-size:16px}
+.fan-receipt small{font-size:13px;line-height:1.45;color:var(--muted)}

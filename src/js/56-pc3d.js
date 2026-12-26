@@ -10,7 +10,7 @@ var PC3D_SAY={
   open:"The glass panel is off. Tap a part to see its name.",
   xray:"The case is see-through, so you can see where everything sits.",
   exploded:"Every part pulled apart. Tap one to see its name.",
-  airflow:"Teal air goes in and amber air comes out. An illustration with the fans in their usual places, not a measurement."
+  airflow:"Teal shows intake and amber shows exhaust. Airflow is illustrative, not a CFD simulation."
 };
 /* The closest shape for each part. `notes` says in plain words where the 3D PC differs from the real parts. */
 function pc3dBuild(it){
@@ -34,10 +34,9 @@ function pc3dBuild(it){
   }
   b.psu=/SFX-?L/i.test(it.psu.n)?"sfxl":/SFX/i.test(it.psu.n)?"sfx":"atx";b.psuMod=/full/i.test(it.psu.modular||"")?"full":/semi/i.test(it.psu.modular||"")?"semi":"non";
   b.m2=it.ssd.interface==="SATA"?0:1;b.ssd25=it.ssd.interface==="SATA"?1:0;b.m2hs=false;b.hdd35=0;
-  var f=k.includedFans;if(!Number.isFinite(f))f=k.fans||0;
-  b.rear=f?"1x120":"0";b.front=f>1?Math.min(3,f-1)+"x120":"0";b.top=f>4?"1x120":"0";b.bottom=b.side="0";
-  notes.push(f?"The case comes with "+f+(f===1?" fan. Makers rarely say where it sits, so it is drawn":" fans. Makers rarely say where they sit, so they are drawn")+" in the usual place.":"The case comes without fans, so none are drawn.");
-  return {build:b,notes:notes};
+  const f=fanLayout(it,b);
+  notes.push(f.included+" case fans included. "+fanLine(f)+". Mounts are approximate.");
+  return {build:{...f.b,case:b.case,gpu:b.gpu,cooler:b.cooler},notes,fans:f};
 }
 var PC3D_LOAD=null;
 function pc3dLoad(){
@@ -102,8 +101,8 @@ function picSet(it){
   PIC.it=it;if(!PIC.v){picAuto();return;}
   window.clearTimeout(PIC.timer);PIC.timer=window.setTimeout(function(){if(PIC.v)pc3dSet(PIC.v,PIC.it);},90);
 }
-function mount3D(it){picInit();PIC.home=it;if(PIC.on&&PIC.where==="home")picSet(it);}
-function mountBuild3D(it){picInit();PIC.build=it;if(PIC.on&&PIC.where==="build")picSet(it);}
+function mount3D(it){fanPanel("homeFans",it);picInit();PIC.home=it;if(PIC.on&&PIC.where==="home")picSet(it);}
+function mountBuild3D(it){fanPanel("buildFans",it);picInit();PIC.build=it;if(PIC.on&&PIC.where==="build")picSet(it);}
 /* Called when the visitor changes section. The same 3D PC moves with them, so only one is ever running in the page. */
 function picTab(name){
   picInit();if(!PIC.on)return;
@@ -168,7 +167,7 @@ function openPC3D(){
   var bad=function(){if(run!==BIG.run)return;BIG.v=null;bigParts();byId("pcWait").hidden=false;byId("pcControls").hidden=true;byId("pcWait").querySelector("p").textContent="3D could not start on this device. Your parts are still in the list.";};
   pc3dOpen(host,BIG.it,{labels:window.matchMedia("(min-width:941px)").matches,zoom:true,label:"Your PC in 3D. Arrow keys turn it, plus and minus zoom.",onSelect:function(p){bigPick(PC3D_FROM[p]||p,true);}},bad).then(function(v){
     if(run!==BIG.run||!d.open){pc3dEnd(v);return;}
-    BIG.v=v;byId("pcWait").hidden=true;byId("pcControls").hidden=false;byId("pcNotes").innerHTML=pc3dSet(v,BIG.it).map(function(x){return "<li>"+esc(x)+"</li>";}).join("");bigParts();if(BIG.sel)v.select(PC3D_TO[BIG.sel]||BIG.sel,true);
+    BIG.v=v;fanPanel("viewFans",BIG.it);byId("pcWait").hidden=true;byId("pcControls").hidden=false;byId("pcNotes").innerHTML=pc3dSet(v,BIG.it).map(function(x){return "<li>"+esc(x)+"</li>";}).join("");bigParts();if(BIG.sel)v.select(PC3D_TO[BIG.sel]||BIG.sel,true);
   }).catch(bad);
 }
 function closePC3D(){

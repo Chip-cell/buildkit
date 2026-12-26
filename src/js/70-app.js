@@ -415,7 +415,7 @@ function routeFromHash(){
 }
 window.addEventListener("popstate",function(){routeFromHash();});
 
-function buildState(){return {version:6,budget:budget,uc:uc,res:res,homeBudget:homeBudget,homeUc:homeUc,homeRes:homeRes,goal:goal,aside:aside,includeWindows:includeWindows,wifiReq:wifiReq,manual:manualToIds(manual),locked:lockedMap,owned:ownedMap,lbudget:lbudget,luc:luc,lpri:lpri};}
+function buildState(){return {version:6,fanPrefs,budget:budget,uc:uc,res:res,homeBudget:homeBudget,homeUc:homeUc,homeRes:homeRes,goal:goal,aside:aside,includeWindows:includeWindows,wifiReq:wifiReq,manual:manualToIds(manual),locked:lockedMap,owned:ownedMap,lbudget:lbudget,luc:luc,lpri:lpri};}
 /* THE LOST-PICKS BUG. `manual` holds catalogue INDEXES while the page runs, and it was
    saved and shared that way -- but restore() only accepts component IDS (safePartMap), so
    every hand-picked part was silently dropped on reload and from every share link; a lock
@@ -508,7 +508,7 @@ function restore(){
          from an older session (or a hand-edited share link) can carry a budget outside the
          CURRENT valid range; without this, restore() could set a `budget`/`homeBudget` the
          ₹30K-₹10L slider itself cannot represent. */
-      budget=clampDesktopBudget(s.budget||budget);uc=safeEnum(s.uc,DESKTOP_USES,uc);res=safeNum(s.res,DESKTOP_RES,res);homeBudget=clampDesktopBudget(s.homeBudget||homeBudget);homeUc=s.homeUc||homeUc;homeRes=s.homeRes||homeRes;
+      fanPrefs={home:safeFans(s.fanPrefs?.home),build:safeFans(s.fanPrefs?.build)};budget=clampDesktopBudget(s.budget||budget);uc=safeEnum(s.uc,DESKTOP_USES,uc);res=safeNum(s.res,DESKTOP_RES,res);homeBudget=clampDesktopBudget(s.homeBudget||homeBudget);homeUc=s.homeUc||homeUc;homeRes=s.homeRes||homeRes;
       goal=safeEnum(s.goal,GOAL_ORDER,"balanced");aside=safeAside(s.aside);includeWindows=!!s.includeWindows;wifiReq=!!s.wifiReq;manual=safeManualMap(s.manual);lockedMap=safePartMap(s.locked);ownedMap=safePartMap(s.owned);
       lbudget=Math.max(LAPTOP_BUDGET_MIN,Math.min(LAPTOP_BUDGET_MAX,Math.round((s.lbudget||lbudget)/LAPTOP_BUDGET_STEP)*LAPTOP_BUDGET_STEP));
       /* rev 6 BUGFIX — luc became a single string in rev 5, but restore() still ran it through
@@ -533,7 +533,7 @@ function restore(){
      a reload on the Build tab reset Wi-Fi, complete setup, Windows and every locked,
      owned and hand-picked part to empty, then persisted that over the saved build. Only a
      real share link (which always carries b=) may override saved state. */
-  if(!isShareHash())return;var p=new URLSearchParams(location.hash.slice(1));budget=clampDesktopBudget(p.get("b")||budget);res=safeNum(p.get("r"),DESKTOP_RES,res);uc=safeEnum(p.get("u"),DESKTOP_USES,uc);goal=safeEnum(p.get("g"),GOAL_ORDER,"balanced");aside=safeAside({monitor:p.get("am"),desk:p.get("ad"),ups:p.get("au")});includeWindows=p.get("w")==="1";wifiReq=p.get("f")==="1";try{
+  if(!isShareHash())return;var p=new URLSearchParams(location.hash.slice(1));fanPrefs.build=safeFans(p.get("fans"));budget=clampDesktopBudget(p.get("b")||budget);res=safeNum(p.get("r"),DESKTOP_RES,res);uc=safeEnum(p.get("u"),DESKTOP_USES,uc);goal=safeEnum(p.get("g"),GOAL_ORDER,"balanced");aside=safeAside({monitor:p.get("am"),desk:p.get("ad"),ups:p.get("au")});includeWindows=p.get("w")==="1";wifiReq=p.get("f")==="1";try{
     /* A share link is attacker-controllable. Parse, then keep only recognised slots and
        well-formed component ids; validateRestoredDesktopBuild() drops anything that is
        shaped right but does not exist in the catalogue. */
@@ -548,7 +548,7 @@ function copyPageLink(button,hash){
   var url=location.href,was=button.textContent,done=function(t){button.textContent=t;setTimeout(function(){button.textContent=was;},1600);};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){done("Link copied");},function(){window.prompt("Copy this link",url);});else window.prompt("Copy this link",url);
 }
-function shareHash(){return "b="+budget+"&r="+res+"&u="+uc+"&g="+goal+"&am="+aside.monitor+"&ad="+aside.desk+"&au="+aside.ups+"&w="+(includeWindows?1:0)+"&f="+(wifiReq?1:0)+"&p="+encodeURIComponent(JSON.stringify(manualToIds(manual)))+"&o="+encodeURIComponent(JSON.stringify(ownedMap))+"&l="+encodeURIComponent(JSON.stringify(lockedMap));}
+function shareHash(){return "b="+budget+"&r="+res+"&u="+uc+"&g="+goal+"&fans="+encodeURIComponent(JSON.stringify(fanPrefs.build))+"&am="+aside.monitor+"&ad="+aside.desk+"&au="+aside.ups+"&w="+(includeWindows?1:0)+"&f="+(wifiReq?1:0)+"&p="+encodeURIComponent(JSON.stringify(manualToIds(manual)))+"&o="+encodeURIComponent(JSON.stringify(ownedMap))+"&l="+encodeURIComponent(JSON.stringify(lockedMap));}
 
 /* What the leftover money could have bought, and why it did not. */
 function leftoverNote(s,budget,total){
@@ -559,7 +559,7 @@ function leftoverNote(s,budget,total){
 function renderGoals(){
   var held=Object.keys(manual).length>0,builds=goalBuilds(budget,uc,res,manual,ownedMap,CAT,setupCost(),wifiReq);
   byId("goals").innerHTML=builds.map(function(b){
-    var s=b.s,g=CAT.gpu[s.gpu],total=Number.isFinite(b.total)?fmt(b.total):"Price unknown";
+    var s=b.s,g=CAT.gpu[s.gpu],total=Number.isFinite(b.total)?fmt(b.total+fanPrice(b.s)):"Price unknown";
     return "<button type='button' class='goal' data-goal='"+b.goal.key+"' aria-pressed='"+(b.goal.key===goal)+"'><span class='goal-name'>"+esc(b.goal.name)+"</span><span class='goal-price'>"+total+"</span><span class='goal-line'>"+esc(b.goal.key==="upgradeable"&&!SOCKET_FUTURE[CAT.cpu[s.cpu].socket]?"Spare power for a bigger card later. No newer processors are coming for this socket.":b.goal.line)+"</span>"+
       "<span class='goal-parts'>"+[CAT.cpu[s.cpu].n.replace(/^(AMD|Intel) /,""),g.includedWithCpu?"Built-in graphics":gpuKind(g),CAT.ram[s.ram].gb+"GB "+CAT.ram[s.ram].ddr+(ramSticksCount(CAT.ram[s.ram])===1?", one stick":""),driveSize(CAT.ssd[s.ssd])+" drive"].map(esc).join("<br>")+"</span></button>";
   }).join("");
@@ -592,7 +592,7 @@ function desktopEstimatedTotal(){
 var ASIDE_KEYS=["monitor","desk","ups"];
 function safeAside(o){var out={};ASIDE_KEYS.forEach(function(k){var n=Math.round(Number(o&&o[k]));out[k]=n>0?Math.min(300000,n):0;});return out;}
 function setupCost(){return ASIDE_KEYS.reduce(function(t,k){return t+(aside[k]||0);},0)+(includeWindows&&PRICES&&PRICES.setup&&PRICES.setup.windows?PRICES.setup.windows.price:0);}
-function desktopTotal(){return buildTotalWithOwned(sel,ownedMap,CAT,setupCost());}
+function desktopTotal(){return buildTotalWithOwned(sel,ownedMap,CAT,setupCost())+fanPrice();}
 function desktopChecks(){return compatChecks(sel,CAT,wifiReq);}
 /* The builder works out hundreds of PCs. It waits until something needs it, so the first screen stays quick on a slow phone. */
 var deskDone=false;
@@ -615,7 +615,7 @@ function renderDesktop(){
   var note=byId("budgetNote");if(estTotal!==null){note.className="budget-note";note.textContent="This total is an estimate because at least one part has no confirmed price. "+(estTotal>budget?"It is about "+fmt(estTotal-budget)+" over budget. ":"")+"Check that part before you buy.";}else if(!Number.isFinite(total)){note.className="budget-note bad";note.textContent="One or more selected parts has no verified price. Mark an already-owned part or choose a priced alternative.";}else if(total>budget&&sel&&sel.__noFit===true){note.className="budget-note bad";note.textContent="No complete PC fits "+fmt(budget)+" at current prices. The least expensive one that works together costs "+fmt(total)+".";}
   else if(total>budget){note.className="budget-note bad";note.textContent="This selection is "+fmt(total-budget)+" over budget.";}
   else{note.className="budget-note ok";note.textContent=leftoverNote(sel,budget,total);}
-  renderSlots();
+  byId("fanBreakdown").innerHTML=fanReceipt(pc3dBuild(homeParts(sel)).fans,"buildFans");renderSlots();
   byId("compat").innerHTML=compatMarkup(checks,count);
   renderGoals();
   byId("outlook").innerHTML=buildOutlook(sel,CAT).map(function(o){return "<div class='ol-row'><dt>"+esc(o[0])+"</dt><dd><b>"+esc(o[1])+"</b> "+esc(o[2])+"</dd></div>";}).join("");
@@ -1795,7 +1795,7 @@ window.addEventListener("scroll",updateGuideProgress,{passive:true});
        manual change can wrongly treat that fresh, non-owned part as a hard-held owned constraint. */
     manual={};lockedMap={};ownedMap={};BK_ESTIMATE_POOL=false;clearRepairState();renderDesktop();});});document.querySelectorAll("[data-res]").forEach(function(b){b.addEventListener("click",function(){res=+b.dataset.res;manual={};lockedMap={};ownedMap={};BK_ESTIMATE_POOL=false;clearRepairState();renderDesktop();});});document.querySelectorAll("[data-aside]").forEach(function(b){b.addEventListener("change",function(){aside[b.dataset.aside]=b.value;aside=safeAside(aside);renderDesktop();});});byId("goals").addEventListener("click",function(e){var b=e.target.closest("[data-goal]");if(!b)return;goal=b.dataset.goal;renderDesktop();var again=document.querySelector("[data-goal='"+goal+"']");if(again)again.focus({preventScroll:true});});byId("wifiReq").addEventListener("change",function(e){wifiReq=e.target.checked;renderDesktop();});byId("windowsReq").addEventListener("change",function(e){includeWindows=e.target.checked;renderDesktop();});
   var repairNoteEl=byId("repairNote");if(repairNoteEl)repairNoteEl.addEventListener("click",function(e){var btn=e.target.closest("[data-repair-unlock]");if(!btn)return;btn.dataset.repairUnlock.split(",").forEach(function(s){if(lockedMap[s]){lockedMap[s]=false;if(!ownedMap[s])delete manual[s];}});resolveManualSelectionChange(btn.dataset.repairRetrySlot,+btn.dataset.repairRetryIndex);});
-  byId("saveBuildBtn").addEventListener("click",function(){persist();saveBuild();bkSay("Build saved. It is on the Prices page.");byId("saveBuildBtn").textContent="Saved";setTimeout(function(){byId("saveBuildBtn").textContent="Save";},1200);});byId("resetBuildBtn").addEventListener("click",function(){budget=100000;uc="aaa";res=1080;goal="balanced";aside=safeAside();includeWindows=false;wifiReq=false;manual={};lockedMap={};ownedMap={};BK_ESTIMATE_POOL=false;clearRepairState();
+  byId("saveBuildBtn").addEventListener("click",function(){persist();saveBuild();bkSay("Build saved. It is on the Prices page.");byId("saveBuildBtn").textContent="Saved";setTimeout(function(){byId("saveBuildBtn").textContent="Save";},1200);});byId("resetBuildBtn").addEventListener("click",function(){fanPrefs.build=safeFans();budget=100000;uc="aaa";res=1080;goal="balanced";aside=safeAside();includeWindows=false;wifiReq=false;manual={};lockedMap={};ownedMap={};BK_ESTIMATE_POOL=false;clearRepairState();
     /* Storage can be blocked (privacy settings); a throw here used to abandon the reset
        half-way with the old build still on screen. persist() already guards the same way. */
     try{localStorage.removeItem("buildkit_state");}catch(ignore){}
@@ -1808,7 +1808,7 @@ byId("homeBudget").addEventListener("input",function(e){
   byId("homeBudgetOut").textContent=fmt(homeBudget);
   if(homeRaf)return;
   homeRaf=requestAnimationFrame(function(){homeRaf=0;renderHomeLive();});
-});document.querySelectorAll("[data-home-uc]").forEach(function(b){b.addEventListener("click",function(){homeUc=b.dataset.homeUc;renderHomeLive();});});document.querySelectorAll("[data-home-res]").forEach(function(b){b.addEventListener("click",function(){homeRes=+b.dataset.homeRes;renderHomeLive();});});byId("openFullBuild").addEventListener("click",function(){budget=homeBudget;uc=homeUc;res=homeRes;manual={};lockedMap={};ownedMap={};pendingRepairConflict=null;lastDesktopRepair=null;restoredBuildWarning=null;renderDesktop();renderDesktopRepairNote();switchTab("build",true);});
+});document.querySelectorAll("[data-home-uc]").forEach(function(b){b.addEventListener("click",function(){homeUc=b.dataset.homeUc;renderHomeLive();});});document.querySelectorAll("[data-home-res]").forEach(function(b){b.addEventListener("click",function(){homeRes=+b.dataset.homeRes;renderHomeLive();});});byId("openFullBuild").addEventListener("click",function(){fanPrefs.build=safeFans(fanPrefs.home);budget=homeBudget;uc=homeUc;res=homeRes;manual={};lockedMap={};ownedMap={};pendingRepairConflict=null;lastDesktopRepair=null;restoredBuildWarning=null;renderDesktop();renderDesktopRepairNote();switchTab("build",true);});
   /* rev 2 — SLIDER RENDER SCHEDULING.
      The handler was already rAF-coalesced, which caps this at one render per frame. That
      was ample at 147 laptops; at 588 a single renderLaptops() measures ~20ms median and

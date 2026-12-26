@@ -79,7 +79,7 @@ context.BRAND_BAR_BUILT=true;context.lsort='recent';context.renderLaptops();
 assert(nodes.lresults.innerHTML.includes('Showing 30 of'));
 context.laptopVisibleLimit=60;context.renderLaptops(true);assert(nodes.lresults.innerHTML.includes('Showing 60 of'));
 assert(!context.renderLaptopCard(context.LAPTOPS.find(x=>x.id==='lap_asus_x1607ca_mb350ws'),'').includes('View Deal'));
-for(const id of ['homeBudget','homeBudgetOut','homeBuildPreview','rigPic','rigSplit'])nodes[id]=element();
+for(const id of ['homeBudget','homeBudgetOut','homeBuildPreview','rigPic','rigSplit','homeFans'])nodes[id]=element();
 const optimize=context.optimizeDesktop;context.optimizeDesktop=()=>null;context.homeBudget=220000;context.renderHomeLive();
 assert.equal(nodes.homeBudget.value,220000);assert.equal(nodes.homeBudgetOut.textContent,'₹2,20,000');
 assert(nodes.homeBuildPreview.innerHTML.includes("don't add up to a full PC"));
