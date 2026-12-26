@@ -1,6 +1,6 @@
 # BuildKit platform upgrade: gap analysis, plan and limits
 
-Written 24 December 2026, updated 25 December for the branch `phase-3`. Nothing on this branch is live until the owner approves it.
+Written 24 December 2026, updated 26 December. Phases 1 to 3 are approved. New work goes on its own branch until the owner approves it.
 
 ## Where the site stood
 

@@ -356,7 +356,7 @@ function switchTab(name,focus,skipHash){
   }
   if(focus){var p=byId("tab-"+name);if(p){p.setAttribute("tabindex","-1");p.focus({preventScroll:true});}}
   window.scrollTo(0,0);
-  currentTab=name;
+  currentTab=name;picTab(name);
   /* §38 — only recompute the section that is actually visible. */
   if(READY.parts&&!READY.laptops&&name!=="home"&&name!=="build"&&name!=="guide")needLaptops().catch(function(){});
   if(name!=="home"&&name!=="laptop"&&name!=="guide"&&name!=="quiz")ensureDesktop();
@@ -1010,7 +1010,7 @@ function bindPartCombo(input){
   if(wrap)wrap.addEventListener("focusout",function(){window.setTimeout(function(){if(!wrap.contains(document.activeElement))closePartCombo(k,true);},0);});
 }
 function renderSlots(){
-  var rig=byId("buildRig");if(rig&&sel)rig.innerHTML=rigDrawing(homeParts(sel));
+  if(sel)mountBuild3D(homeParts(sel));
   byId("slots").innerHTML=SLOTS.map(function(sl){
     var k=sl[0],item=(CAT[k]||[])[sel[k]]||null,p=priceOfSlot(k,sel[k],ownedMap,CAT,sel),warning=componentValueWarning(k,item),value=partSearch[k]||(item?item.n:"");
     return "<div class='slot'><div class='cat'>"+sl[1]+"</div><div class='slot-main'><div class='part-combo'><input type='search' class='part-combo-input' data-part-combo='"+k+"' value='"+esc(value)+"' placeholder='Search or choose "+esc(sl[1])+"' role='combobox' aria-autocomplete='list' aria-expanded='false' aria-controls='part-list-"+k+"' aria-label='Search or choose "+esc(sl[1])+"' autocomplete='off' spellcheck='false'><button type='button' class='part-combo-toggle' data-part-toggle='"+k+"' aria-label='Show all "+esc(sl[1])+" options' aria-expanded='false' aria-controls='part-list-"+k+"'>▾</button><div class='part-menu' id='part-list-"+k+"' data-part-menu='"+k+"' role='listbox' aria-label='"+esc(sl[1])+" options' hidden></div></div><div class='part-count' id='part-count-"+k+"' aria-live='polite'>"+(CAT[k]||[]).length+" options available</div><div class='slot-controls'><button type='button' data-lock='"+k+"' class='"+(lockedMap[k]?"active":"")+"'>"+(lockedMap[k]?"Locked":"Lock")+"</button><button type='button' data-own='"+k+"' class='"+(ownedMap[k]?"active":"")+"'>"+(ownedMap[k]?"Owned · ₹0":"I own this")+"</button></div>"+componentLinkActions(item)+"<div class='pricecheck'>"+esc(priceNote(k,item))+(warning?"<br><span class='value-warning'>"+warning+"</span>":"")+"</div></div><div class='pr-col'>"+(p===null&&partIsEst(item)?estMoney(componentPrice(item),true):money(p))+"</div></div>";
@@ -1057,7 +1057,7 @@ function laptopUpgradeability(L){
   var score=0,parts=[];
   if(L&&L.ssdUpgradeable===true){score+=1;parts.push("replaceable SSD");}
   if(L&&Number.isFinite(L.storageSlots)&&L.storageSlots>=2){score+=1;parts.push("at least two storage slots; free slot not confirmed");}
-  if(L&&L.ramSoldered===false){score+=2;parts.push("upgradeable RAM");}
+  if(L&&L.ramSoldered===false){score+=2;parts.push("upgradeable RAM");}else if(L&&L.ramSoldered&&L.ramSlots>0){score+=2;parts.push("a memory slot beside the soldered memory");}
   if(L&&L.wifiUpgradeable===true){score+=1;parts.push("replaceable Wi-Fi card");}
   return {score:score,parts:parts,summary:parts.length?parts.join(" · "):L&&L.ramSoldered===true&&L.ssdUpgradeable===false?"Memory and storage cannot be upgraded later.":"Not stated. Check the service manual for this model."};
 }

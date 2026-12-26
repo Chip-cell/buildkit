@@ -1,0 +1,147 @@
+[
+ {
+  "id": "lap_fk_e1a2e60c9b",
+  "values": {
+   "pn": "M1607GA-MB029WS",
+   "family": "Vivobook 16",
+   "modelName": "Vivobook 16 M1607GA-MB029WS",
+   "ramType": "DDR5",
+   "ramSoldered": true,
+   "ramSlots": 1,
+   "storageSlots": 1,
+   "ssdUpgradeable": true,
+   "res": "1920×1200",
+   "refreshHz": 60,
+   "panelType": "IPS-level",
+   "brightness": 300,
+   "colorCoverage": "45% NTSC",
+   "batteryWh": 42,
+   "weight": 1.88,
+   "ports": "2 × USB-C 3.2 Gen 1 (display and charging); 2 × USB-A 3.2 Gen 1; HDMI 2.1; 3.5mm headphone",
+   "wifi": "Wi-Fi 6 (2×2) + Bluetooth 5.4",
+   "webcam": "1080p IR camera with privacy shutter",
+   "warranty": "1 Year Onsite Warranty",
+   "specSource": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+   "specSourceNote": "Exact India model page checked 2026-12-26.",
+   "evidenceConfidence": "Specifications from ASUS India's page for this exact model. Price from its own Flipkart page.",
+   "recordStatus": "CATALOGUE_AND_PRICE_VERIFIED",
+   "strengths": [
+    "16GB of memory, and a slot to add another 16GB.",
+    "The processor is a 2026 model with six cores."
+   ],
+   "downsides": [
+    "The 42Wh battery is small for a 16-inch laptop.",
+    "The screen covers 45% NTSC, so colours look muted. Not for photo or video work.",
+    "No separate graphics chip, so it is not for new games."
+   ],
+   "categoryTags": [
+    "Students",
+    "Office"
+   ]
+  },
+  "fieldEvidence": {
+   "pn": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "ramType": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "ramSoldered": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "ramSlots": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "storageSlots": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "ssdUpgradeable": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "res": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "refreshHz": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "panelType": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "brightness": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "colorCoverage": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "batteryWh": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "weight": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "ports": {
+    "sourceUrl": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-m1607/techspec/",
+    "checkedAt": "2026-12-26",
+    "scope": "M1607GA model line in India",
+    "method": "Maker's specification page. The store page names the HDMI port in two ways, so the specification page is used"
+   },
+   "wifi": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "webcam": {
+    "sourceUrl": "https://in.store.asus.com/rog/asus-vivobook-16-m1607ga-mb029ws-ai-laptop-html.html",
+    "checkedAt": "2026-12-26",
+    "scope": "Exact model on ASUS India's store page",
+    "method": "Maker's page for this exact model number"
+   },
+   "warranty": {
+    "sourceUrl": "https://www.flipkart.com/asus-vivobook-16-2026-ai-pc-office-2024-m365-basic-copilot-amd-ryzen-7-hexa-core-445-16-gb-512-gb-ssd-windows-11-home-m1607ga-mb029ws-thin-light-laptop/p/itm2d63dd66b4319",
+    "checkedAt": "2026-12-26",
+    "scope": "This listing",
+    "method": "Flipkart product page"
+   }
+  }
+ }
+]

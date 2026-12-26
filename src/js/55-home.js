@@ -11,33 +11,17 @@ function partSizeNote(k,it,s){
   if(k==="psu")return it.w+"W.";if(k==="cpu")return it.cores+" cores, "+it.threads+" threads.";if(k==="ssd")return driveSize(it)+", PCIe "+it.gen+".0.";
   return it.ff+" case, "+it.fans+" fans included.";
 }
-/* A side view with the board, card, drive and power supply at one scale (1 unit = 1mm). A dashed outline means the maker gives no size. */
-function rigDrawing(s){
-  var ff=/ITX/.test(s.mobo.ff)?[170,170]:/mATX|Micro/i.test(s.mobo.ff)?[244,244]:[244,305],clr=s.kase.gpuClearanceMm||330,W=clr+58,H=Math.max(ff[1],244)+178,x0=(460-W)/2,y0=(500-H)/2,bx=x0+20,by=y0+34,p=[],own=s.gpu.includedWithCpu,known=Number.isFinite(s.gpu.lengthMm),len=own?0:known?s.gpu.lengthMm:Math.min(clr-20,s.gpu.tdp>=280?320:s.gpu.tdp>=180?270:230),slots=(s.gpu.thicknessSlots||s.gpu.slots||2.2)*20,n=ramSticksCount(s.ram)||2,cx=bx+92,cy=by+78;
-  var part=function(k,body){p.push("<g class='rig-"+k+"' data-rig='"+k+"'>"+body+"</g>");},box=function(x,y,w,h,r,c){return "<rect x='"+x.toFixed(1)+"' y='"+y.toFixed(1)+"' width='"+w.toFixed(1)+"' height='"+h.toFixed(1)+"' rx='"+(r||0)+"'"+(c?" class='"+c+"'":"")+"/>";},fan=function(x,y,r){var b="";for(var i=0;i<7;i++){var a=i*Math.PI*2/7;b+="M"+x.toFixed(1)+" "+y.toFixed(1)+"q"+(Math.cos(a+0.5)*r*0.55).toFixed(1)+" "+(Math.sin(a+0.5)*r*0.55).toFixed(1)+" "+(Math.cos(a)*r*0.86).toFixed(1)+" "+(Math.sin(a)*r*0.86).toFixed(1);}return "<circle cx='"+x.toFixed(1)+"' cy='"+y.toFixed(1)+"' r='"+r+"' class='rig-fan'/><path d='"+b+"' class='rig-blade'/><circle cx='"+x.toFixed(1)+"' cy='"+y.toFixed(1)+"' r='"+(r*0.24).toFixed(1)+"' class='rig-hub'/>";};
-  var fans="",count=Math.min(3,s.kase.fans||0);for(var f=0;f<count;f++)fans+=box(x0+W-34,y0+24+f*126,25,120,4,"rig-fanbox");
-  part("kase",box(x0,y0,W,H,16,"rig-shell")+box(x0+9,y0+9,W-18,H-18,9,"rig-inner")+fans+"<path class='rig-shroud' d='M"+(x0+9).toFixed(1)+" "+(y0+H-104)+"H"+(x0+W-9).toFixed(1)+"'/>");
-  part("mobo",box(bx,by,ff[0],ff[1],5,"rig-board")+box(bx+3,by+14,26,96,4,"rig-io")+box(bx+40,by+12,104,18,4,"rig-vrm")+box(bx+46,by+ff[1]-34,54,22,3,"rig-vrm"));
-  part("cpu",box(cx-20,cy-20,40,40,3,"rig-die"));
-  part("cool",radiatorOf(s.cool)?box(x0+34,y0+13,Math.min(W-80,radiatorOf(s.cool)+34),24,4,"rig-rad")+"<path class='rig-tube' d='M"+(cx+20)+" "+(cy-8)+"C"+(cx+90)+" "+(cy-30)+" "+(cx+70)+" "+(y0+58)+" "+(cx+66)+" "+(y0+38)+"M"+(cx+20)+" "+(cy+8)+"C"+(cx+112)+" "+(cy-14)+" "+(cx+94)+" "+(y0+60)+" "+(cx+90)+" "+(y0+38)+"'/><circle cx='"+cx+"' cy='"+cy+"' r='31' class='rig-pump'/><circle cx='"+cx+"' cy='"+cy+"' r='21' class='rig-ring'/>":fan(cx,cy,s.cool.cls>0||s.cool.coolH>100?52:42));
-  var ram="";for(var r=0;r<n;r++)ram+=box(bx+166+r*13,by+18,8,Math.min(133,ff[1]-60),2,"rig-stick");part("ram",ram);
-  part("ssd",box(bx+58,by+158,80,22,2,"rig-m2"));
-  if(!own){var gy=Math.min(by+ff[1]-slots-6,by+188);part("gpu",box(x0+13,gy,len,slots,6,known?"rig-card":"rig-card rig-guess")+box(x0+13,gy,5,slots+10,1,"rig-bracket")+(len>200?fan(x0+13+len*0.27,gy+slots/2,Math.min(slots/2-4,24))+fan(x0+13+len*0.62,gy+slots/2,Math.min(slots/2-4,24)):fan(x0+13+len*0.45,gy+slots/2,Math.min(slots/2-4,24)))+"<path class='rig-rule' d='M"+(x0+13)+" "+(gy+slots+22).toFixed(1)+"H"+(x0+13+clr-6).toFixed(1)+"m0-5v10M"+(x0+13)+" "+(gy+slots+17).toFixed(1)+"v10'/><text class='rig-note' x='"+(x0+13+clr-10)+"' y='"+(gy+slots+38).toFixed(1)+"' text-anchor='end'>"+(known?len+"mm card, ":"card length not published, ")+clr+"mm of room</text>");}
-  part("psu",box(x0+16,y0+H-96,s.psu.lengthMm||150,80,4,"rig-unit"+(s.psu.lengthMm?"":" rig-guess"))+"<text class='rig-watt' x='"+(x0+16+(s.psu.lengthMm||150)/2)+"' y='"+(y0+H-50)+"' text-anchor='middle'>"+s.psu.w+"W</text>");
-  return "<svg class='rig' viewBox='0 0 460 500' role='img' aria-label='Side view of this PC, drawn to scale: "+esc(s.kase.n)+" with "+esc(own?"no separate graphics card":s.gpu.n)+"'>"+p.join("")+"</svg>";
-}
 function homeParts(s){var o={};SLOTS.forEach(function(x){o[x[0]]=CAT[x[0]][s[x[0]]];});return o;}
 function renderHomeLive(){
   byId("homeBudget").value=homeBudget;byId("homeBudgetOut").textContent=fmt(homeBudget);byId("homeBudget").setAttribute("aria-valuetext",fmt(homeBudget));
   document.querySelectorAll("[data-home-uc]").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.homeUc===homeUc).toString());});document.querySelectorAll("[data-home-res]").forEach(function(b){b.setAttribute("aria-pressed",(+b.dataset.homeRes===homeRes).toString());});
-  var s=optimizeDesktop(homeBudget,homeUc,homeRes,{},{},{},CAT,0,false),out=byId("homeBuildPreview"),art=byId("rigArt"),split=byId("rigSplit");
+  var s=optimizeDesktop(homeBudget,homeUc,homeRes,{},{},{},CAT,0,false),out=byId("homeBuildPreview"),split=byId("rigSplit");byId("rigPic").classList.toggle("none",!s);
   if(!s){
-    art.innerHTML="<p class='rig-empty'>No complete PC at this budget</p>";split.innerHTML="";
+    split.innerHTML="";
     out.innerHTML="<p class='home-preview-title'>No complete build at "+fmt(homeBudget)+"</p><p class='home-preview-why'>The parts with a confirmed price today don't add up to a full PC for this choice. Try a higher budget or another use.</p>";return;
   }
   var it=homeParts(s),total=buildCost(s,{},CAT,0),rest=homeBudget-total,cost={};RIG_PARTS.forEach(function(p){cost[p[0]]=priceOfSlot(p[0],s[p[0]],{},CAT,s)||0;});
   var o=gameOutlook(it.cpu,it.gpu,it.ram,homeRes),n=compatCount(compatChecks(s,CAT,false)),resName=homeRes===2160?"4K":homeRes+"p";
-  art.innerHTML=rigDrawing(it);
   split.innerHTML=RIG_PARTS.filter(function(p){return cost[p[0]]>0;}).map(function(p){var share=cost[p[0]]/total*100;return "<button type='button' class='split-"+p[0]+"' data-rig='"+p[0]+"' style='flex-grow:"+share.toFixed(2)+"' ><span"+(share>=13?"":" class='sr-only'")+">"+p[1].replace("Graphics card","Graphics").replace("Power supply","Power")+"</span><b"+(share>=8?"":" class='sr-only'")+">"+Math.round(share)+"%</b></button>";}).join("");
   out.innerHTML="<div class='rig-total'><div><span class='home-preview-title'>Whole PC</span><b class='rig-price'>"+money(total)+"</b></div><p"+(rest<0?" class='rig-over'":"")+">"+(rest<0?"No complete PC fits "+fmt(homeBudget)+" at today's prices. This is the least expensive one that works, "+fmt(-rest)+" more":rest>=500?fmt(rest)+" left over":"Uses the whole budget")+". "+(n.fail?"Parts clash.":n.verify?n.verify+(n.verify===1?" detail":" details")+" to check before you buy.":"Every part is confirmed to fit.")+"</p></div>"+
     "<ul class='rig-list'>"+RIG_PARTS.map(function(p){var k=p[0],c=it[k];return "<li><button type='button' class='home-preview-cell' data-rig='"+k+"'><i class='split-"+k+"' aria-hidden='true'></i><span class='k'>"+p[1]+"</span><span class='v'>"+esc(c.n)+"</span><span class='p'>"+(cost[k]?fmt(cost[k]):"Included")+"</span><small>"+esc(partSizeNote(k,c,it))+"</small></button></li>";}).join("")+"</ul>"+
@@ -46,7 +30,7 @@ function renderHomeLive(){
   persist();
 }
 /* `from3D` stops a tap in the 3D view from being sent straight back to it. */
-function rigFocus(k,from3D){byId("tab-home").querySelectorAll("[data-rig]").forEach(function(e){e.classList.toggle("on",e.dataset.rig===k);});byId("rigArt").classList.toggle("has-on",Boolean(k));if(PIC.v&&!from3D)PIC.v.select(PC3D_TO[k]||k||null,true);}
+function rigFocus(k,from3D){byId("tab-home").querySelectorAll("[data-rig]").forEach(function(e){e.classList.toggle("on",e.dataset.rig===k);});if(PIC.v&&!from3D)PIC.v.select(PC3D_TO[k]||k||null,true);}
 /* ---------- The rest of the homepage ----------
    Sections below the first screen are drawn when the visitor gets near them. */
 var nearWaits={};

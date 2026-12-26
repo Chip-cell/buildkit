@@ -20,7 +20,7 @@ function applyPriceRechecks(data,audit,merged=()=>false){
     Object.assign(offer,{price:row.observedPrice,inStock:row.inStock,stock:observation.stock,checkedAt:audit.summary.checkedAt,listingSourced:row.fromListing===true,...(row.fromListing?{linkStatus:'LISTING_READ',sourceQuality:'STORE_LISTING'}:{exactSkuMatch:true,configurationVerified:offer.configurationVerified===false?false:true,linkStatus:'VERIFIED',linkCheckedAt:audit.summary.checkedAt,httpStatus:200,sourceQuality:'PRODUCT_PAGE'}),operatorSupplied:false,checkedFields:[...new Set([...(offer.checkedFields||[]),'sku','price','stock'])],priceEvidenceMethod:row.priceMethod});
     record.verifiedAt=audit.summary.checkedAt;
   }
-  data.priceRecheckAudit=audit.summary;
+  if(!audit.summary.partial)data.priceRecheckAudit=audit.summary;// a check of a few items does not stand for the whole catalogue
 }
 module.exports=applyPriceRechecks;
 if(require.main===module){

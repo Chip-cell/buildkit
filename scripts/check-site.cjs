@@ -51,8 +51,8 @@ nodes.laptopEvidence=element('priced');nodes.fltBrand=element('any');
 const getResults=()=>context.laptopFinderGrouped(100000,context.LAPTOPS,'all',[],'recent').inBudget;
 const priced=getResults();assert(priced.length>30);assert(!priced.some(L=>L.id===operator.id));
 assert(priced.every(L=>context.buyLinksFor(L).some(x=>x.buyable&&['TRUSTED','LISTING'].includes(context.offerTrust(x.offer)))));
-const newestPrices=fs.readdirSync(path.join(root,'data')).filter(f=>/^price-rechecks-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().at(-1),newestDay=newestPrices.slice(-15,-5);
-assert.equal(context.laptopCheckedDate(priced[0]),newestDay);
+const newestPrices=fs.readdirSync(path.join(root,'data')).filter(f=>/^price-rechecks-\d{4}-\d{2}-\d{2}\.json$/.test(f)&&!JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8')).summary.partial).sort().at(-1),newestDay=newestPrices.slice(-15,-5);
+assert(context.laptopCheckedDate(priced[0])>=newestDay,'the newest price comes first');
 nodes.laptopEvidence.value='verified';const verified=getResults();
 console.log("Evidence pools",verified.length,priced.length);assert(verified.length>=7&&verified.length<=priced.length);
 assert(verified.every(L=>context.buyLinksFor(L).some(x=>x.buyable&&context.offerTrust(x.offer)==='TRUSTED')));
@@ -79,18 +79,17 @@ context.BRAND_BAR_BUILT=true;context.lsort='recent';context.renderLaptops();
 assert(nodes.lresults.innerHTML.includes('Showing 30 of'));
 context.laptopVisibleLimit=60;context.renderLaptops(true);assert(nodes.lresults.innerHTML.includes('Showing 60 of'));
 assert(!context.renderLaptopCard(context.LAPTOPS.find(x=>x.id==='lap_asus_x1607ca_mb350ws'),'').includes('View Deal'));
-for(const id of ['homeBudget','homeBudgetOut','homeBuildPreview','rigArt','rigSplit'])nodes[id]=element();
+for(const id of ['homeBudget','homeBudgetOut','homeBuildPreview','rigPic','rigSplit'])nodes[id]=element();
 const optimize=context.optimizeDesktop;context.optimizeDesktop=()=>null;context.homeBudget=220000;context.renderHomeLive();
 assert.equal(nodes.homeBudget.value,220000);assert.equal(nodes.homeBudgetOut.textContent,'₹2,20,000');
 assert(nodes.homeBuildPreview.innerHTML.includes("don't add up to a full PC"));
 context.optimizeDesktop=optimize;
-// The homepage PC: the parts, the split and the drawing all come from the same build, and the total is the builder's total.
+// The homepage PC: the parts and the split come from the same build, and the total is the builder's total.
 for(const b of [30000,50000,75000,100000,150000,250000,500000,1000000])for(const u of ['esports','aaa','creator']){
   context.homeBudget=b;context.homeUc=u;context.homeRes=b>200000?2160:1080;context.renderHomeLive();const s=optimize(b,u,context.homeRes,{},{},{},context.CAT,0,false),h=nodes.homeBuildPreview.innerHTML;if(!s)continue;
   const it=context.homeParts(s),total=context.buildCost(s,{},context.CAT,0);assert(h.includes(context.fmt(total))&&(total<=b||s.__noFit===true&&/No complete PC fits/.test(h)),'home total at '+b);for(const k of Object.keys(it))assert(h.includes(context.esc(it[k].n)),k+' is listed at '+b);
   const shares=[...nodes.rigSplit.innerHTML.matchAll(/flex-grow:([\d.]+)/g)].reduce((n,m)=>n+Number(m[1]),0);assert(Math.abs(shares-100)<0.5,'split adds up to '+shares);
-  const art=nodes.rigArt.innerHTML;assert(!/NaN|undefined|Infinity/.test(art+h),'drawing at '+b+' '+u);
-  if(!it.gpu.includedWithCpu)assert(Number.isFinite(it.gpu.lengthMm)?art.includes(it.gpu.lengthMm+'mm card')&&!/rig-card rig-guess/.test(art):/length not published/.test(art)&&/rig-card rig-guess/.test(art),'a card without a published length is drawn dashed');
+  assert(!/NaN|undefined|Infinity/.test(h),'homepage PC at '+b+' '+u);if(!it.gpu.includedWithCpu)assert(Number.isFinite(it.gpu.lengthMm)?h.includes(it.gpu.lengthMm+'mm long'):/Length not published/.test(h),'the card says its length, or that there is none');
 }
 const newModels=additions.map(x=>x.laptop.id);
 const comparison=context.buildCompareTable([newModels[0],newModels[1]],context.LAPTOPS,context.CAT,{},100000,1080,'aaa');
@@ -167,8 +166,10 @@ const ryzen=context.CAT.cpu.find(x=>x.id==='cpu_amd_r5_5500');assert.equal(ryzen
 assert(catalogue.prices.components.cpu_amd_r5_5500.history.some(x=>x.price===6849));
 const latestAudit=JSON.parse(fs.readFileSync(path.join(root,'data',newestPrices),'utf8'));
 for(const L of context.LAPTOPS)for(const link of context.buyLinksFor(L).filter(x=>x.buyable))assert(Date.parse(newestDay)-Date.parse(link.offer.checkedAt)<=3*864e5,L.id+' is buyable on an old price');
-for(const row of latestAudit.results.filter(x=>x.kind==='laptops')){const L=context.LAPTOPS.find(x=>x.id===row.id),offer=L.offers.find(o=>o.sourceUrl===(row.linkUrl||row.sourceUrl));assert.equal(offer.priceCheckStatus,row.status);if(/^VERIFIED_PRICE_/.test(row.status))assert.equal(offer.p,row.observedPrice,L.id);if(row.status!=='VERIFIED_PRICE_IN_STOCK')assert(context.buyLinksFor(L).filter(x=>x.offer.sourceUrl===(row.linkUrl||row.sourceUrl)).every(x=>!x.buyable),L.id+' must not be buyable');}
-for(const f of fs.readdirSync(path.join(root,'data')).filter(f=>/^laptop-corrections-/.test(f)).sort().slice(-1))for(const x of JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8'))){const L=context.LAPTOPS.find(l=>l.id===x.id);for(const k in x.values)assert.deepEqual(JSON.parse(JSON.stringify(L[k])),x.values[k],L.id+' '+k);}
+// A later check of a few items replaces their row from the full round.
+const later=new Map(fs.readdirSync(path.join(root,'data')).filter(f=>/^price-rechecks-\d{4}-\d{2}-\d{2}\.json$/.test(f)&&f>newestPrices).sort().flatMap(f=>JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8')).results).map(r=>[r.kind+r.id+r.index,r]));
+for(const row of latestAudit.results.filter(x=>x.kind==='laptops').map(r=>later.get(r.kind+r.id+r.index)||r)){const L=context.LAPTOPS.find(x=>x.id===row.id),offer=L.offers.find(o=>o.sourceUrl===(row.linkUrl||row.sourceUrl));assert.equal(offer.priceCheckStatus,row.status);if(/^VERIFIED_PRICE_/.test(row.status))assert.equal(offer.p,row.observedPrice,L.id);if(row.status!=='VERIFIED_PRICE_IN_STOCK')assert(context.buyLinksFor(L).filter(x=>x.offer.sourceUrl===(row.linkUrl||row.sourceUrl)).every(x=>!x.buyable),L.id+' must not be buyable');}
+for(const f of fs.readdirSync(path.join(root,'data')).filter(f=>/^laptop-corrections-/.test(f)).sort().slice(-2))for(const x of JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8'))){const L=context.LAPTOPS.find(l=>l.id===x.id);for(const k in x.values)if(!['evidenceConfidence','recordStatus','specSourceNote'].includes(k)){assert(L[k]!==undefined,'corrected fact is missing on the page: '+x.id+' '+k);assert.deepEqual(JSON.parse(JSON.stringify(L[k])),x.values[k],L.id+' '+k);}}
 const lakh=context.optimizeDesktop(100000,'aaa',1080,{},{},{},context.CAT,0,false);assert(lakh&&!lakh.__noFit&&context.CAT.gpu[lakh.gpu].tdp>0,'₹1 lakh must buy a PC with a graphics card');assert(context.buildCost(lakh,{},context.CAT,0)<=100000);
 console.log('PASS: every buyable laptop price is at most three days older than '+newestDay+'; corrected memory and storage reach the page.');
 console.log('PASS: all 699 offers have outcomes; only reconfirmed in-stock offers are buyable; corrected prices retain history.');
@@ -402,3 +403,4 @@ if(fs.existsSync(path.join(root,'3d/manifest.json'))){
   for(const n in context.PC3D_CARD)assert.equal(Math.round(box.BuildKit3D.PARTS['gpu_'+n].L),context.PC3D_CARD[n],'3D card length '+n);
   console.log('PASS: '+seen+' PCs map to 3D shapes that exist'+(Object.keys(moved).length?' ('+Object.entries(moved).map(([k,v])=>k+' adjusted '+v+' times').join(', ')+')':'')+'.');
 }
+{const L=context.LAPTOPS.find(x=>x.pn==='M1607GA-MB029WS'),link=L&&context.buyLinksFor(L).find(x=>x.buyable);assert(L&&/M1607GA-MB029WS/.test(L.modelName)&&L.batteryWh===42&&link&&link.offer.p>0&&/lid=/.test(link.offer.url||link.offer.sourceUrl||link.url||''),'The Vivobook 16 M1607GA-MB029WS has its model number, facts and exact listing');}

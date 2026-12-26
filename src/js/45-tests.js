@@ -150,6 +150,7 @@ function laptopSpeedFacts(L){
   }
   if(L.ramGB&&!apple){
     if(L.ramSlots===1&&!L.ramSoldered)known.push(["Memory slots","One slot, so the memory always runs in single channel. That slows some games."]);
+    else if(L.ramSlots===1)known.push(["Memory slots","One slot beside the soldered memory. A stick in it lets the memory run in dual channel, which is faster in games."]);
     else if(L.ramSlots){known.push(["Memory slots",(L.ramSlots===1?"One slot":L.ramSlots+" slots")+(L.ramSoldered?" plus soldered memory":"")+". Two matching sticks are faster than one in games."]);miss.push("one memory stick or two");}
     else if(L.ramSoldered)known.push(["Memory","Soldered, so it can't be changed later."]);
     else miss.push("one memory stick or two");

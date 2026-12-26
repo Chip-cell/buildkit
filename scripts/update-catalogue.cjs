@@ -23,7 +23,7 @@ for(const {rows} of dated('component-additions'))for(const {group,component,pric
 const applyPriceRechecks=require('./apply-price-rechecks.cjs');
 for(const step of steps){
   if(step.kind==='additions'){step.rows.forEach(addLaptop);continue;}
-  if(step.kind==='rechecks'){applyPriceRechecks(data,step.rows,merged);for(const [kind,field] of [['components','componentPriceLastVerified'],['laptops','laptopPriceLastVerified']])if(step.rows.results.some(x=>x.kind===kind)&&!(data.prices[field]>step.day))data.prices[field]=step.day;continue;}
+  if(step.kind==='rechecks'){applyPriceRechecks(data,step.rows,merged);if(!step.rows.summary.partial)for(const [kind,field] of [['components','componentPriceLastVerified'],['laptops','laptopPriceLastVerified']])if(step.rows.results.some(x=>x.kind===kind)&&!(data.prices[field]>step.day))data.prices[field]=step.day;continue;}
   for(const correction of step.rows){const L=data.laptops.find(x=>x.id===correction.id);if(!L){if(merged(correction.id))continue;throw Error('Missing corrected record '+correction.id);}Object.assign(L,correction.values);L.fieldEvidence={...L.fieldEvidence,...correction.fieldEvidence};
     if(correction.values.pn)for(const offer of [...L.offers||[],...data.prices.laptops[L.id]?.offers||[]]){if(offer.priceAttemptedAt>step.day)continue;offer.sku=correction.values.pn;offer.skuCorrectedAt=step.day;offer.skuSourceUrl=correction.fieldEvidence.pn.sourceUrl;}}
 }

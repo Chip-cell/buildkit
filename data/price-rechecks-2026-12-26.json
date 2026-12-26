@@ -1,0 +1,37 @@
+{
+ "summary": {
+  "checkedAt": "2026-12-26",
+  "partial": true,
+  "offerCount": 1,
+  "processed": 1,
+  "counts": {
+   "VERIFIED_PRICE_IN_STOCK": 1
+  },
+  "confirmed": 1,
+  "changed": 1,
+  "scope": "One laptop, read on its own store page on 26 December 2026.",
+  "limits": "Selling price and stock without a delivery PIN code. Bank offers, exchange, delivery and checkout not verified."
+ },
+ "results": [
+  {
+   "kind": "laptops",
+   "id": "lap_fk_e1a2e60c9b",
+   "index": 0,
+   "name": "Vivobook 16 M1607GA-MB029WS",
+   "sku": "M1607GA-MB029WS",
+   "retailer": "Flipkart",
+   "recordedPrice": 99860,
+   "oldCheckedAt": "2026-12-24",
+   "sourceUrl": "https://www.flipkart.com/asus-vivobook-16-2026-ai-pc-office-2024-m365-basic-copilot-amd-ryzen-7-hexa-core-445-16-gb-512-gb-ssd-windows-11-home-m1607ga-mb029ws-thin-light-laptop/p/itm2d63dd66b4319?pid=COMHJJ2HJZYGBDHF",
+   "linkUrl": "https://www.flipkart.com/asus-vivobook-16-2026-ai-pc-office-2024-m365-basic-copilot-amd-ryzen-7-hexa-core-445-16-gb-512-gb-ssd-windows-11-home-m1607ga-mb029ws-thin-light-laptop/p/itm2d63dd66b4319?pid=COMHJJ2HJZYGBDHF&lid=LSTCOMHJJ2HJZYGBDHFMICVH7&marketplace=FLIPKART",
+   "checkedAt": "2026-12-26",
+   "observedPrice": 89990,
+   "inStock": true,
+   "identityMatched": true,
+   "priceMethod": "PRODUCT_PAGE",
+   "productTitle": "ASUS Vivobook 16 (2026) AI PC with Office 2024 + M365 Basic*, Copilot+ PC AMD Ryzen AI 7 Hexa Core 445 - (16 GB/512 GB SSD/Windows 11 Home) M1607GA-MB029WS Thin and Light Laptop",
+   "status": "VERIFIED_PRICE_IN_STOCK",
+   "note": "Price and stock on this seller's own Flipkart page (SVPeripherals). Flipkart adds a ₹306 fee. Another seller asked ₹99,860 the same day"
+  }
+ ]
+}

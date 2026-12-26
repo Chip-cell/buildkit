@@ -69,7 +69,7 @@ const safe=o=>JSON.stringify(o).replace(/<\/(script)/gi,'<\\/$1').replace(/<!--/
 exports.standalone=function({minify=false,note=''}={}){
   const files=exports.shape(require('./site-data.cjs').load()),theme=read('src/js/00-theme.js'),js=exports.js(),css=exports.css();
   let fonts=css;for(const f of fs.existsSync(path.join(root,'assets/fonts'))?list('assets/fonts','.woff2'):[])fonts=fonts.split('fonts/'+f).join('data:font/woff2;base64,'+fs.readFileSync(path.join(root,'assets/fonts',f)).toString('base64'));
-  return read('src/index.html').replace('<!-- build:csp -->',()=>`<meta http-equiv="Content-Security-Policy" content="${csp("'unsafe-inline'","'none'","data:")}">`+note)
+  return read('src/index.html').replace(/3d\/(hero-[\w-]+\.webp)/g,(m,f)=>'data:image/webp;base64,'+fs.readFileSync(path.join(root,'3d',f)).toString('base64')).replace('<!-- build:csp -->',()=>`<meta http-equiv="Content-Security-Policy" content="${csp("'unsafe-inline'","'none'","data:")}">`+note)
     .replace('<!-- build:theme -->',()=>'<script>\n'+theme+'</script>').replace('<!-- build:css -->',()=>'<style>\n'+(minify?mini(fonts,'css'):fonts)+'</style>')
     .replace('<!-- build:app -->',()=>threeInside()+'<script id="bk-embedded-data">\nwindow.__BK_EMBEDDED__='+safe(files)+';\n</script>\n<script>\n'+(minify?mini(js,'js'):js)+'\n</script>');
 };

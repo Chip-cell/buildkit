@@ -443,7 +443,7 @@ function laptopPassesFilters(L){
   if(document.getElementById("flt120")&&document.getElementById("flt120").checked&&(!L.refreshHz||L.refreshHz<120))return false;
   if(document.getElementById("fltTouch")&&document.getElementById("fltTouch").checked&&L.touch!==true)return false;
   if(document.getElementById("flt2in1")&&document.getElementById("flt2in1").checked&&L.twoInOne!==true)return false;
-  if(document.getElementById("fltUpRam")&&document.getElementById("fltUpRam").checked&&L.ramSoldered!==false)return false;
+  if(document.getElementById("fltUpRam")&&document.getElementById("fltUpRam").checked&&L.ramSoldered!==false&&!(L.ramSlots>0))return false;
   if(document.getElementById("fltUpSsd")&&document.getElementById("fltUpSsd").checked&&!L.ssdUpgradeable)return false;
   if(document.getElementById("fltTB")&&document.getElementById("fltTB").checked&&!L.thunderbolt&&!L.usb4)return false;
   if(!laptopMatchesUse(L,luc))return false;

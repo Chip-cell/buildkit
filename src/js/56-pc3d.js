@@ -1,6 +1,6 @@
 /* ---------- The PC in 3D ----------
    The 3D work lives in its own 3d/ folder and is never edited here. This file picks the shapes that match the chosen parts,
-   loads the 3D files when they are wanted, and puts the drawing back if anything goes wrong. See docs/3d-slot.md. */
+   loads the 3D files once the page itself is ready, and keeps a still picture if 3D cannot start. See docs/3d-slot.md. */
 var PC3D_MODES=[["assembled","Assembled"],["open","Glass off"],["xray","Transparent"],["exploded","Exploded"],["airflow","Airflow"]],
     PC3D_VIEWS=[["hero","Corner"],["front","Front"],["side","Side"],["back","Back"],["top","Top"]],
     PC3D_TO={kase:"case",mobo:"board",cool:"cooler"},PC3D_FROM={case:"kase",board:"mobo",cooler:"cool",fans:"kase"},
@@ -49,9 +49,15 @@ function pc3dLoad(){
   }).catch(function(e){PC3D_LOAD=null;throw e||new Error("3D");});
   return PC3D_LOAD;
 }
+/* `fast` also asks for a real graphics chip: a processor drawing 3D by itself would make the whole page slow. */
 function pc3dGL(fast){
-  try{var c=document.createElement("canvas"),g=c.getContext("webgl2",{failIfMajorPerformanceCaveat:Boolean(fast)}),x=g&&g.getExtension("WEBGL_lose_context");if(x)x.loseContext();return Boolean(g);}catch(ignore){return false;}
+  try{
+    var c=document.createElement("canvas"),g=c.getContext("webgl2",{failIfMajorPerformanceCaveat:Boolean(fast)}),x=g&&g.getExtension("WEBGL_lose_context"),d=fast&&g&&g.getExtension("WEBGL_debug_renderer_info"),ok=Boolean(g)&&!(d&&/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(g.getParameter(d.UNMASKED_RENDERER_WEBGL))));
+    if(x)x.loseContext();return ok;
+  }catch(ignore){return false;}
 }
+/* Closing a viewer also gives up its graphics memory, which must not look like losing it. */
+function pc3dEnd(v){v.ended=true;v.destroy();}
 /* Gives back a running viewer, or fails. `gone` is called if the graphics memory is taken away later. */
 function pc3dOpen(host,it,options,gone){
   return pc3dLoad().then(function(){
@@ -61,8 +67,8 @@ function pc3dOpen(host,it,options,gone){
     Object.keys(options).forEach(function(k){o[k]=options[k];});
     v=window.BuildKit3D.mount(host,o);
     return v.ready.then(function(ok){
-      if(!ok){v.destroy();throw new Error("3D did not start");}
-      v.cv.addEventListener("webglcontextlost",function(){v.destroy();gone();});
+      if(!ok){pc3dEnd(v);throw new Error("3D did not start");}
+      v.cv.addEventListener("webglcontextlost",function(){if(v.ended)return;pc3dEnd(v);gone();});
       return v;
     });
   });
@@ -80,41 +86,56 @@ function pc3dMode(v,mode){v.setTheme(mode==="xray"||mode==="airflow"?"dark":"lig
 function pc3dButtons(list,name){return list.map(function(x){return "<button type='button' data-"+name+"='"+x[0]+"' aria-pressed='false'>"+x[1]+"</button>";}).join("");}
 function pc3dPress(box,name,value){box.querySelectorAll("[data-"+name+"]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-"+name)===value));});}
 
-/* ---------- On the homepage ----------
-   The drawing comes first because it needs nothing extra. A computer with a real graphics chip then loads the 3D PC in a quiet
-   moment. A phone waits for a tap, and so does anyone who saves data or prefers less motion. */
-var PIC={v:null,wait:false,it:null,mode:"drawing",asked:false,timer:0};
-function mount3D(it){
-  if(!window.__BK_3D__||!window.WebGL2RenderingContext)return;
-  var first=!PIC.it;PIC.it=it;
-  if(first){
-    byId("picBar").hidden=false;byId("picModes").innerHTML=pc3dButtons([["drawing","Drawing"]].concat(PC3D_MODES),"pic");
-    byId("picBar").addEventListener("click",function(e){var b=e.target.closest("[data-pic]");if(b)picShow(b.dataset.pic);else if(e.target.closest("#rig3dBtn"))picShow("assembled");});
-    var slow=navigator.deviceMemory&&navigator.deviceMemory<4||navigator.connection&&navigator.connection.saveData||loadingPrefersReducedMotion();
-    if(!slow&&window.matchMedia("(pointer:fine) and (min-width:941px)").matches){
-      var go=function(){whenNear(byId("rigArt"),function(){(window.requestIdleCallback||window.setTimeout)(function(){if(!PIC.asked&&pc3dGL(true))picShow("assembled",true);},{timeout:2500});});};
-      if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});
-    }
-    picPaint();
-  }
-  if(PIC.v){window.clearTimeout(PIC.timer);PIC.timer=window.setTimeout(function(){if(PIC.v)pc3dSet(PIC.v,PIC.it);},90);}
+/* ---------- The 3D PC in the page ----------
+   There is one live 3D PC. It sits on the homepage and, on a wide screen, moves to the side of the PC builder. A still picture
+   taken from the same angle holds its place until it runs. It starts by itself, on phones too. Only a visitor who saves data, a
+   device with very little memory, or one without a real graphics chip gets a button instead. */
+var PIC={v:null,wait:false,it:null,home:null,build:null,where:"home",mode:"assembled",timer:0,on:false,self:false,lost:0};
+function picInit(){
+  if(PIC.on||!window.__BK_3D__||!window.WebGL2RenderingContext)return;
+  PIC.on=true;PIC.self=!(navigator.deviceMemory&&navigator.deviceMemory<=2||navigator.connection&&navigator.connection.saveData);
+  byId("picBar").hidden=false;byId("picModes").innerHTML=pc3dButtons(PC3D_MODES,"pic");
+  byId("picBar").addEventListener("click",function(e){var b=e.target.closest("[data-pic]");if(b)picShow(b.dataset.pic);else if(e.target.closest("#rig3dBtn"))picShow("assembled");});
+  picPaint();
+}
+function picSet(it){
+  PIC.it=it;if(!PIC.v){picAuto();return;}
+  window.clearTimeout(PIC.timer);PIC.timer=window.setTimeout(function(){if(PIC.v)pc3dSet(PIC.v,PIC.it);},90);
+}
+function mount3D(it){picInit();PIC.home=it;if(PIC.on&&PIC.where==="home")picSet(it);}
+function mountBuild3D(it){picInit();PIC.build=it;if(PIC.on&&PIC.where==="build")picSet(it);}
+/* Called when the visitor changes section. The same 3D PC moves with them, so only one is ever running in the page. */
+function picTab(name){
+  picInit();if(!PIC.on)return;
+  var to=name==="home"?"home":name==="build"&&window.matchMedia("(min-width:941px)").matches?"build":null;if(!to)return;
+  if(to!==PIC.where){PIC.where=to;byId(to==="home"?"rigPic":"buildRig").appendChild(byId("rig3d"));if(PIC.v){PIC.v.select(null,true);pc3dMode(PIC.v,to==="home"?PIC.mode:"assembled");}if(to==="home")rigFocus(null,true);}
+  if(PIC[to])picSet(PIC[to]);picPaint();
+}
+function picAuto(){
+  if(!PIC.self||PIC.v||PIC.wait)return;
+  var go=function(){whenNear(byId(PIC.where==="home"?"rigPic":"buildRig"),function(){(window.requestIdleCallback||window.setTimeout)(function(){
+    if(PIC.v||PIC.wait)return;if(pc3dGL(true))picShow(PIC.mode,true);else{PIC.self=false;picPaint();}
+  },{timeout:1200});});};
+  if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});
 }
 function picPaint(note){
-  var on=PIC.mode!=="drawing"&&Boolean(PIC.v),btn=byId("rig3dBtn");
-  byId("rigView").classList.toggle("is-3d",on);btn.hidden=Boolean(PIC.v);btn.disabled=PIC.wait;btn.textContent=PIC.wait?"Loading 3D":"See it in 3D";byId("picModes").hidden=!PIC.v;
-  pc3dPress(byId("picModes"),"pic",PIC.mode);
-  byId("picNote").textContent=note||(on?PC3D_SAY[PIC.mode]:"Side view, drawn to scale. A dashed outline means the maker gives no size.");
+  var live=Boolean(PIC.v),btn=byId("rig3dBtn"),modes=byId("picModes"),say=live?"":PIC.self||PIC.wait?"Loading 3D":"A typical PC. The 3D view shows this build.";
+  byId("rig3d").classList.toggle("on",live);byId("rigPic").classList.toggle("live",live&&PIC.where==="home");
+  btn.hidden=live||PIC.self;btn.disabled=PIC.wait;btn.textContent=PIC.wait?"Loading 3D":"See it in 3D";
+  modes.hidden=!live&&!PIC.self;modes.querySelectorAll("button").forEach(function(b){b.disabled=!live;});pc3dPress(modes,"pic",PIC.mode);
+  if(PIC.where==="home")byId("picNote").textContent=note||say||PC3D_SAY[PIC.mode];
+  byId("buildRig").hidden=!live&&!PIC.self;byId("buildNote").textContent=PIC.where==="build"?note||say:"";
 }
 function picShow(mode,quiet){
-  PIC.mode=mode;PIC.asked=PIC.asked||!quiet;
-  if(PIC.v){if(mode==="drawing")PIC.v.pause();else{PIC.v.resume();pc3dMode(PIC.v,mode);}picPaint();return;}
-  if(PIC.wait)return;PIC.wait=true;PIC.mode="drawing";picPaint();
+  PIC.mode=mode;
+  if(PIC.v){pc3dMode(PIC.v,mode);picPaint();return;}
+  if(PIC.wait)return;PIC.wait=true;picPaint();
   pc3dOpen(byId("rig3d"),PIC.it,{labels:false,zoom:false,returnHome:true,label:"This PC in 3D. Arrow keys turn it.",onSelect:function(p){
-    var k=PC3D_FROM[p]||p,c=k&&PIC.it[k];rigFocus(k||null,true);
+    var k=PC3D_FROM[p]||p,c=k&&PIC.it[k];if(PIC.where==="home")rigFocus(k||null,true);
     picPaint(c?RIG_PARTS.filter(function(x){return x[0]===k;})[0][1]+": "+c.n+". "+partSizeNote(k,c,PIC.it):"");
-  }},function(){PIC.v=null;PIC.mode="drawing";picPaint();}).then(function(v){
-    PIC.v=v;PIC.wait=false;PIC.mode=mode;pc3dSet(v,PIC.it);if(mode!=="assembled")pc3dMode(v,mode);picPaint();
-  }).catch(function(){PIC.wait=false;PIC.mode="drawing";picPaint(quiet?"":"3D could not start on this device. The drawing shows the same parts.");});
+  }},function(){PIC.v=null;if(++PIC.lost>2)PIC.self=false;picPaint();picAuto();}).then(function(v){
+    PIC.v=v;PIC.wait=false;pc3dSet(v,PIC.it);if(PIC.where==="home"&&PIC.mode!=="assembled")pc3dMode(v,PIC.mode);picPaint();
+  }).catch(function(){PIC.wait=false;PIC.self=false;picPaint(quiet?"":"3D could not start on this device. This picture shows a typical PC, not this build.");});
 }
 
 /* ---------- In the PC builder: a large view ---------- */
@@ -136,22 +157,22 @@ function openPC3D(){
   var d=byId("pcView"),run=++BIG.run,s=sel;if(!s||!d)return;
   BIG.it=homeParts(s);BIG.sel=null;BIG.out={};BIG.alone=false;BIG.v=null;
   /* A phone keeps one 3D scene in memory at a time. */
-  if(PIC.v&&window.matchMedia("(pointer:coarse)").matches){PIC.v.destroy();PIC.v=null;PIC.mode="drawing";picPaint();}
+  if(PIC.v&&window.matchMedia("(pointer:coarse)").matches){pc3dEnd(PIC.v);PIC.v=null;picPaint();}
   var n=compatCount(compatChecks(s,CAT,Boolean(byId("wifiReq")&&byId("wifiReq").checked)));
   byId("pcFit").textContent=n.fail?n.fail+(n.fail===1?" thing does":" things do")+" not fit in this build.":n.verify?"Nothing clashes. "+n.verify+(n.verify===1?" detail":" details")+" to check before you buy.":"Every part is confirmed to fit.";
   byId("pcModes").innerHTML=pc3dButtons(PC3D_MODES,"pc-mode");byId("pcViews").innerHTML=pc3dButtons(PC3D_VIEWS,"pc-cam").replace(/ aria-pressed='false'/g,"")+"<button type='button' data-pc-zoom='.8' aria-label='Zoom in'>+</button><button type='button' data-pc-zoom='1.25' aria-label='Zoom out'>−</button>";
   bigMode("assembled");byId("pcNotes").innerHTML=pc3dBuild(BIG.it).notes.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
-  byId("pcDiff").open=window.matchMedia("(min-width:941px)").matches;byId("pcWait").innerHTML=rigDrawing(BIG.it)+"<p>Loading 3D</p>";byId("pcWait").hidden=false;byId("pcControls").hidden=true;
+  byId("pcDiff").open=window.matchMedia("(min-width:941px)").matches;byId("pcWait").innerHTML="<p>Loading 3D</p>";byId("pcWait").hidden=false;byId("pcControls").hidden=true;
   var host=document.createElement("div");host.className="pc3d";byId("pcStage").querySelectorAll(".pc3d").forEach(function(x){x.remove();});byId("pcStage").appendChild(host);
   if(d.showModal)d.showModal();else d.setAttribute("open","");document.body.style.overflow="hidden";
-  var bad=function(){if(run!==BIG.run)return;BIG.v=null;bigParts();byId("pcWait").hidden=false;byId("pcControls").hidden=true;byId("pcWait").querySelector("p").textContent="3D could not start on this device. The drawing shows the same parts.";};
+  var bad=function(){if(run!==BIG.run)return;BIG.v=null;bigParts();byId("pcWait").hidden=false;byId("pcControls").hidden=true;byId("pcWait").querySelector("p").textContent="3D could not start on this device. Your parts are still in the list.";};
   pc3dOpen(host,BIG.it,{labels:window.matchMedia("(min-width:941px)").matches,zoom:true,label:"Your PC in 3D. Arrow keys turn it, plus and minus zoom.",onSelect:function(p){bigPick(PC3D_FROM[p]||p,true);}},bad).then(function(v){
-    if(run!==BIG.run||!d.open){v.destroy();return;}
+    if(run!==BIG.run||!d.open){pc3dEnd(v);return;}
     BIG.v=v;byId("pcWait").hidden=true;byId("pcControls").hidden=false;byId("pcNotes").innerHTML=pc3dSet(v,BIG.it).map(function(x){return "<li>"+esc(x)+"</li>";}).join("");bigParts();if(BIG.sel)v.select(PC3D_TO[BIG.sel]||BIG.sel,true);
   }).catch(bad);
 }
 function closePC3D(){
-  var d=byId("pcView");BIG.run++;if(BIG.v){BIG.v.destroy();BIG.v=null;}byId("pcStage").querySelectorAll(".pc3d").forEach(function(x){x.remove();});
+  var d=byId("pcView");BIG.run++;if(BIG.v){pc3dEnd(BIG.v);BIG.v=null;}byId("pcStage").querySelectorAll(".pc3d").forEach(function(x){x.remove();});
   document.body.style.overflow="";if(d.open){if(d.close)d.close();else d.removeAttribute("open");}
 }
 function bindPC3D(){

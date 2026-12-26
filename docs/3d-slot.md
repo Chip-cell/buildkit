@@ -4,17 +4,21 @@ The 3D work arrives as a finished folder, `3d/`. BuildKit uses it as it is and n
 
 ## Where it appears
 
-- **Homepage.** The to-scale drawing comes first. On a computer with a real graphics chip, the 3D PC takes its place in a quiet moment after the page has loaded. On a phone it loads when the visitor taps **See it in 3D**. The same is true for anyone who saves data, prefers less motion, or has under 4GB of memory. The visitor can go back to the drawing at any time.
-- **PC builder.** **See this PC in 3D** opens a large view with the chosen parts, five ways to look at them, camera buttons, and a list where each part can be looked at alone or taken out.
+- **Homepage.** The live 3D PC, on phones and computers. A still picture from the same angle (`3d/hero-light.webp`, or the 480px one on phones) holds its place until the 3D runs, usually for a moment after the page has loaded.
+- **Side of the PC builder**, on wide screens. The same live 3D PC moves here with the visitor and shows the chosen parts, so only one is running in the page.
+- **Large view in the PC builder.** The chosen parts, five ways to look at them, camera buttons, and a list where each part can be looked at alone or taken out. On a phone the homepage one is closed first and starts again later, so a phone holds one 3D scene at a time.
 
-If the files fail to load, WebGL is missing, or the graphics memory is taken away, the drawing stays or comes back.
+It does not start by itself for a visitor who saves data, on a device with 2GB of memory or less, or without a real graphics chip. They see the still picture and a button. The still shows a typical PC and the page says so.
+
+If a file fails to load or WebGL is missing, the still picture stays. If the graphics memory is taken away, the 3D PC starts again, up to three times.
 
 ## What is loaded
 
 | File | Size sent | When |
 | --- | --- | --- |
-| `3d/buildkit3d.js` | about 180 KB | The 3D view starts |
-| `3d/core.json` | about 15 KB | The 3D view starts |
+| `3d/hero-light-480.webp` or `3d/hero-light.webp` | 23 KB or 84 KB | With the page |
+| `3d/buildkit3d.js` | about 180 KB | Right after the page has loaded |
+| `3d/core.json` | about 15 KB | Right after the page has loaded |
 | `3d/parts/<name>.json` | about 1 to 4 KB each | A part of that shape is in the build |
 
 Everything comes from the same site. No extra permission is needed in the content security policy.
@@ -39,7 +43,7 @@ The 3D viewer has its own fit rules for its model cases. They never reach the vi
 2. Run `npm run build`, then `npm test`. The test checks that every part in the catalogue leads to a shape that exists.
 3. Look at the homepage and the builder on a phone and a computer.
 
-Without the manifest, nothing about 3D is loaded or mentioned.
+Without the manifest, only the still picture is shown.
 
 ## Not done in the 3D work yet
 
