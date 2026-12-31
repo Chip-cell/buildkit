@@ -1,0 +1,50 @@
+#research .n2{--stripe:linear-gradient(110deg,#91621b,#ca983e)}
+#research .n3{--stripe:linear-gradient(110deg,#305d84,#5395ba)}
+#research .meter{padding:9px 0;font-variant-numeric:tabular-nums}
+#research .meter>div:first-child{display:flex;justify-content:space-between;gap:.6em;flex-wrap:wrap;align-items:baseline}
+#research .meter span{font-weight:650}
+#research .track{background:color-mix(in srgb,var(--muted) 14%,transparent);border-radius:9px;height:12px;margin-top:7px}
+#research .track i{display:block;background:var(--stripe);height:100%;border-radius:inherit;animation:rfill .29s ease-out;transform-origin:left}
+@keyframes rfill{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+#research .vsummary{border-left:4px solid var(--teal);padding:14px 19px;background:linear-gradient(105deg,var(--teal-soft),var(--surface));border-radius:0 12px 12px 0;margin:14px 0}
+#research .rchart{margin:12px 0}
+#research .rsection{padding:15px 0}
+#research .rnames b{min-width:0}
+#research .rnames{align-items:flex-start}
+#research .rnames b small{font-size:.9em}
+#research .rgrid label select{display:block;width:100%}
+#research :is(select,input,details,label,.rgrid>*,.rflex>*){min-width:0;max-width:100%}
+#research .rtray>.rline{min-width:0}
+#research .rtray>.rline button{white-space:nowrap}
+#research .rfilters{max-height:50vh;overflow:auto}
+#research .rscroll{overscroll-behavior-inline:contain}
+#research .rscroll td{overflow-wrap:normal}
+@media(max-width:650px){
+ #research .rflex select{width:100%}
+ #research .rnames:has(b:nth-child(3)){display:grid;grid-template-columns:1fr 1fr}
+ #research .rnames b{font-size:13px}
+ #research .rsticky{padding:7px 0}
+ #research .meter{font-size:13px}
+ #research .rfilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #research details[open]:has(>.rfilters){position:fixed;inset:auto 0 0;background:var(--surface);padding:18px;z-index:100;box-shadow:0 -8px 28px #0003;border-radius:18px 18px 0 0}
+ #research details[open]:has(>.rfilters)>summary:after{content:" · Done"}
+ #research .rchart{padding:12px}
+ #research .rsection h3{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){#research .track i{animation:none}}
+#research .rnames b{font-size:clamp(14px,1.45vw,21px);letter-spacing:-.025em}
+#research .rnames small{font-weight:550;letter-spacing:0}
+#research .vsummary h4{margin:6px 0;line-height:1.4}
+#research .vsummary .rn{margin:6px 0}
+#research .labTools{margin:12px 0}
+@media(max-width:650px){
+ #research .labTools{display:grid;grid-template-columns:1fr auto}
+ #research .labTools select{grid-column:1/-1;grid-row:2}
+ #research .labTools button{text-align:left}
+ #research .labModes{display:grid;grid-template-columns:1fr 1fr}
+ #research .labModes select{padding-inline:6px;font-size:13px}
+ #research .labModes select:only-child{grid-column:1/-1}
+ #research .vsummary{padding:10px 12px;margin:8px 0}
+ #research .vsummary h4{font-size:16px}
+ #research .rsection{padding:10px 0}
+}

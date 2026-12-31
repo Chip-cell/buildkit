@@ -56,6 +56,7 @@ function laptopUseValue(L,sort){
 }
 function useValueLine(L,sort){
   var u=VALUE_USES[sort],v=laptopUseValue(L,sort);if(!u||v===null)return "";
+  if((sort==="value_video"&&!Hardware.resolve(L,"cpu"))||((sort==="value_games"||sort==="value_render")&&!Hardware.resolve(L,"gpu")))return "<p class='lc-value'>Chip match needs review</p>";
   return "<p class='lc-value'>"+evTag(u.ev)+" "+(sort==="value_study"?"Meets the study list":"<b>"+(v<10?v.toFixed(2):v.toFixed(1))+"</b> "+esc(u.unit)+(sort==="value_games"?" in Cyberpunk 2077 (chip average "+u.get(L)+" fps)":""))+"</p>";
 }
 /* ---------- Price states ----------
@@ -160,8 +161,8 @@ function laptopPicture(L){
 function specCell(name,value,note){return "<div><dt>"+name+"</dt><dd>"+(value?esc(value):"<span class='na'>Not published</span>")+(note?"<small>"+esc(note)+"</small>":"")+"</dd></div>";}
 function cardSpecs(L){
   var g=String(L.gpu||"").replace(/^NVIDIA GeForce |^NVIDIA |^AMD (?=Radeon)/,"").replace(/ Laptop GPU$| integrated GPU$| integrated graphics$/," ").trim(),own=ownGraphics(L),mem=L.ramSlots?(L.ramSlots===1?"1 slot":L.ramSlots+" slots")+(L.ramSoldered?" plus soldered":""):L.ramSoldered===true?"Soldered":L.ramSoldered===false?"Can be changed":"";
-  return "<dl class='lc-specs'>"+specCell("Processor",String(L.cpu||"").replace(/^(Intel|AMD|Qualcomm|Apple) (?!Processor)/,""))+
-    specCell("Graphics",own?g:g?g+" (built in)":"Built in",own?[L.vram?L.vram+"GB":"",Number.isFinite(L.tgp)?"up to "+L.tgp+"W":"watts not published"].filter(Boolean).join(", "):"")+
+  return "<dl class='lc-specs'>"+specCell("Processor",String(L.cpu||"").replace(/^(Intel|AMD|Qualcomm|Apple) (?!Processor)/,""),Hardware.summary(L,"cpu"))+
+    specCell("Graphics",own?g:g?g+" (built in)":"Built in",own?[Hardware.summary(L,"gpu"),L.vram?L.vram+"GB":"",Number.isFinite(L.tgp)?"up to "+L.tgp+"W":"watts not published"].filter(Boolean).join(", "):Hardware.summary(L,"gpu"))+
     specCell("Memory",L.ramGB?L.ramGB+"GB":L.ram,mem)+specCell("Storage",(String(L.ssd||"").match(/\d+(?:\.\d+)?\s?(?:GB|TB)/)||[L.ssd])[0],L.ssdUpgradeable===true?"Can be replaced":"")+
     specCell("Screen",[Number.isFinite(L.brightness)?L.brightness+" nits":"",/100% (sRGB|DCI-P3)/i.test(screenText(L))?screenText(L).match(/100% (sRGB|DCI-P3)/i)[0]:""].filter(Boolean).join(", "))+
     specCell("Carry",[Number.isFinite(L.weight)?L.weight+"kg":"",Number.isFinite(L.batteryWh)?L.batteryWh+"Wh":""].filter(Boolean).join(", "))+"</dl>";
@@ -173,7 +174,7 @@ function renderLaptopCard(L,badge){
   return "<article class='lcard"+(badge?" lcard-top":"")+"'><div class='lc-pic'>"+laptopPicture(L)+(badge?"<span class='lc-badge'>"+esc(badge.charAt(0)+badge.slice(1).toLowerCase())+(badge==="STRETCH"&&over>0?", "+fmt(over)+" over budget":"")+"</span>":"")+watchButton("laptop",L.id,laptopFullName(L))+"</div>"+
     "<div class='lc-body'><h3 class='lcard-title'>"+esc(name[0])+"</h3><p class='lc-config'>"+esc(name[1])+"</p>"+(tags?"<div class='bestat-row'>"+tags+"</div>":"")+
     "<div class='lcard-price'><span class='amt"+(s.price===null?" none":"")+"'>"+(s.price===null?"No price today":estMoney(s.price,s.est))+"</span>"+stateChip(s)+"<span class='ps-note'>"+esc(s.note)+"</span></div><div class='lc-trail' data-trail='laptops:"+esc(L.id)+"'>"+(HISTORY?cardTrail("laptops",L.id):"")+"</div>"+
-    useValueLine(L,sort)+(test?"<p class='lc-value'>"+evTag("measured")+" <b>"+test.avg+" fps</b> in "+esc(gameById(test.game).name)+", tested on this model</p>":"")+cardSpecs(L)+
+    useValueLine(L,sort)+(test?"<p class='lc-value'>"+evTag("measured")+" <b>"+test.avg+" fps</b> in "+esc(gameById(test.game).name)+", reviewed model family</p>":"")+cardSpecs(L)+
     (bad.length?"<p class='record-note'>"+esc(bad.join(". "))+". Left out of recommendations.</p>":"")+
     "<div class='lc-why'>"+(fit?"<p class='fit-line'><b>Good for</b> "+esc(fit)+"</p>":"")+(trade?"<p class='fit-line trade'><b>Trade-off</b> "+esc(trade)+"</p>":"")+(warn?"<p class='value-warning'>"+esc(warn)+"</p>":"")+"</div></div>"+
     "<div class='lcard-actions'><button type='button' class='lca-details' data-laptop='"+esc(L.id)+"'>View details</button><button type='button' class='lca-compare"+(inCmp?" active":"")+"' data-compare='"+esc(L.id)+"' aria-pressed='"+inCmp+"'>"+(inCmp?"✓ Compare":"+ Compare")+"</button>"+

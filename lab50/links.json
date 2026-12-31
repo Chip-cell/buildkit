@@ -1,0 +1,104 @@
+{
+ "lap_fk_ca22cbb566": {
+  "source": "https://www.flipkart.com/acer-aspire-3-intel-core-i3-11th-gen-1115g4-4-gb-256-gb-ssd-windows-10-home-a315-58-thin-light-laptop/p/itm66859b035ef75",
+  "title": "Acer Aspire 3 Intel Core i3 11th Gen 1115G4 - (4 GB/256 GB SSD/Windows 10 Home) A315-58 Thin and Light",
+  "sku": "A315-58",
+  "cpu": "BK00509"
+ },
+ "lap_fk_713208f9a0": {
+  "source": "https://www.flipkart.com/apple-2020-macbook-air-m1-8-gb-256-gb-ssd-mac-os-big-sur-mgn63hn-a/p/itmec35accf62a2f",
+  "title": "Apple MacBook Air M1 (2020) - (8 GB/256 GB SSD/macOS Big Sur) MGN63HN/A",
+  "sku": "MGN63HN/A",
+  "cpu": "BK00413",
+  "gpu": "BK01107",
+  "fields": {
+   "weight": 1.29,
+   "batteryWh": 49.9,
+   "brightness": 400,
+   "res": "2560 × 1600",
+   "panelType": "IPS"
+  },
+  "evidence": [
+   "https://support.apple.com/en-in/111883",
+   "https://lntsufin.com/product/apple-laptop-mgn63hn-a-macbook-air-13-inch/16010-6217"
+  ]
+ },
+ "lap_fk_4551b4f2f1": {
+  "source": "https://www.flipkart.com/asus-rog-zephyrus-g14-2025-office-2024-m365-basic-amd-ryzen-9-octa-core-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-120-hz-ga403um-qs007ws-gaming-laptop/p/itmc27e5f0f69f3c",
+  "title": "ASUS ROG Zephyrus G14 (2025) AMD Ryzen 9 Octa Core - (16 GB/1 TB SSD/Windows 11 Home/8 GB Graphics/NVIDIA GeForce RTX 5060) GA403UM-QS007WS",
+  "sku": "GA403UM-QS007WS",
+  "gpu": "BK01080"
+ },
+ "lap_fk_070b86f59f": {
+  "source": "https://www.flipkart.com/asus-tuf-gaming-f16-2025-mso-2024-m365-basic-i5-14th-gen-intel-core-5-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-3050-144-hz-fx607vjb-rl179ws-laptop/p/itmc80d5869a7145",
+  "title": "ASUS TUF Gaming F16 (2025) (i5 14th Gen) Intel Core 5 - (16 GB/512 GB SSD/Windows 11 Home/6 GB Graphics/NVIDIA GeForce RTX 3050) FX607VJB-RL179WS",
+  "sku": "FX607VJB-RL179WS",
+  "gpu": "BK01067"
+ },
+ "lap_fk_2df9859f31": {
+  "source": "https://www.flipkart.com/asus-vivobook-14-2025-office-2024-m365-basic-ai-pc-backlit-keyboard-intel-core-ultra-5-225h-16-gb-512-gb-ssd-windows-11-home-x1407ca-ly102ws-thin-light-laptop/p/itm46931df73e192",
+  "title": "ASUS Vivobook 14 (2025) AI PC Intel Core Ultra 5 225H - (16 GB/512 GB SSD/Windows 11 Home) X1407CA-LY102WS",
+  "sku": "X1407CA-LY102WS",
+  "cpu": "BK00461"
+ },
+ "lap_fk_4a0cb1c70a": {
+  "source": "https://www.flipkart.com/asus-vivobook-14-flip-oled-2026-touch-screen-metallic-design-intel-core-ultra-5-226v-16-gb-512-gb-ssd-windows-11-home-tp3407sa-sg183ws-2-1-laptop/p/itmffd74b3d38344",
+  "title": "ASUS Vivobook 14 Flip OLED (2026) Touch Screen Intel Core Ultra 5 226V - (16 GB/512 GB SSD/Windows 11 Home) TP3407SA-SG183WS",
+  "sku": "TP3407SA-SG183WS",
+  "cpu": "BK00463"
+ },
+ "lap_fk_b21469ebf7": {
+  "source": "https://www.flipkart.com/asus-vivobook-15-2025-i5-14th-gen-mso-2024-m365-basic-backlit-keyboard-intel-core-5-120u-16-gb-512-gb-ssd-windows-11-home-x1504vap-nj2862ws-x1504vap-bq224ws-thin-light-laptop/p/itm774438efecaf0",
+  "title": "ASUS Vivobook 15 (2025) (i5 14th Gen) Intel Core 5 120U - (16 GB/512 GB SSD/Windows 11 Home) X1504VAP-NJ2862WS",
+  "sku": "X1504VAP-NJ2862WS",
+  "cpu": "BK00446"
+ },
+ "lap_fk_162acbecb7": {
+  "source": "https://www.flipkart.com/asus-vivobook-15-2025-i5-14th-gen-mso-2024-m365-basic-backlit-keyboard-intel-core-5-120u-16-gb-512-gb-ssd-windows-11-home-x1504vap-nj2864ws-x1504vap-bq542ws-x1504vap-bq1542ws-thin-light-laptop/p/itmdcd6c59b37b94",
+  "title": "ASUS Vivobook 15 (2025) (i5 14th Gen) Intel Core 5 120U - (16 GB/512 GB SSD/Windows 11 Home) X1504VAP-NJ2864WS",
+  "sku": "X1504VAP-NJ2864WS",
+  "cpu": "BK00446"
+ },
+ "lap_fk_5ff00be96d": {
+  "source": "https://www.flipkart.com/asus-vivobook-15-2026-office-2024-m365-basic-i3-14th-gen-intel-core-3-gen-100u-8-gb-512-gb-ssd-windows-11-home-x1504vap-bq1322ws-thin-light-laptop/p/itm8e8288a414a80",
+  "title": "ASUS Vivobook 15 (2026) (i3 14th Gen) Intel Core 3 14th Gen 100U - (8 GB/512 GB SSD/Windows 11 Home) X1504VAP-BQ1322WS",
+  "sku": "X1504VAP-BQ1322WS",
+  "cpu": "BK00444"
+ },
+ "lap_fk_549ed24e17": {
+  "source": "https://www.flipkart.com/asus-vivobook-s14-2025-i5-14th-gen-office-2024-m365-basic-backlit-keyboard-intel-core-5-210h-16-gb-512-gb-ssd-windows-11-home-s3407va-ly075ws-thin-light-laptop/p/itm2ba976d7093b2",
+  "title": "ASUS Vivobook S14 (2025) (i5 14th Gen) Intel Core 5 210H - (16 GB/512 GB SSD/Windows 11 Home) S3407VA-LY075WS",
+  "sku": "S3407VA-LY075WS",
+  "cpu": "BK00447"
+ },
+ "lap_fk_aac187fe8e": {
+  "source": "https://www.flipkart.com/asus-zenbook-13-2021-oled-intel-evo-core-i5-11th-gen-1135g7-16-gb-512-gb-ssd-windows-10-home-ux325ea-kg511ts-thin-light-laptop/p/itmf99ebafecf1db",
+  "title": "ASUS ZenBook 13 (2021) OLED Intel Core i5 11th Gen 1135G7 - (16 GB/512 GB SSD/Windows 10 Home) UX325EA-KG511TS",
+  "sku": "UX325EA-KG511TS",
+  "cpu": "BK00548"
+ },
+ "lap_fk_5581e70831": {
+  "source": "https://www.flipkart.com/hp-15s-intel-core-i5-11th-gen-1155g7-16-gb-512-gb-ssd-windows-11-home-15s-fr4001tu-thin-light-laptop/p/itm4f450720f23b3",
+  "title": "HP 15s Intel Core i5 11th Gen 1155G7 - (16 GB/512 GB SSD/Windows 11 Home) 15s-fr4001TU Thin and Light",
+  "sku": "15S-FR4001TU",
+  "cpu": "BK00551"
+ },
+ "lap_fk_d0e6f61faa": {
+  "source": "https://www.flipkart.com/lenovo-ideapad-3-intel-core-i3-11th-gen-1115g4-8-gb-256-gb-ssd-windows-11-home-15itl6-ub-thin-light-laptop/p/itme603a3b75554d",
+  "title": "Lenovo IdeaPad 3 Intel Core i3 11th Gen 1115G4 - (8 GB/256 GB SSD/Windows 11 Home) 15ITL6 Thin and Light",
+  "sku": "15ITL6",
+  "cpu": "BK00509"
+ },
+ "lap_fk_4dea125785": {
+  "source": "https://www.flipkart.com/lenovo-ideapad-slim-3-intel-core-i3-11th-gen-1115g4-8-gb-512-gb-ssd-windows-11-home-81x800j3in-81x800lgin-81x800n2in-thin-light-laptop/p/itmf7ba442601f8a",
+  "title": "Lenovo IdeaPad Slim 3 Intel Core i3 11th Gen 1115G4 - (8 GB/512 GB SSD/Windows 11 Home) 81X800J3IN Thin and Light",
+  "sku": "81X800J3IN",
+  "cpu": "BK00509"
+ },
+ "lap_fk_ac045b6dc3": {
+  "source": "https://www.flipkart.com/msi-modern-14-intel-core-i5-11th-gen-1155g7-8-gb-512-gb-ssd-windows-10-home-b11mou-637in-thin-light-laptop/p/itm01c294107fb22",
+  "title": "MSI Modern 14 Intel Core i5 11th Gen 1155G7 - (8 GB/512 GB SSD/Windows 10 Home) B11MOU-637IN",
+  "sku": "B11MOU-637IN",
+  "cpu": "BK00551"
+ }
+}

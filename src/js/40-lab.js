@@ -408,11 +408,11 @@ function laptopCloseTo(x,L){
   return own(a)===own(b)&&(!own(b)||near(a.gpu,b.gpu))&&near(a.cpu,b.cpu)&&(x.ramGB||0)>=(L.ramGB||0);
 }
 function benchModal(L){
-  var b=laptopBench(L),out=[b.gpu,b.cpu].filter(Boolean).map(function(r){
-    return "<li><b>"+(isGraphics(r.kind)?"Graphics chip average":"Blender CPU median")+":</b> "+benchScore(r.score)+" for "+esc(r.name)+", "+benchSpan(r)+"."+(r.rank?" Number "+r.rank+" of "+r.of+" "+BM_WORD[r.kind]+".":"")+" "+benchTrust(r)[0]+" confidence.</li>";
+  var b=Hardware.bench(L),out=[b.gpu,b.cpu].filter(Boolean).map(function(r){
+    return "<li><b>"+(isGraphics(r.kind)?"Blender GPU median":"Blender CPU median")+":</b> "+benchScore(r.score)+" for "+esc(r.name)+", "+benchSpan(r)+"."+(r.rank?" Number "+r.rank+" of "+r.of+" "+BM_WORD[r.kind]+".":"")+" "+benchTrust(r)[0]+" confidence.</li>";
   });
   var own=((benchData().geekbench||{}).laptops||{})[L.id],chip=chipSearchName({c:b.cpu,cpu:L.cpu}),gb=chip?"<li><b>Single-core score:</b> "+geekbenchLink(chip,!own&&!geekbenchPage(chip).direct?null:"See this "+(own&&/^macs/.test(own)?"MacBook":"processor")+" on Geekbench",L)+"</li>":"";
-  return (out.length||gb?"<h4>Speed tests</h4><p class='verified-facts-note'>"+(exactTests(L).length?"":"<b>Nobody has tested this exact laptop for BuildKit.</b> ")+"These are averages for its chips across many computers.</p><ul class='mini-list'>"+out.join("")+gb+"</ul>":"")+laptopSpeedBlock(L);
+  return Hardware.details(L)+(out.length||gb?"<h4>Speed tests</h4><p class='verified-facts-note'>Chip medians across computers. Exact configuration results may differ.</p><ul class='mini-list'>"+out.join("")+gb+"</ul>":"")+laptopSpeedBlock(L);
 }
 /* ---------- Game check ----------
    The frame rate targets game makers publish, and whether the chosen parts are level with the parts each maker lists.
@@ -558,7 +558,7 @@ function compareSystem(value,LAPTOPS,CAT,deskSel){
       watts:g.includedWithCpu?null:g.tdp,vram:g.vram||null,ramGB:r.gb,ram:r.n,ssdGB:s.tb?s.tb*1024:null,ssd:s.n,ports:[m.lanGbps?m.lanGbps+"Gb network port":"",m.rearUsbc?"USB-C on the back":""].filter(Boolean).join(", ")||null,wifi:m.wifi?"Wi-Fi built into the motherboard":"No Wi-Fi on this motherboard",upgrade:"Every part can be replaced"};
   }
   var L=LAPTOPS.find(function(x){return x.id===value;});if(!L)return null;
-  var b=laptopBench(L),name=laptopFullName(L),cut=nameParts(L);
+  var b=Hardware.bench(L),name=laptopFullName(L),cut=nameParts(L);
   return {value:value,L:L,title:cut[0],short:cut[0],full:name,config:cut[1],price:laptopBuyPrice(L),priceEst:laptopPriceIsEst(L),cpu:L.cpu,gpu:L.gpu,g:b.gpu,c:b.cpu,watts:Number.isFinite(L.tgp)?L.tgp:null,vram:Number.isFinite(L.vram)?L.vram:null,ramGB:L.ramGB||null,ram:[L.ram,L.ramType].filter(Boolean).join(" "),ssdGB:capacityGB(L.ssd),ssd:L.ssd,
     size:Number.isFinite(L.dispSize)?L.dispSize:null,res:/\d/.test(L.res||"")?L.res:null,hz:L.refreshHz||null,nits:Number.isFinite(L.brightness)?L.brightness:null,panel:L.panelType,battery:Number.isFinite(L.batteryWh)?L.batteryWh:null,weight:Number.isFinite(L.weight)?L.weight:null,ports:L.ports,wifi:L.wifi,upgrade:laptopUpgradeability(L).summary};
 }
@@ -573,9 +573,9 @@ function compareRows(list){
     ["Speed","Blender CPU rendering*",score("c"),fairCpu?"hi":"","Fastest"],
     ["Speed","Single-core score",function(s){return ["",null,false,null,geekbenchLink(chipSearchName(s),null,s.L)];},"",""],
     ["Speed","Graphics power",function(s){return [s.watts?"Up to "+s.watts+"W":s.g&&s.g.kind==="igpu"||!s.g&&!s.L?"Shared with the processor":null,s.watts,!s.L];},sameGpu?"hi":"","Highest"],
-    ["Speed","Tested in a game",function(s){if(!list.some(function(x){return x.L&&exactTests(x.L).length;}))return [null,null];var t=s.L&&exactTests(s.L)[0];return [t?t.avg+" fps in "+gameById(t.game).name+", 1080p Ultra (this model)":s.L?"No test of this model":null,null];},"",""],
+    ["Speed","Model family review",function(s){if(!list.some(function(x){return x.L&&exactTests(x.L).length;}))return [null,null];var t=s.L&&exactTests(s.L)[0];return [t?t.avg+" fps in "+gameById(t.game).name+", 1080p Ultra (review unit)":s.L?"No test of this model":null,null];},"",""],
     ["Speed","What the scores are",function(s){return [s.desktop?"Averages for these exact parts":s.g||s.c?"Chip averages, not this laptop":null,null];},"",""],
-    ["Parts","Processor",text("cpu"),""],["Parts","Graphics",text("gpu"),""],
+    ["Parts","Processor",text("cpu"),""],["Parts","Graphics",text("gpu"),""],...Hardware.rows(list),
     ["Parts","Graphics memory",function(s){return s.vram?[s.vram+"GB",s.vram]:s.g&&s.g.kind==="igpu"||s.desktop?["Shared with system memory",null]:[null,null];},"hi","Most"],
     ["Parts","Memory",function(s){return [s.ram||null,s.ramGB];},"hi","Most"],["Parts","Storage",function(s){return [s.ssd||null,s.ssdGB];},"hi","Most"],
     ["Screen","Size",laptopOnly(num("size","\u2033"),"Buy a monitor separately"),""],["Screen","Resolution",laptopOnly(text("res"),"Depends on the monitor"),""],["Screen","Refresh rate",laptopOnly(num("hz","Hz"),"Depends on the monitor"),"hi","Highest"],["Screen","Brightness",laptopOnly(num("nits"," nits"),"Depends on the monitor"),"hi","Brightest"],["Screen","Panel",laptopOnly(text("panel"),"Depends on the monitor"),""],
@@ -626,7 +626,7 @@ function buildCompareTable(values,LAPTOPS,CAT,deskSel,deskBudget,deskRes,deskUse
   var cards=list.map(function(s){return s.g;}).filter(Boolean),mixed=cards.some(function(g){return g.brand!==cards[0].brand;});
   return compareSummary(list)+"<div class='cmp-scroll"+(list.length===2?" two":"")+"' tabindex='0' role='region' aria-label='Comparison table'><table class='cmp' role='table' style='--n:"+list.length+"'><caption class='sr-only'>Side by side comparison of "+list.length+" systems</caption><thead role='rowgroup'><tr role='row'><th role='columnheader' scope='col'><span class='sr-only'>What is compared</span></th>"+list.map(function(s){return "<th role='columnheader' scope='col'>"+esc(s.title)+(s.config?"<small>"+esc(s.config)+"</small>":"")+"</th>";}).join("")+"</tr></thead><tbody role='rowgroup'>"+html+"</tbody></table></div>"+
     (hidden?"<p class='bm-count'>"+hidden+" matching row"+(hidden===1?" is":"s are")+" hidden.</p>":"")+
-    "<p class='card-date'>* The middle result for that chip in Blender's 3D rendering test, across many computers. "+(list.some(function(s){return s.L&&exactTests(s.L).length;})?"It is not a test of these machines, and it":"Nobody has tested these exact machines. It")+" is not a game frame rate."+(mixed?" The test favours NVIDIA, so don't use it to compare NVIDIA with another brand for games.":"")+" <button type='button' class='bm-link' data-tab-go='benchmarks'>See all scores</button></p>";
+    "<p class='card-date'>* The middle result for that chip in Blender's 3D rendering test, across many computers. It is not a game frame rate. Nobody has tested these exact machines for BuildKit. Reviews refer to model families."+(mixed?" The test favours NVIDIA, so don't use it to compare NVIDIA with another brand for games.":"")+" <button type='button' class='bm-link' data-tab-go='benchmarks'>See all scores</button></p>";
 }
 function compareName(value){if(value==="desktop")return "Your PC build";var L=value&&LAPTOPS.find(function(x){return x.id===value;});return L?nameParts(L)[0]:"";}
 /* A record name can carry its parts after a dash. Split it, so the name stays short and the parts sit under it. */

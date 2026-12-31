@@ -1,0 +1,831 @@
+{
+ "BK01132": {
+  "model": "igpu|Apple M5 (8-core graphics)",
+  "chip": {},
+  "reviews": {
+   "MacBook Air 13 M5": {
+    "Geekbench 6 GPU, Metal": {
+     "points": 66910,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-m5-vs-macbook-pro-14-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ],
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    },
+    "3DMark Steel Nomad": {
+     "points": 941,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-m5-vs-macbook-pro-14-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ],
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    }
+   }
+  },
+  "mini": [],
+  "board": []
+ },
+ "BK01131": {
+  "model": "igpu|Apple M5 (10-core graphics)",
+  "chip": {},
+  "reviews": {
+   "MacBook Pro 14 M5": {
+    "Geekbench 6 GPU, Metal": {
+     "points": 77007,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-m5-vs-macbook-pro-14-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    },
+    "3DMark Steel Nomad": {
+     "points": 1125,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-m5-vs-macbook-pro-14-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    }
+   },
+   "MacBook Air 15 M5": {
+    "Geekbench 6 GPU, Metal": {
+     "points": 76530,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    },
+    "3DMark Steel Nomad": {
+     "points": 1070,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    }
+   }
+  },
+  "mini": [],
+  "board": []
+ },
+ "BK00425": {
+  "model": "cpu|Apple M5",
+  "chip": {},
+  "reviews": {
+   "MacBook Air 13 M5": {
+    "Cinebench 2024, Multi-core": {
+     "points": 957,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-m5-vs-macbook-pro-14-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ],
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    },
+    "Geekbench 6 CPU, Multi-core": {
+     "points": 17072,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    },
+    "Geekbench 6 CPU, Single-core": {
+     "points": 4185,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    }
+   },
+   "MacBook Pro 14 M5": {
+    "Cinebench 2024, Multi-core": {
+     "points": 1172,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-m5-vs-macbook-pro-14-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    }
+   },
+   "MacBook Air 15 M5": {
+    "Geekbench 6 CPU, Multi-core": {
+     "points": 16995,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    },
+    "Geekbench 6 CPU, Single-core": {
+     "points": 4195,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    },
+    "Cinebench 2024, Multi-core": {
+     "points": 962,
+     "lab": "Notebookcheck",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/macbook-air-13-vs-15-m5/",
+       "https://www.notebookcheck.net/Insane-performance-and-efficiency-without-fans-Apple-MacBook-Air-13-M5-Entry-Review.1242707.0.html",
+       "2026-11-03"
+      ]
+     ]
+    }
+   }
+  },
+  "mini": [],
+  "board": []
+ },
+ "BK00346": {
+  "model": "desk|Ryzen 5 9600X",
+  "chip": {
+   "gb6m": {
+    "points": 14323,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-5-9600x-vs-7600x/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "gb6s": {
+    "points": 2914,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-5-9600x-vs-7600x/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "cb24m": {
+    "points": 971,
+    "lab": "Tom's Hardware",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-5-9600x-vs-7600x/",
+      "https://www.tomshardware.com/pc-components/cpus/intel-core-ultra-5-250k-plus-review/3",
+      "2026-11-03"
+     ]
+    ]
+   }
+  },
+  "reviews": {},
+  "mini": [],
+  "board": []
+ },
+ "BK00339": {
+  "model": "desk|Ryzen 5 7600X",
+  "chip": {
+   "gb6m": {
+    "points": 13729,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-5-9600x-vs-7600x/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "gb6s": {
+    "points": 2607,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-5-9600x-vs-7600x/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "cb24m": {
+    "points": 781,
+    "lab": "Tom's Hardware",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-5-9600x-vs-7600x/",
+      "https://www.tomshardware.com/pc-components/cpus/intel-core-ultra-5-250k-plus-review/3",
+      "2026-11-03"
+     ]
+    ]
+   }
+  },
+  "reviews": {},
+  "mini": [],
+  "board": []
+ },
+ "BK00382": {
+  "model": "desk|Ryzen 7 9700X",
+  "chip": {
+   "gb6m": {
+    "points": 17630,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9700x-vs-9800x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "gb6s": {
+    "points": 3001,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9700x-vs-9800x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "cb24m": {
+    "points": 1162,
+    "lab": "Tom's Hardware",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9700x-vs-9800x3d/",
+      "https://www.tomshardware.com/pc-components/cpus/intel-core-ultra-7-270k-plus-review/3",
+      "2026-11-03"
+     ]
+    ]
+   }
+  },
+  "reviews": {},
+  "mini": [],
+  "board": []
+ },
+ "BK00383": {
+  "model": "desk|Ryzen 7 9800X3D",
+  "chip": {
+   "gb6m": {
+    "points": 18740,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9700x-vs-9800x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-ryzen-9-9950x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-core-ultra-9-285k/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-7800x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "gb6s": {
+    "points": 2968,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9700x-vs-9800x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-ryzen-9-9950x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-core-ultra-9-285k/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-7800x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "cb24m": {
+    "points": 1375,
+    "lab": "Tom's Hardware",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9700x-vs-9800x3d/",
+      "https://www.tomshardware.com/pc-components/cpus/intel-core-ultra-7-270k-plus-review/3",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-ryzen-9-9950x3d/",
+      "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review/3",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-core-ultra-9-285k/",
+      "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review/3",
+      "2026-11-03"
+     ],
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-7800x3d/",
+      "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review/3",
+      "2026-11-03"
+     ]
+    ]
+   }
+  },
+  "reviews": {},
+  "mini": [],
+  "board": []
+ },
+ "BK00408": {
+  "model": "desk|Ryzen 9 9950X3D",
+  "chip": {
+   "gb6m": {
+    "points": 26572,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-ryzen-9-9950x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "gb6s": {
+    "points": 3058,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-ryzen-9-9950x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "cb24m": {
+    "points": 2423,
+    "lab": "Tom's Hardware",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-ryzen-9-9950x3d/",
+      "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review/3",
+      "2026-11-03"
+     ]
+    ]
+   }
+  },
+  "reviews": {},
+  "mini": [],
+  "board": []
+ },
+ "BK00023": {
+  "model": "desk|Core Ultra 9 285K",
+  "chip": {
+   "gb6m": {
+    "points": 25837,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-core-ultra-9-285k/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "gb6s": {
+    "points": 2832,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-core-ultra-9-285k/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "cb24m": {
+    "points": 2313,
+    "lab": "Tom's Hardware",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-core-ultra-9-285k/",
+      "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review/3",
+      "2026-11-03"
+     ]
+    ]
+   }
+  },
+  "reviews": {},
+  "mini": [],
+  "board": []
+ },
+ "BK00378": {
+  "model": "desk|Ryzen 7 7800X3D",
+  "chip": {
+   "gb6m": {
+    "points": 15486,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-7800x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "gb6s": {
+    "points": 2423,
+    "lab": "Geekbench Browser",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-7800x3d/",
+      "https://web.archive.org/web/20260916114906/https://browser.geekbench.com/processor-benchmarks/",
+      "2026-11-03"
+     ]
+    ]
+   },
+   "cb24m": {
+    "points": 1115,
+    "lab": "Tom's Hardware",
+    "sources": [
+     [
+      "https://benchmarkextreme.com/ryzen-7-9800x3d-vs-7800x3d/",
+      "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review/3",
+      "2026-11-03"
+     ]
+    ]
+   }
+  },
+  "reviews": {},
+  "mini": [],
+  "board": []
+ },
+ "BK00428": {
+  "model": "cpu|Apple M6",
+  "chip": {},
+  "reviews": {
+   "Mac mini M6": {
+    "Geekbench 6.7 single-core": {
+     "points": 4708,
+     "lab": "Tom’s Guide",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/mac-mini-m6-vs-mac-mini-m4-what-changed-and-is-it-worth-the-extra-300/",
+       "https://www.tomsguide.com/computing/apple-desktops/mac-mini-m6-review",
+       "2026-10-20"
+      ]
+     ]
+    },
+    "Geekbench 6.7 multi-core": {
+     "points": 21405,
+     "lab": "Tom’s Guide",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/mac-mini-m6-vs-mac-mini-m4-what-changed-and-is-it-worth-the-extra-300/",
+       "https://www.tomsguide.com/computing/apple-desktops/mac-mini-m6-review",
+       "2026-10-20"
+      ]
+     ]
+    }
+   }
+  },
+  "mini": [],
+  "board": []
+ },
+ "BK00422": {
+  "model": "cpu|Apple M4",
+  "chip": {},
+  "reviews": {
+   "Mac mini M4": {
+    "Geekbench 6.7 single-core": {
+     "points": 3838,
+     "lab": "Tom’s Guide",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/mac-mini-m6-vs-mac-mini-m4-what-changed-and-is-it-worth-the-extra-300/",
+       "https://www.tomsguide.com/computing/apple-desktops/mac-mini-m6-review",
+       "2026-10-20"
+      ]
+     ]
+    },
+    "Geekbench 6.7 multi-core": {
+     "points": 14838,
+     "lab": "Tom’s Guide",
+     "sources": [
+      [
+       "https://benchmarkextreme.com/mac-mini-m6-vs-mac-mini-m4-what-changed-and-is-it-worth-the-extra-300/",
+       "https://www.tomsguide.com/computing/apple-desktops/mac-mini-m6-review",
+       "2026-10-20"
+      ]
+     ]
+    }
+   }
+  },
+  "mini": [],
+  "board": []
+ },
+ "BK00774": {
+  "model": "cpu|Intel N100",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    62,
+    "Beelink S12 Pro",
+    16,
+    "ddr4",
+    {
+     "Cinebench R23 single": 940,
+     "Cinebench R23 multi": 2590
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00875": {
+  "model": "cpu|Ryzen 7 8745H",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    66,
+    "机械革命 E300 迷你主机 （R7-8745H、准系统无内存硬盘）",
+    null,
+    "ddr5",
+    {
+     "Cinebench R23 single": 1750,
+     "Cinebench R23 multi": 16190
+    }
+   ],
+   [
+    81,
+    "铭凡 UM870Slim AMD锐龙R7-8745H 迷你主机 16G+1T",
+    16,
+    "ddr5",
+    {
+     "Cinebench R23 single": 1744,
+     "Cinebench R23 multi": 16873
+    }
+   ],
+   [
+    86,
+    "mini Pro",
+    16,
+    "ddr5",
+    {
+     "Cinebench R23 single": 1736
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00775": {
+  "model": "cpu|Intel N150",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    87,
+    "Beelink EQ14",
+    16,
+    "ddr4",
+    {
+     "Cinebench R23 single": 941,
+     "Cinebench R23 multi": 2861
+    }
+   ],
+   [
+    96,
+    "G3 Plus",
+    8,
+    "ddr4",
+    {
+     "Cinebench R23 single": 940,
+     "Cinebench R23 multi": 2781
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00881": {
+  "model": "cpu|Ryzen 7 8845H",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    88,
+    "imini Pro 820",
+    24,
+    "ddr5",
+    {
+     "Cinebench R23 single": 1747,
+     "Cinebench R23 multi": 15691
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00780": {
+  "model": "cpu|Intel N97",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    90,
+    "GMKtec NucBox G5",
+    12,
+    "lpddr5",
+    {
+     "Cinebench R23 single": 971,
+     "Cinebench R23 multi": 2986
+    }
+   ],
+   [
+    480171,
+    "NUC 14 Essential N97",
+    8,
+    "ddr5",
+    {
+     "Geekbench 6 single": 1230,
+     "Geekbench 6 multi": 2800
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00845": {
+  "model": "cpu|Ryzen 7 255",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    480074,
+    "X1 Lite-255",
+    32,
+    "ddr5",
+    {
+     "Geekbench 6 single": 2489,
+     "Geekbench 6 multi": 12609
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00776": {
+  "model": "cpu|Intel N200",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    480257,
+    "XPC Slim Fanless DL30N2",
+    null,
+    "ddr5",
+    {
+     "Geekbench 6 single": 903,
+     "Geekbench 6 multi": 2747
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00777": {
+  "model": "cpu|Intel N300",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    480263,
+    "ZBOX PI430AJ (Renewed)",
+    8,
+    "lpddr5",
+    {
+     "Geekbench 6 single": 1292,
+     "Geekbench 6 multi": 4394
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00957": {
+  "model": "cpu|Snapdragon X X1-26-100",
+  "chip": {},
+  "reviews": {},
+  "mini": [
+   [
+    480297,
+    "IdeaCentre SDX126",
+    32,
+    "lpddr5x",
+    {
+     "Geekbench 6 single": 2125,
+     "Geekbench 6 multi": 10596
+    }
+   ]
+  ],
+  "board": []
+ },
+ "BK00994": {
+  "model": "dgpu|RTX 5080 16GB",
+  "chip": {},
+  "reviews": {},
+  "mini": [],
+  "board": [
+   [
+    "3DMark Time Spy Graphics",
+    32350,
+    33200,
+    34500
+   ],
+   [
+    "3DMark Time Spy Extreme",
+    16244,
+    16961,
+    17600
+   ],
+   [
+    "3DMark Port Royal",
+    20300,
+    21673,
+    22500
+   ],
+   [
+    "3DMark Speed Way",
+    9010,
+    9100,
+    9900
+   ],
+   [
+    "3DMark Steel Nomad",
+    8150,
+    8400,
+    9200
+   ]
+  ]
+ }
+}

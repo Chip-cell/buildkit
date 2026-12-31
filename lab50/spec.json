@@ -1,0 +1,5778 @@
+{
+ "BK00007": {
+  "Maximum PCIe lanes": [
+   "24",
+   3
+  ],
+  "Maximum turbo power": [
+   "121 W",
+   3
+  ],
+  "E-core base clock": [
+   "2.7 GHz",
+   3
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   3
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   3
+  ]
+ },
+ "BK00008": {
+  "Maximum PCIe lanes": [
+   "24",
+   4
+  ],
+  "Maximum turbo power": [
+   "121 W",
+   4
+  ],
+  "E-core base clock": [
+   "2.7 GHz",
+   4
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   4
+  ]
+ },
+ "BK00009": {
+  "Maximum PCIe lanes": [
+   "24",
+   5
+  ],
+  "Maximum turbo power": [
+   "114 W",
+   5
+  ],
+  "E-core base clock": [
+   "1.9 GHz",
+   5
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   5
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   5
+  ]
+ },
+ "BK00010": {
+  "Maximum PCIe lanes": [
+   "24",
+   6
+  ],
+  "Maximum turbo power": [
+   "121 W",
+   6
+  ],
+  "E-core base clock": [
+   "2.9 GHz",
+   6
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   6
+  ]
+ },
+ "BK00011": {
+  "Maximum PCIe lanes": [
+   "24",
+   7
+  ],
+  "Maximum turbo power": [
+   "121 W",
+   7
+  ],
+  "E-core base clock": [
+   "2.9 GHz",
+   7
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   7
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   7
+  ]
+ },
+ "BK00012": {
+  "Maximum PCIe lanes": [
+   "24",
+   8
+  ],
+  "Maximum turbo power": [
+   "121 W",
+   8
+  ],
+  "E-core base clock": [
+   "3 GHz",
+   8
+  ],
+  "E-core max clock": [
+   "4.5 GHz",
+   8
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   8
+  ]
+ },
+ "BK00013": {
+  "Maximum PCIe lanes": [
+   "24",
+   9
+  ],
+  "Maximum turbo power": [
+   "159 W",
+   9
+  ],
+  "E-core base clock": [
+   "3.6 GHz",
+   9
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   9
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   9
+  ]
+ },
+ "BK00017": {
+  "Maximum PCIe lanes": [
+   "24",
+   11
+  ],
+  "Maximum turbo power": [
+   "182 W",
+   11
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   11
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   11
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   11
+  ]
+ },
+ "BK00018": {
+  "Maximum PCIe lanes": [
+   "24",
+   12
+  ],
+  "Maximum turbo power": [
+   "182 W",
+   12
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   12
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   12
+  ]
+ },
+ "BK00019": {
+  "Maximum PCIe lanes": [
+   "24",
+   13
+  ],
+  "Maximum turbo power": [
+   "250 W",
+   13
+  ],
+  "E-core base clock": [
+   "3.3 GHz",
+   13
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   13
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   13
+  ]
+ },
+ "BK00020": {
+  "Maximum PCIe lanes": [
+   "24",
+   14
+  ],
+  "Maximum turbo power": [
+   "250 W",
+   14
+  ],
+  "E-core base clock": [
+   "3.3 GHz",
+   14
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   14
+  ]
+ },
+ "BK00022": {
+  "Maximum PCIe lanes": [
+   "24",
+   15
+  ],
+  "Maximum turbo power": [
+   "182 W",
+   15
+  ],
+  "E-core base clock": [
+   "1.9 GHz",
+   15
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   15
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   15
+  ]
+ },
+ "BK00023": {
+  "Maximum PCIe lanes": [
+   "24",
+   16
+  ],
+  "Maximum turbo power": [
+   "250 W",
+   16
+  ],
+  "E-core base clock": [
+   "3.2 GHz",
+   16
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   16
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   16
+  ]
+ },
+ "BK00024": {
+  "Maximum PCIe lanes": [
+   "16",
+   17
+  ]
+ },
+ "BK00025": {
+  "Maximum PCIe lanes": [
+   "16",
+   18
+  ]
+ },
+ "BK00026": {
+  "Maximum PCIe lanes": [
+   "16",
+   19
+  ]
+ },
+ "BK00027": {
+  "Maximum PCIe lanes": [
+   "16",
+   20
+  ]
+ },
+ "BK00028": {
+  "Maximum PCIe lanes": [
+   "16",
+   21
+  ]
+ },
+ "BK00029": {
+  "Maximum PCIe lanes": [
+   "16",
+   22
+  ]
+ },
+ "BK00030": {
+  "Maximum PCIe lanes": [
+   "16",
+   23
+  ]
+ },
+ "BK00031": {
+  "Maximum PCIe lanes": [
+   "20",
+   24
+  ],
+  "Maximum turbo power": [
+   "89 W",
+   24
+  ]
+ },
+ "BK00032": {
+  "Maximum PCIe lanes": [
+   "20",
+   25
+  ],
+  "Maximum turbo power": [
+   "89 W",
+   25
+  ]
+ },
+ "BK00033": {
+  "Maximum PCIe lanes": [
+   "20",
+   26
+  ],
+  "Maximum turbo power": [
+   "110 W",
+   26
+  ]
+ },
+ "BK00034": {
+  "Maximum PCIe lanes": [
+   "20",
+   27
+  ],
+  "Maximum turbo power": [
+   "110 W",
+   27
+  ]
+ },
+ "BK00035": {
+  "Maximum PCIe lanes": [
+   "20",
+   28
+  ],
+  "Maximum turbo power": [
+   "69 W",
+   28
+  ]
+ },
+ "BK00036": {
+  "Maximum PCIe lanes": [
+   "20",
+   29
+  ],
+  "Maximum turbo power": [
+   "110 W",
+   29
+  ]
+ },
+ "BK00037": {
+  "Maximum PCIe lanes": [
+   "20",
+   30
+  ],
+  "Maximum turbo power": [
+   "110 W",
+   30
+  ]
+ },
+ "BK00038": {
+  "Maximum PCIe lanes": [
+   "16",
+   31
+  ]
+ },
+ "BK00039": {
+  "Maximum PCIe lanes": [
+   "16",
+   32
+  ]
+ },
+ "BK00040": {
+  "Maximum PCIe lanes": [
+   "16",
+   33
+  ]
+ },
+ "BK00047": {
+  "Maximum PCIe lanes": [
+   "16",
+   40
+  ]
+ },
+ "BK00048": {
+  "Maximum PCIe lanes": [
+   "16",
+   41
+  ]
+ },
+ "BK00049": {
+  "Maximum PCIe lanes": [
+   "16",
+   42
+  ]
+ },
+ "BK00050": {
+  "Maximum PCIe lanes": [
+   "16",
+   43
+  ]
+ },
+ "BK00051": {
+  "Maximum PCIe lanes": [
+   "16",
+   44
+  ]
+ },
+ "BK00052": {
+  "Maximum PCIe lanes": [
+   "16",
+   45
+  ]
+ },
+ "BK00053": {
+  "Maximum PCIe lanes": [
+   "16",
+   46
+  ]
+ },
+ "BK00054": {
+  "Maximum PCIe lanes": [
+   "16",
+   47
+  ]
+ },
+ "BK00055": {
+  "Maximum PCIe lanes": [
+   "16",
+   48
+  ]
+ },
+ "BK00056": {
+  "Maximum PCIe lanes": [
+   "16",
+   49
+  ]
+ },
+ "BK00057": {
+  "Maximum PCIe lanes": [
+   "16",
+   50
+  ]
+ },
+ "BK00058": {
+  "Maximum PCIe lanes": [
+   "16",
+   51
+  ]
+ },
+ "BK00059": {
+  "Maximum PCIe lanes": [
+   "16",
+   52
+  ]
+ },
+ "BK00060": {
+  "Maximum PCIe lanes": [
+   "16",
+   53
+  ]
+ },
+ "BK00061": {
+  "Maximum PCIe lanes": [
+   "16",
+   54
+  ]
+ },
+ "BK00062": {
+  "Maximum PCIe lanes": [
+   "16",
+   55
+  ]
+ },
+ "BK00063": {
+  "Maximum PCIe lanes": [
+   "16",
+   56
+  ]
+ },
+ "BK00064": {
+  "Maximum PCIe lanes": [
+   "16",
+   57
+  ]
+ },
+ "BK00065": {
+  "Maximum PCIe lanes": [
+   "16",
+   58
+  ]
+ },
+ "BK00066": {
+  "Maximum PCIe lanes": [
+   "16",
+   59
+  ]
+ },
+ "BK00067": {
+  "Maximum PCIe lanes": [
+   "16",
+   60
+  ]
+ },
+ "BK00068": {
+  "Maximum PCIe lanes": [
+   "16",
+   61
+  ]
+ },
+ "BK00069": {
+  "Maximum PCIe lanes": [
+   "16",
+   62
+  ]
+ },
+ "BK00070": {
+  "Maximum PCIe lanes": [
+   "16",
+   63
+  ]
+ },
+ "BK00071": {
+  "Maximum PCIe lanes": [
+   "16",
+   64
+  ]
+ },
+ "BK00072": {
+  "Maximum PCIe lanes": [
+   "16",
+   65
+  ]
+ },
+ "BK00073": {
+  "Maximum PCIe lanes": [
+   "16",
+   66
+  ]
+ },
+ "BK00074": {
+  "Maximum PCIe lanes": [
+   "16",
+   67
+  ]
+ },
+ "BK00075": {
+  "Maximum PCIe lanes": [
+   "20",
+   68
+  ]
+ },
+ "BK00076": {
+  "Maximum PCIe lanes": [
+   "20",
+   69
+  ]
+ },
+ "BK00077": {
+  "Maximum PCIe lanes": [
+   "20",
+   70
+  ]
+ },
+ "BK00078": {
+  "Maximum PCIe lanes": [
+   "20",
+   71
+  ]
+ },
+ "BK00079": {
+  "Maximum PCIe lanes": [
+   "20",
+   72
+  ]
+ },
+ "BK00080": {
+  "Maximum PCIe lanes": [
+   "20",
+   73
+  ]
+ },
+ "BK00081": {
+  "Maximum PCIe lanes": [
+   "20",
+   74
+  ],
+  "Maximum turbo power": [
+   "117 W",
+   74
+  ]
+ },
+ "BK00082": {
+  "Maximum PCIe lanes": [
+   "20",
+   75
+  ],
+  "Maximum turbo power": [
+   "117 W",
+   75
+  ]
+ },
+ "BK00083": {
+  "Maximum PCIe lanes": [
+   "20",
+   76
+  ],
+  "Maximum turbo power": [
+   "117 W",
+   76
+  ]
+ },
+ "BK00084": {
+  "Maximum PCIe lanes": [
+   "20",
+   77
+  ],
+  "Maximum turbo power": [
+   "117 W",
+   77
+  ]
+ },
+ "BK00085": {
+  "Maximum PCIe lanes": [
+   "20",
+   78
+  ],
+  "Maximum turbo power": [
+   "74 W",
+   78
+  ]
+ },
+ "BK00086": {
+  "Maximum PCIe lanes": [
+   "20",
+   79
+  ],
+  "Maximum turbo power": [
+   "117 W",
+   79
+  ]
+ },
+ "BK00087": {
+  "Maximum PCIe lanes": [
+   "20",
+   80
+  ],
+  "Maximum turbo power": [
+   "150 W",
+   80
+  ],
+  "E-core base clock": [
+   "2.80 GHz",
+   80
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   80
+  ]
+ },
+ "BK00088": {
+  "Maximum PCIe lanes": [
+   "20",
+   81
+  ],
+  "Maximum turbo power": [
+   "150 W",
+   81
+  ],
+  "E-core base clock": [
+   "2.80 GHz",
+   81
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   81
+  ]
+ },
+ "BK00089": {
+  "Maximum PCIe lanes": [
+   "20",
+   82
+  ],
+  "Maximum turbo power": [
+   "148 W",
+   82
+  ],
+  "E-core base clock": [
+   "1.80 GHz",
+   82
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   82
+  ]
+ },
+ "BK00090": {
+  "Maximum PCIe lanes": [
+   "20",
+   83
+  ],
+  "Maximum turbo power": [
+   "148 W",
+   83
+  ],
+  "E-core base clock": [
+   "1.80 GHz",
+   83
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   83
+  ]
+ },
+ "BK00091": {
+  "Maximum PCIe lanes": [
+   "20",
+   84
+  ],
+  "Maximum turbo power": [
+   "148 W",
+   84
+  ],
+  "E-core base clock": [
+   "1.80 GHz",
+   84
+  ],
+  "E-core max clock": [
+   "3.50 GHz",
+   84
+  ]
+ },
+ "BK00092": {
+  "Maximum PCIe lanes": [
+   "20",
+   85
+  ],
+  "Maximum turbo power": [
+   "154 W",
+   85
+  ],
+  "E-core base clock": [
+   "1.80 GHz",
+   85
+  ],
+  "E-core max clock": [
+   "3.50 GHz",
+   85
+  ]
+ },
+ "BK00093": {
+  "Maximum PCIe lanes": [
+   "20",
+   86
+  ],
+  "Maximum turbo power": [
+   "92 W",
+   86
+  ],
+  "E-core base clock": [
+   "1.20 GHz",
+   86
+  ],
+  "E-core max clock": [
+   "3.20 GHz",
+   86
+  ]
+ },
+ "BK00094": {
+  "Maximum PCIe lanes": [
+   "20",
+   87
+  ],
+  "Maximum turbo power": [
+   "154 W",
+   87
+  ],
+  "E-core base clock": [
+   "2.00 GHz",
+   87
+  ],
+  "E-core max clock": [
+   "3.70 GHz",
+   87
+  ]
+ },
+ "BK00095": {
+  "Maximum PCIe lanes": [
+   "20",
+   88
+  ],
+  "Maximum turbo power": [
+   "181 W",
+   88
+  ],
+  "E-core base clock": [
+   "2.60 GHz",
+   88
+  ],
+  "E-core max clock": [
+   "3.90 GHz",
+   88
+  ]
+ },
+ "BK00096": {
+  "Maximum PCIe lanes": [
+   "20",
+   89
+  ],
+  "Maximum turbo power": [
+   "181 W",
+   89
+  ],
+  "E-core base clock": [
+   "2.60 GHz",
+   89
+  ],
+  "E-core max clock": [
+   "3.90 GHz",
+   89
+  ]
+ },
+ "BK00097": {
+  "Maximum PCIe lanes": [
+   "20",
+   90
+  ],
+  "Maximum turbo power": [
+   "148 W",
+   90
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   90
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   90
+  ]
+ },
+ "BK00098": {
+  "Maximum PCIe lanes": [
+   "20",
+   91
+  ],
+  "Maximum turbo power": [
+   "148 W",
+   91
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   91
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   91
+  ]
+ },
+ "BK00099": {
+  "Maximum PCIe lanes": [
+   "20",
+   92
+  ],
+  "Maximum turbo power": [
+   "154 W",
+   92
+  ],
+  "E-core base clock": [
+   "1.9 GHz",
+   92
+  ],
+  "E-core max clock": [
+   "3.7 GHz",
+   92
+  ]
+ },
+ "BK00100": {
+  "Maximum PCIe lanes": [
+   "20",
+   93
+  ],
+  "Maximum turbo power": [
+   "154 W",
+   93
+  ],
+  "E-core base clock": [
+   "2 GHz",
+   93
+  ],
+  "E-core max clock": [
+   "3.9 GHz",
+   93
+  ]
+ },
+ "BK00101": {
+  "Maximum PCIe lanes": [
+   "20",
+   94
+  ],
+  "Maximum turbo power": [
+   "181 W",
+   94
+  ],
+  "E-core base clock": [
+   "2.6 GHz",
+   94
+  ],
+  "E-core max clock": [
+   "4 GHz",
+   94
+  ]
+ },
+ "BK00102": {
+  "Maximum PCIe lanes": [
+   "20",
+   95
+  ],
+  "Maximum turbo power": [
+   "181 W",
+   95
+  ],
+  "E-core base clock": [
+   "2.6 GHz",
+   95
+  ],
+  "E-core max clock": [
+   "4 GHz",
+   95
+  ]
+ },
+ "BK00103": {
+  "Maximum PCIe lanes": [
+   "16",
+   96
+  ]
+ },
+ "BK00104": {
+  "Maximum PCIe lanes": [
+   "16",
+   97
+  ]
+ },
+ "BK00105": {
+  "Maximum PCIe lanes": [
+   "16",
+   98
+  ]
+ },
+ "BK00106": {
+  "Maximum PCIe lanes": [
+   "16",
+   99
+  ]
+ },
+ "BK00107": {
+  "Maximum PCIe lanes": [
+   "16",
+   100
+  ]
+ },
+ "BK00108": {
+  "Maximum PCIe lanes": [
+   "16",
+   101
+  ]
+ },
+ "BK00109": {
+  "Maximum PCIe lanes": [
+   "16",
+   102
+  ]
+ },
+ "BK00110": {
+  "Maximum PCIe lanes": [
+   "16",
+   103
+  ]
+ },
+ "BK00121": {
+  "Maximum PCIe lanes": [
+   "16",
+   114
+  ]
+ },
+ "BK00122": {
+  "Maximum PCIe lanes": [
+   "16",
+   115
+  ]
+ },
+ "BK00123": {
+  "Maximum PCIe lanes": [
+   "16",
+   116
+  ]
+ },
+ "BK00124": {
+  "Maximum PCIe lanes": [
+   "16",
+   117
+  ]
+ },
+ "BK00125": {
+  "Maximum PCIe lanes": [
+   "16",
+   118
+  ]
+ },
+ "BK00126": {
+  "Maximum PCIe lanes": [
+   "16",
+   119
+  ]
+ },
+ "BK00127": {
+  "Maximum PCIe lanes": [
+   "16",
+   120
+  ]
+ },
+ "BK00128": {
+  "Maximum PCIe lanes": [
+   "16",
+   121
+  ]
+ },
+ "BK00129": {
+  "Maximum PCIe lanes": [
+   "16",
+   122
+  ]
+ },
+ "BK00130": {
+  "Maximum PCIe lanes": [
+   "16",
+   123
+  ]
+ },
+ "BK00131": {
+  "Maximum PCIe lanes": [
+   "16",
+   124
+  ]
+ },
+ "BK00132": {
+  "Maximum PCIe lanes": [
+   "16",
+   125
+  ]
+ },
+ "BK00133": {
+  "Maximum PCIe lanes": [
+   "16",
+   126
+  ]
+ },
+ "BK00134": {
+  "Maximum PCIe lanes": [
+   "16",
+   127
+  ]
+ },
+ "BK00135": {
+  "Maximum PCIe lanes": [
+   "16",
+   128
+  ]
+ },
+ "BK00138": {
+  "Maximum PCIe lanes": [
+   "16",
+   129
+  ]
+ },
+ "BK00139": {
+  "Maximum PCIe lanes": [
+   "16",
+   130
+  ]
+ },
+ "BK00140": {
+  "Maximum PCIe lanes": [
+   "16",
+   131
+  ]
+ },
+ "BK00141": {
+  "Maximum PCIe lanes": [
+   "16",
+   132
+  ]
+ },
+ "BK00142": {
+  "Maximum PCIe lanes": [
+   "16",
+   133
+  ]
+ },
+ "BK00143": {
+  "Maximum PCIe lanes": [
+   "16",
+   134
+  ]
+ },
+ "BK00144": {
+  "Maximum PCIe lanes": [
+   "16",
+   135
+  ]
+ },
+ "BK00145": {
+  "Maximum PCIe lanes": [
+   "16",
+   136
+  ]
+ },
+ "BK00146": {
+  "Maximum PCIe lanes": [
+   "16",
+   137
+  ]
+ },
+ "BK00147": {
+  "Maximum PCIe lanes": [
+   "16",
+   138
+  ]
+ },
+ "BK00148": {
+  "Maximum PCIe lanes": [
+   "16",
+   139
+  ]
+ },
+ "BK00149": {
+  "Maximum PCIe lanes": [
+   "16",
+   140
+  ]
+ },
+ "BK00150": {
+  "Maximum PCIe lanes": [
+   "16",
+   141
+  ]
+ },
+ "BK00152": {
+  "Maximum PCIe lanes": [
+   "16",
+   142
+  ]
+ },
+ "BK00153": {
+  "Maximum PCIe lanes": [
+   "16",
+   143
+  ]
+ },
+ "BK00154": {
+  "Maximum PCIe lanes": [
+   "16",
+   144
+  ]
+ },
+ "BK00155": {
+  "Maximum PCIe lanes": [
+   "16",
+   145
+  ]
+ },
+ "BK00156": {
+  "Maximum PCIe lanes": [
+   "16",
+   146
+  ]
+ },
+ "BK00157": {
+  "Maximum PCIe lanes": [
+   "16",
+   147
+  ]
+ },
+ "BK00158": {
+  "Maximum PCIe lanes": [
+   "16",
+   148
+  ]
+ },
+ "BK00159": {
+  "Maximum PCIe lanes": [
+   "16",
+   149
+  ]
+ },
+ "BK00160": {
+  "Maximum PCIe lanes": [
+   "16",
+   150
+  ]
+ },
+ "BK00161": {
+  "Maximum PCIe lanes": [
+   "16",
+   151
+  ]
+ },
+ "BK00162": {
+  "Maximum PCIe lanes": [
+   "16",
+   152
+  ]
+ },
+ "BK00163": {
+  "Maximum PCIe lanes": [
+   "16",
+   153
+  ]
+ },
+ "BK00164": {
+  "Maximum PCIe lanes": [
+   "16",
+   154
+  ]
+ },
+ "BK00165": {
+  "Maximum PCIe lanes": [
+   "16",
+   155
+  ]
+ },
+ "BK00166": {
+  "Maximum PCIe lanes": [
+   "16",
+   156
+  ]
+ },
+ "BK00167": {
+  "Maximum PCIe lanes": [
+   "16",
+   157
+  ]
+ },
+ "BK00168": {
+  "Maximum PCIe lanes": [
+   "16",
+   158
+  ]
+ },
+ "BK00169": {
+  "Maximum PCIe lanes": [
+   "16",
+   159
+  ]
+ },
+ "BK00170": {
+  "Maximum PCIe lanes": [
+   "16",
+   160
+  ]
+ },
+ "BK00171": {
+  "Maximum PCIe lanes": [
+   "20",
+   161
+  ]
+ },
+ "BK00172": {
+  "Maximum PCIe lanes": [
+   "20",
+   162
+  ]
+ },
+ "BK00173": {
+  "Maximum PCIe lanes": [
+   "20",
+   163
+  ]
+ },
+ "BK00174": {
+  "Maximum PCIe lanes": [
+   "20",
+   164
+  ]
+ },
+ "BK00175": {
+  "Maximum PCIe lanes": [
+   "20",
+   165
+  ]
+ },
+ "BK00176": {
+  "Maximum PCIe lanes": [
+   "20",
+   166
+  ],
+  "Maximum turbo power": [
+   "180 W",
+   166
+  ],
+  "E-core base clock": [
+   "1.60 GHz",
+   166
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   166
+  ]
+ },
+ "BK00177": {
+  "Maximum PCIe lanes": [
+   "20",
+   167
+  ],
+  "Maximum turbo power": [
+   "180 W",
+   167
+  ],
+  "E-core base clock": [
+   "1.60 GHz",
+   167
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   167
+  ]
+ },
+ "BK00178": {
+  "Maximum PCIe lanes": [
+   "20",
+   168
+  ],
+  "Maximum turbo power": [
+   "190 W",
+   168
+  ],
+  "E-core base clock": [
+   "2.70 GHz",
+   168
+  ],
+  "E-core max clock": [
+   "3.80 GHz",
+   168
+  ]
+ },
+ "BK00179": {
+  "Maximum PCIe lanes": [
+   "20",
+   169
+  ],
+  "Maximum turbo power": [
+   "190 W",
+   169
+  ],
+  "E-core base clock": [
+   "2.70 GHz",
+   169
+  ],
+  "E-core max clock": [
+   "3.80 GHz",
+   169
+  ]
+ },
+ "BK00180": {
+  "Maximum PCIe lanes": [
+   "20",
+   170
+  ],
+  "Maximum turbo power": [
+   "99 W",
+   170
+  ],
+  "E-core base clock": [
+   "1.00 GHz",
+   170
+  ],
+  "E-core max clock": [
+   "3.40 GHz",
+   170
+  ]
+ },
+ "BK00181": {
+  "Maximum PCIe lanes": [
+   "20",
+   171
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   171
+  ],
+  "E-core base clock": [
+   "1.50 GHz",
+   171
+  ],
+  "E-core max clock": [
+   "4.10 GHz",
+   171
+  ]
+ },
+ "BK00182": {
+  "Maximum PCIe lanes": [
+   "20",
+   172
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   172
+  ],
+  "E-core base clock": [
+   "1.50 GHz",
+   172
+  ],
+  "E-core max clock": [
+   "4.10 GHz",
+   172
+  ]
+ },
+ "BK00183": {
+  "Maximum PCIe lanes": [
+   "20",
+   173
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   173
+  ],
+  "E-core base clock": [
+   "2.50 GHz",
+   173
+  ],
+  "E-core max clock": [
+   "4.20 GHz",
+   173
+  ]
+ },
+ "BK00184": {
+  "Maximum PCIe lanes": [
+   "20",
+   174
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   174
+  ],
+  "E-core base clock": [
+   "2.50 GHz",
+   174
+  ],
+  "E-core max clock": [
+   "4.20 GHz",
+   174
+  ]
+ },
+ "BK00185": {
+  "Maximum PCIe lanes": [
+   "20",
+   175
+  ],
+  "Maximum turbo power": [
+   "106 W",
+   175
+  ],
+  "E-core base clock": [
+   "1.00 GHz",
+   175
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   175
+  ]
+ },
+ "BK00186": {
+  "Maximum PCIe lanes": [
+   "20",
+   176
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   176
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   176
+  ],
+  "E-core max clock": [
+   "4.2 GHz",
+   176
+  ]
+ },
+ "BK00187": {
+  "Maximum PCIe lanes": [
+   "20",
+   177
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   177
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   177
+  ],
+  "E-core max clock": [
+   "4.2 GHz",
+   177
+  ]
+ },
+ "BK00188": {
+  "Maximum PCIe lanes": [
+   "20",
+   178
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   178
+  ],
+  "E-core base clock": [
+   "2.5 GHz",
+   178
+  ],
+  "E-core max clock": [
+   "4.3 GHz",
+   178
+  ]
+ },
+ "BK00189": {
+  "Maximum PCIe lanes": [
+   "20",
+   179
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   179
+  ],
+  "E-core base clock": [
+   "2.5 GHz",
+   179
+  ],
+  "E-core max clock": [
+   "4.3 GHz",
+   179
+  ]
+ },
+ "BK00190": {
+  "Maximum PCIe lanes": [
+   "20",
+   180
+  ],
+  "Maximum turbo power": [
+   "106 W",
+   180
+  ],
+  "E-core base clock": [
+   "900 MHz",
+   180
+  ],
+  "E-core max clock": [
+   "3.7 GHz",
+   180
+  ]
+ },
+ "BK00191": {
+  "Maximum PCIe lanes": [
+   "20",
+   181
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   181
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   181
+  ],
+  "E-core max clock": [
+   "4.2 GHz",
+   181
+  ]
+ },
+ "BK00192": {
+  "Maximum PCIe lanes": [
+   "16",
+   182
+  ]
+ },
+ "BK00193": {
+  "Maximum PCIe lanes": [
+   "16",
+   183
+  ]
+ },
+ "BK00194": {
+  "Maximum PCIe lanes": [
+   "16",
+   184
+  ]
+ },
+ "BK00195": {
+  "Maximum PCIe lanes": [
+   "16",
+   185
+  ]
+ },
+ "BK00199": {
+  "Maximum PCIe lanes": [
+   "40",
+   189
+  ]
+ },
+ "BK00200": {
+  "Maximum PCIe lanes": [
+   "40",
+   190
+  ]
+ },
+ "BK00201": {
+  "Maximum PCIe lanes": [
+   "40",
+   191
+  ]
+ },
+ "BK00202": {
+  "Maximum PCIe lanes": [
+   "16",
+   192
+  ]
+ },
+ "BK00203": {
+  "Maximum PCIe lanes": [
+   "16",
+   193
+  ]
+ },
+ "BK00204": {
+  "Maximum PCIe lanes": [
+   "16",
+   194
+  ]
+ },
+ "BK00205": {
+  "Maximum PCIe lanes": [
+   "16",
+   195
+  ]
+ },
+ "BK00206": {
+  "Maximum PCIe lanes": [
+   "16",
+   196
+  ]
+ },
+ "BK00207": {
+  "Maximum PCIe lanes": [
+   "16",
+   197
+  ]
+ },
+ "BK00208": {
+  "Maximum PCIe lanes": [
+   "16",
+   198
+  ]
+ },
+ "BK00209": {
+  "Maximum PCIe lanes": [
+   "16",
+   199
+  ]
+ },
+ "BK00210": {
+  "Maximum PCIe lanes": [
+   "40",
+   200
+  ]
+ },
+ "BK00211": {
+  "Maximum PCIe lanes": [
+   "40",
+   201
+  ]
+ },
+ "BK00212": {
+  "Maximum PCIe lanes": [
+   "16",
+   202
+  ]
+ },
+ "BK00213": {
+  "Maximum PCIe lanes": [
+   "28",
+   203
+  ]
+ },
+ "BK00214": {
+  "Maximum PCIe lanes": [
+   "40",
+   204
+  ]
+ },
+ "BK00215": {
+  "Maximum PCIe lanes": [
+   "40",
+   205
+  ]
+ },
+ "BK00216": {
+  "Maximum PCIe lanes": [
+   "16",
+   206
+  ]
+ },
+ "BK00217": {
+  "Maximum PCIe lanes": [
+   "16",
+   207
+  ]
+ },
+ "BK00218": {
+  "Maximum PCIe lanes": [
+   "16",
+   208
+  ]
+ },
+ "BK00219": {
+  "Maximum PCIe lanes": [
+   "28",
+   209
+  ]
+ },
+ "BK00220": {
+  "Maximum PCIe lanes": [
+   "40",
+   210
+  ]
+ },
+ "BK00221": {
+  "Maximum PCIe lanes": [
+   "40",
+   211
+  ]
+ },
+ "BK00222": {
+  "Maximum PCIe lanes": [
+   "40",
+   212
+  ]
+ },
+ "BK00223": {
+  "Maximum PCIe lanes": [
+   "16",
+   213
+  ]
+ },
+ "BK00224": {
+  "Maximum PCIe lanes": [
+   "16",
+   214
+  ]
+ },
+ "BK00225": {
+  "Maximum PCIe lanes": [
+   "16",
+   215
+  ]
+ },
+ "BK00226": {
+  "Maximum PCIe lanes": [
+   "28",
+   216
+  ]
+ },
+ "BK00227": {
+  "Maximum PCIe lanes": [
+   "28",
+   217
+  ]
+ },
+ "BK00228": {
+  "Maximum PCIe lanes": [
+   "16",
+   218
+  ]
+ },
+ "BK00229": {
+  "Maximum PCIe lanes": [
+   "16",
+   219
+  ]
+ },
+ "BK00230": {
+  "Maximum PCIe lanes": [
+   "16",
+   220
+  ]
+ },
+ "BK00231": {
+  "Maximum PCIe lanes": [
+   "16",
+   221
+  ]
+ },
+ "BK00232": {
+  "Maximum PCIe lanes": [
+   "16",
+   222
+  ]
+ },
+ "BK00233": {
+  "Maximum PCIe lanes": [
+   "16",
+   223
+  ]
+ },
+ "BK00234": {
+  "Maximum PCIe lanes": [
+   "16",
+   224
+  ]
+ },
+ "BK00235": {
+  "Maximum PCIe lanes": [
+   "16",
+   225
+  ]
+ },
+ "BK00236": {
+  "Maximum PCIe lanes": [
+   "16",
+   226
+  ]
+ },
+ "BK00237": {
+  "Maximum PCIe lanes": [
+   "44",
+   227
+  ]
+ },
+ "BK00238": {
+  "Maximum PCIe lanes": [
+   "16",
+   228
+  ]
+ },
+ "BK00239": {
+  "Maximum PCIe lanes": [
+   "16",
+   229
+  ]
+ },
+ "BK00241": {
+  "Maximum PCIe lanes": [
+   "16",
+   230
+  ]
+ },
+ "BK00242": {
+  "Maximum PCIe lanes": [
+   "16",
+   231
+  ]
+ },
+ "BK00243": {
+  "Maximum PCIe lanes": [
+   "16",
+   232
+  ]
+ },
+ "BK00244": {
+  "Maximum PCIe lanes": [
+   "16",
+   233
+  ]
+ },
+ "BK00245": {
+  "Maximum PCIe lanes": [
+   "48",
+   234
+  ]
+ },
+ "BK00246": {
+  "Maximum PCIe lanes": [
+   "16",
+   235
+  ]
+ },
+ "BK00247": {
+  "Maximum PCIe lanes": [
+   "48",
+   236
+  ]
+ },
+ "BK00248": {
+  "Maximum PCIe lanes": [
+   "48",
+   237
+  ]
+ },
+ "BK00249": {
+  "Maximum PCIe lanes": [
+   "48",
+   238
+  ]
+ },
+ "BK00250": {
+  "Maximum PCIe lanes": [
+   "20",
+   239
+  ]
+ },
+ "BK00251": {
+  "Maximum PCIe lanes": [
+   "20",
+   240
+  ]
+ },
+ "BK00252": {
+  "Maximum PCIe lanes": [
+   "20",
+   241
+  ]
+ },
+ "BK00253": {
+  "Maximum PCIe lanes": [
+   "20",
+   242
+  ]
+ },
+ "BK00254": {
+  "Maximum PCIe lanes": [
+   "20",
+   243
+  ],
+  "Maximum turbo power": [
+   "202 W",
+   243
+  ],
+  "E-core base clock": [
+   "1.80 GHz",
+   243
+  ],
+  "E-core max clock": [
+   "3.80 GHz",
+   243
+  ]
+ },
+ "BK00256": {
+  "Maximum PCIe lanes": [
+   "20",
+   244
+  ],
+  "Maximum turbo power": [
+   "202 W",
+   244
+  ],
+  "E-core base clock": [
+   "1.80 GHz",
+   244
+  ],
+  "E-core max clock": [
+   "3.80 GHz",
+   244
+  ]
+ },
+ "BK00257": {
+  "Maximum PCIe lanes": [
+   "20",
+   245
+  ],
+  "Maximum turbo power": [
+   "241 W",
+   245
+  ],
+  "E-core base clock": [
+   "2.40 GHz",
+   245
+  ],
+  "E-core max clock": [
+   "3.90 GHz",
+   245
+  ]
+ },
+ "BK00258": {
+  "Maximum PCIe lanes": [
+   "20",
+   246
+  ],
+  "Maximum turbo power": [
+   "241 W",
+   246
+  ],
+  "E-core base clock": [
+   "2.40 GHz",
+   246
+  ],
+  "E-core max clock": [
+   "3.90 GHz",
+   246
+  ]
+ },
+ "BK00259": {
+  "Maximum PCIe lanes": [
+   "20",
+   247
+  ],
+  "Maximum turbo power": [
+   "241 W",
+   247
+  ],
+  "E-core base clock": [
+   "2.50 GHz",
+   247
+  ],
+  "E-core max clock": [
+   "4.00 GHz",
+   247
+  ]
+ },
+ "BK00260": {
+  "Maximum PCIe lanes": [
+   "20",
+   248
+  ],
+  "Maximum turbo power": [
+   "106 W",
+   248
+  ],
+  "E-core base clock": [
+   "1.00 GHz",
+   248
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   248
+  ]
+ },
+ "BK00261": {
+  "Maximum PCIe lanes": [
+   "20",
+   249
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   249
+  ],
+  "E-core base clock": [
+   "1.50 GHz",
+   249
+  ],
+  "E-core max clock": [
+   "4.20 GHz",
+   249
+  ]
+ },
+ "BK00262": {
+  "Maximum PCIe lanes": [
+   "20",
+   250
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   250
+  ],
+  "E-core base clock": [
+   "1.50 GHz",
+   250
+  ],
+  "E-core max clock": [
+   "4.20 GHz",
+   250
+  ]
+ },
+ "BK00263": {
+  "Maximum PCIe lanes": [
+   "20",
+   251
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   251
+  ],
+  "E-core base clock": [
+   "2.20 GHz",
+   251
+  ],
+  "E-core max clock": [
+   "4.30 GHz",
+   251
+  ]
+ },
+ "BK00264": {
+  "Maximum PCIe lanes": [
+   "20",
+   252
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   252
+  ],
+  "E-core base clock": [
+   "2.20 GHz",
+   252
+  ],
+  "E-core max clock": [
+   "4.30 GHz",
+   252
+  ]
+ },
+ "BK00265": {
+  "Maximum PCIe lanes": [
+   "20",
+   253
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   253
+  ],
+  "E-core base clock": [
+   "2.40 GHz",
+   253
+  ],
+  "E-core max clock": [
+   "4.30 GHz",
+   253
+  ]
+ },
+ "BK00266": {
+  "Maximum PCIe lanes": [
+   "20",
+   254
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   254
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   254
+  ],
+  "E-core max clock": [
+   "4.3 GHz",
+   254
+  ]
+ },
+ "BK00267": {
+  "Maximum PCIe lanes": [
+   "20",
+   255
+  ],
+  "Maximum turbo power": [
+   "219 W",
+   255
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   255
+  ],
+  "E-core max clock": [
+   "4.3 GHz",
+   255
+  ]
+ },
+ "BK00268": {
+  "Maximum PCIe lanes": [
+   "20",
+   256
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   256
+  ],
+  "E-core base clock": [
+   "2.4 GHz",
+   256
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   256
+  ]
+ },
+ "BK00269": {
+  "Maximum PCIe lanes": [
+   "20",
+   257
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   257
+  ],
+  "E-core base clock": [
+   "2.4 GHz",
+   257
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   257
+  ]
+ },
+ "BK00270": {
+  "Maximum PCIe lanes": [
+   "20",
+   258
+  ],
+  "Maximum turbo power": [
+   "253 W",
+   258
+  ],
+  "E-core base clock": [
+   "2.4 GHz",
+   258
+  ],
+  "E-core max clock": [
+   "4.5 GHz",
+   258
+  ]
+ },
+ "BK00271": {
+  "Maximum PCIe lanes": [
+   "20",
+   259
+  ],
+  "Maximum turbo power": [
+   "106 W",
+   259
+  ],
+  "E-core base clock": [
+   "800 MHz",
+   259
+  ],
+  "E-core max clock": [
+   "4 GHz",
+   259
+  ]
+ },
+ "BK00272": {
+  "Maximum PCIe lanes": [
+   "44",
+   260
+  ]
+ },
+ "BK00273": {
+  "Maximum PCIe lanes": [
+   "44",
+   261
+  ]
+ },
+ "BK00274": {
+  "Maximum PCIe lanes": [
+   "44",
+   262
+  ]
+ },
+ "BK00275": {
+  "Maximum PCIe lanes": [
+   "44",
+   263
+  ]
+ },
+ "BK00276": {
+  "Maximum PCIe lanes": [
+   "44",
+   264
+  ]
+ },
+ "BK00277": {
+  "Maximum PCIe lanes": [
+   "44",
+   265
+  ]
+ },
+ "BK00278": {
+  "Maximum PCIe lanes": [
+   "16",
+   266
+  ]
+ },
+ "BK00279": {
+  "Maximum PCIe lanes": [
+   "16",
+   267
+  ]
+ },
+ "BK00280": {
+  "Maximum PCIe lanes": [
+   "16",
+   268
+  ]
+ },
+ "BK00281": {
+  "Maximum PCIe lanes": [
+   "16",
+   269
+  ]
+ },
+ "BK00282": {
+  "Maximum PCIe lanes": [
+   "16",
+   270
+  ]
+ },
+ "BK00283": {
+  "Maximum PCIe lanes": [
+   "44",
+   271
+  ]
+ },
+ "BK00284": {
+  "Maximum PCIe lanes": [
+   "44",
+   272
+  ]
+ },
+ "BK00285": {
+  "Maximum PCIe lanes": [
+   "44",
+   273
+  ]
+ },
+ "BK00286": {
+  "Maximum PCIe lanes": [
+   "44",
+   274
+  ]
+ },
+ "BK00287": {
+  "Maximum PCIe lanes": [
+   "44",
+   275
+  ]
+ },
+ "BK00433": {
+  "Maximum PCIe lanes": [
+   "4",
+   404
+  ]
+ },
+ "BK00434": {
+  "Maximum PCIe lanes": [
+   "4",
+   405
+  ]
+ },
+ "BK00435": {
+  "Maximum PCIe lanes": [
+   "6",
+   406
+  ]
+ },
+ "BK00436": {
+  "Maximum PCIe lanes": [
+   "6",
+   407
+  ]
+ },
+ "BK00437": {
+  "Maximum PCIe lanes": [
+   "6",
+   408
+  ]
+ },
+ "BK00438": {
+  "Maximum PCIe lanes": [
+   "6",
+   409
+  ]
+ },
+ "BK00439": {
+  "Maximum PCIe lanes": [
+   "6",
+   410
+  ]
+ },
+ "BK00440": {
+  "Maximum PCIe lanes": [
+   "8",
+   411
+  ]
+ },
+ "BK00442": {
+  "Maximum PCIe lanes": [
+   "8",
+   412
+  ]
+ },
+ "BK00443": {
+  "Maximum PCIe lanes": [
+   "8",
+   413
+  ]
+ },
+ "BK00444": {
+  "Maximum PCIe lanes": [
+   "20",
+   414
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   414
+  ],
+  "E-core base clock": [
+   "900 MHz",
+   414
+  ],
+  "E-core max clock": [
+   "3.3 GHz",
+   414
+  ],
+  "iGPU AV1 encode/decode": [
+   "Decode Only",
+   414
+  ]
+ },
+ "BK00445": {
+  "Maximum PCIe lanes": [
+   "6",
+   415
+  ],
+  "Maximum turbo power": [
+   "35 W",
+   415
+  ],
+  "Low-power E-core base clock": [
+   "1.4 GHz",
+   415
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   415
+  ]
+ },
+ "BK00446": {
+  "Maximum PCIe lanes": [
+   "20",
+   416
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   416
+  ],
+  "E-core base clock": [
+   "900 MHz",
+   416
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   416
+  ],
+  "iGPU AV1 encode/decode": [
+   "Decode Only",
+   416
+  ]
+ },
+ "BK00447": {
+  "Maximum PCIe lanes": [
+   "28",
+   417
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   417
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   417
+  ],
+  "E-core max clock": [
+   "3.6 GHz",
+   417
+  ],
+  "iGPU AV1 encode/decode": [
+   "Decode Only",
+   417
+  ]
+ },
+ "BK00448": {
+  "Maximum PCIe lanes": [
+   "6",
+   418
+  ],
+  "Maximum turbo power": [
+   "35 W",
+   418
+  ],
+  "Low-power E-core base clock": [
+   "1.4 GHz",
+   418
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   418
+  ]
+ },
+ "BK00449": {
+  "Maximum PCIe lanes": [
+   "6",
+   419
+  ],
+  "Maximum turbo power": [
+   "35 W",
+   419
+  ],
+  "Low-power E-core base clock": [
+   "1.4 GHz",
+   419
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   419
+  ]
+ },
+ "BK00450": {
+  "Maximum PCIe lanes": [
+   "20",
+   420
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   420
+  ],
+  "E-core base clock": [
+   "1.2 GHz",
+   420
+  ],
+  "E-core max clock": [
+   "4 GHz",
+   420
+  ],
+  "iGPU AV1 encode/decode": [
+   "Decode Only",
+   420
+  ]
+ },
+ "BK00451": {
+  "Maximum PCIe lanes": [
+   "28",
+   421
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   421
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   421
+  ],
+  "E-core max clock": [
+   "4 GHz",
+   421
+  ],
+  "iGPU AV1 encode/decode": [
+   "Decode Only",
+   421
+  ]
+ },
+ "BK00452": {
+  "Maximum PCIe lanes": [
+   "28",
+   422
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   422
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   422
+  ],
+  "E-core max clock": [
+   "4 GHz",
+   422
+  ],
+  "iGPU AV1 encode/decode": [
+   "Decode Only",
+   422
+  ]
+ },
+ "BK00453": {
+  "Maximum PCIe lanes": [
+   "6",
+   423
+  ],
+  "Maximum turbo power": [
+   "35 W",
+   423
+  ],
+  "Low-power E-core base clock": [
+   "1.4 GHz",
+   423
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   423
+  ]
+ },
+ "BK00454": {
+  "Maximum PCIe lanes": [
+   "28",
+   424
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   424
+  ],
+  "E-core base clock": [
+   "2 GHz",
+   424
+  ],
+  "E-core max clock": [
+   "4.1 GHz",
+   424
+  ],
+  "iGPU AV1 encode/decode": [
+   "Decode Only",
+   424
+  ]
+ },
+ "BK00455": {
+  "Maximum PCIe lanes": [
+   "20",
+   425
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   425
+  ],
+  "E-core base clock": [
+   "1 GHz",
+   425
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   425
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   425
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   425
+  ]
+ },
+ "BK00456": {
+  "Maximum PCIe lanes": [
+   "28",
+   426
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   426
+  ],
+  "E-core base clock": [
+   "700 MHz",
+   426
+  ],
+  "E-core max clock": [
+   "3.6 GHz",
+   426
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   426
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   426
+  ]
+ },
+ "BK00457": {
+  "Maximum PCIe lanes": [
+   "20",
+   427
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   427
+  ],
+  "E-core base clock": [
+   "800 MHz",
+   427
+  ],
+  "E-core max clock": [
+   "3.6 GHz",
+   427
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   427
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   427
+  ]
+ },
+ "BK00458": {
+  "Maximum PCIe lanes": [
+   "12",
+   428
+  ],
+  "Maximum turbo power": [
+   "30 W",
+   428
+  ],
+  "E-core base clock": [
+   "500 MHz",
+   428
+  ],
+  "E-core max clock": [
+   "3.6 GHz",
+   428
+  ],
+  "Low-power E-core base clock": [
+   "400 MHz",
+   428
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   428
+  ]
+ },
+ "BK00459": {
+  "Maximum PCIe lanes": [
+   "28",
+   429
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   429
+  ],
+  "E-core base clock": [
+   "1.2 GHz",
+   429
+  ],
+  "E-core max clock": [
+   "3.6 GHz",
+   429
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   429
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   429
+  ]
+ },
+ "BK00460": {
+  "Maximum PCIe lanes": [
+   "20",
+   430
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   430
+  ],
+  "E-core base clock": [
+   "1.1 GHz",
+   430
+  ],
+  "E-core max clock": [
+   "3.6 GHz",
+   430
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   430
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   430
+  ]
+ },
+ "BK00461": {
+  "Maximum PCIe lanes": [
+   "28",
+   431
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   431
+  ],
+  "E-core base clock": [
+   "1.3 GHz",
+   431
+  ],
+  "E-core max clock": [
+   "4.3 GHz",
+   431
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   431
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   431
+  ]
+ },
+ "BK00462": {
+  "Maximum PCIe lanes": [
+   "20",
+   432
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   432
+  ],
+  "E-core base clock": [
+   "1.3 GHz",
+   432
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   432
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   432
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   432
+  ]
+ },
+ "BK00463": {
+  "Maximum PCIe lanes": [
+   "8",
+   433
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   433
+  ],
+  "Low-power E-core base clock": [
+   "2.1 GHz",
+   433
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   433
+  ]
+ },
+ "BK00464": {
+  "Maximum PCIe lanes": [
+   "8",
+   434
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   434
+  ],
+  "Low-power E-core base clock": [
+   "2.1 GHz",
+   434
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   434
+  ]
+ },
+ "BK00465": {
+  "Maximum PCIe lanes": [
+   "28",
+   435
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   435
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   435
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   435
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   435
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   435
+  ]
+ },
+ "BK00466": {
+  "Maximum PCIe lanes": [
+   "20",
+   436
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   436
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   436
+  ],
+  "E-core max clock": [
+   "4.1 GHz",
+   436
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   436
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   436
+  ]
+ },
+ "BK00467": {
+  "Maximum PCIe lanes": [
+   "8",
+   437
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   437
+  ],
+  "Low-power E-core base clock": [
+   "2.1 GHz",
+   437
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   437
+  ]
+ },
+ "BK00468": {
+  "Maximum PCIe lanes": [
+   "8",
+   438
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   438
+  ],
+  "Low-power E-core base clock": [
+   "2.1 GHz",
+   438
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   438
+  ]
+ },
+ "BK00469": {
+  "Maximum PCIe lanes": [
+   "12",
+   439
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   439
+  ],
+  "E-core base clock": [
+   "1.9 GHz",
+   439
+  ],
+  "Low-power E-core base clock": [
+   "1.9 GHz",
+   439
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   439
+  ]
+ },
+ "BK00470": {
+  "Maximum PCIe lanes": [
+   "12",
+   440
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   440
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   440
+  ],
+  "Low-power E-core base clock": [
+   "1.6 GHz",
+   440
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   440
+  ]
+ },
+ "BK00471": {
+  "Maximum PCIe lanes": [
+   "12",
+   441
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   441
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   441
+  ],
+  "Low-power E-core base clock": [
+   "1.6 GHz",
+   441
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   441
+  ]
+ },
+ "BK00472": {
+  "Maximum PCIe lanes": [
+   "20",
+   442
+  ],
+  "Maximum turbo power": [
+   "65 W",
+   442
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   442
+  ],
+  "E-core max clock": [
+   "3.4 GHz",
+   442
+  ],
+  "Low-power E-core base clock": [
+   "1.5 GHz",
+   442
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   442
+  ]
+ },
+ "BK00473": {
+  "Maximum PCIe lanes": [
+   "12",
+   443
+  ],
+  "Maximum turbo power": [
+   "65 W",
+   443
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   443
+  ],
+  "E-core max clock": [
+   "3.4 GHz",
+   443
+  ],
+  "Low-power E-core base clock": [
+   "1.5 GHz",
+   443
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   443
+  ]
+ },
+ "BK00474": {
+  "Maximum PCIe lanes": [
+   "28",
+   444
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   444
+  ],
+  "E-core base clock": [
+   "900 MHz",
+   444
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   444
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   444
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   444
+  ]
+ },
+ "BK00475": {
+  "Maximum PCIe lanes": [
+   "20",
+   445
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   445
+  ],
+  "E-core base clock": [
+   "1.2 GHz",
+   445
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   445
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   445
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   445
+  ]
+ },
+ "BK00476": {
+  "Maximum PCIe lanes": [
+   "28",
+   446
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   446
+  ],
+  "E-core base clock": [
+   "900 MHz",
+   446
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   446
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   446
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   446
+  ]
+ },
+ "BK00477": {
+  "Maximum PCIe lanes": [
+   "20",
+   447
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   447
+  ],
+  "E-core base clock": [
+   "1.2 GHz",
+   447
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   447
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   447
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   447
+  ]
+ },
+ "BK00478": {
+  "Maximum PCIe lanes": [
+   "24",
+   448
+  ],
+  "Maximum turbo power": [
+   "160 W",
+   448
+  ],
+  "E-core base clock": [
+   "2.5 GHz",
+   448
+  ],
+  "E-core max clock": [
+   "4.5 GHz",
+   448
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   448
+  ]
+ },
+ "BK00479": {
+  "Maximum PCIe lanes": [
+   "28",
+   449
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   449
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   449
+  ],
+  "E-core max clock": [
+   "4.4 GHz",
+   449
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   449
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   449
+  ]
+ },
+ "BK00480": {
+  "Maximum PCIe lanes": [
+   "24",
+   450
+  ],
+  "Maximum turbo power": [
+   "160 W",
+   450
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   450
+  ],
+  "E-core max clock": [
+   "4.5 GHz",
+   450
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   450
+  ]
+ },
+ "BK00481": {
+  "Maximum PCIe lanes": [
+   "20",
+   451
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   451
+  ],
+  "E-core base clock": [
+   "1.7 GHz",
+   451
+  ],
+  "E-core max clock": [
+   "4.2 GHz",
+   451
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   451
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   451
+  ]
+ },
+ "BK00482": {
+  "Maximum PCIe lanes": [
+   "8",
+   452
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   452
+  ],
+  "Low-power E-core base clock": [
+   "2.2 GHz",
+   452
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   452
+  ]
+ },
+ "BK00483": {
+  "Maximum PCIe lanes": [
+   "8",
+   453
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   453
+  ],
+  "Low-power E-core base clock": [
+   "2.2 GHz",
+   453
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   453
+  ]
+ },
+ "BK00484": {
+  "Maximum PCIe lanes": [
+   "28",
+   454
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   454
+  ],
+  "E-core base clock": [
+   "1.7 GHz",
+   454
+  ],
+  "E-core max clock": [
+   "4.5 GHz",
+   454
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   454
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   454
+  ]
+ },
+ "BK00485": {
+  "Maximum PCIe lanes": [
+   "24",
+   455
+  ],
+  "Maximum turbo power": [
+   "160 W",
+   455
+  ],
+  "E-core base clock": [
+   "2.3 GHz",
+   455
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   455
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   455
+  ]
+ },
+ "BK00486": {
+  "Maximum PCIe lanes": [
+   "20",
+   456
+  ],
+  "Maximum turbo power": [
+   "57 W",
+   456
+  ],
+  "E-core base clock": [
+   "1.7 GHz",
+   456
+  ],
+  "E-core max clock": [
+   "4.2 GHz",
+   456
+  ],
+  "Low-power E-core base clock": [
+   "700 MHz",
+   456
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   456
+  ]
+ },
+ "BK00487": {
+  "Maximum PCIe lanes": [
+   "8",
+   457
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   457
+  ],
+  "Low-power E-core base clock": [
+   "2.2 GHz",
+   457
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   457
+  ]
+ },
+ "BK00488": {
+  "Maximum PCIe lanes": [
+   "8",
+   458
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   458
+  ],
+  "Low-power E-core base clock": [
+   "2.2 GHz",
+   458
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   458
+  ]
+ },
+ "BK00489": {
+  "Maximum PCIe lanes": [
+   "24",
+   459
+  ],
+  "Maximum turbo power": [
+   "160 W",
+   459
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   459
+  ],
+  "E-core max clock": [
+   "4.7 GHz",
+   459
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   459
+  ]
+ },
+ "BK00490": {
+  "Maximum PCIe lanes": [
+   "12",
+   460
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   460
+  ],
+  "E-core base clock": [
+   "1.7 GHz",
+   460
+  ],
+  "Low-power E-core base clock": [
+   "1.7 GHz",
+   460
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   460
+  ]
+ },
+ "BK00491": {
+  "Maximum PCIe lanes": [
+   "20",
+   461
+  ],
+  "Maximum turbo power": [
+   "80 W",
+   461
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   461
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   461
+  ],
+  "Low-power E-core base clock": [
+   "1.5 GHz",
+   461
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   461
+  ]
+ },
+ "BK00492": {
+  "Maximum PCIe lanes": [
+   "12",
+   462
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   462
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   462
+  ],
+  "Low-power E-core base clock": [
+   "1.8 GHz",
+   462
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   462
+  ]
+ },
+ "BK00493": {
+  "Maximum PCIe lanes": [
+   "20",
+   463
+  ],
+  "Maximum turbo power": [
+   "80 W",
+   463
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   463
+  ],
+  "E-core max clock": [
+   "3.6 GHz",
+   463
+  ],
+  "Low-power E-core base clock": [
+   "1.6 GHz",
+   463
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   463
+  ]
+ },
+ "BK00494": {
+  "Maximum PCIe lanes": [
+   "28",
+   464
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   464
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   464
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   464
+  ],
+  "Low-power E-core base clock": [
+   "1 GHz",
+   464
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   464
+  ]
+ },
+ "BK00495": {
+  "Maximum PCIe lanes": [
+   "24",
+   465
+  ],
+  "Maximum turbo power": [
+   "160 W",
+   465
+  ],
+  "E-core base clock": [
+   "2.1 GHz",
+   465
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   465
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   465
+  ]
+ },
+ "BK00496": {
+  "Maximum PCIe lanes": [
+   "28",
+   466
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   466
+  ],
+  "E-core base clock": [
+   "2.7 GHz",
+   466
+  ],
+  "E-core max clock": [
+   "4.5 GHz",
+   466
+  ],
+  "Low-power E-core base clock": [
+   "1 GHz",
+   466
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   466
+  ]
+ },
+ "BK00497": {
+  "Maximum PCIe lanes": [
+   "24",
+   467
+  ],
+  "Maximum turbo power": [
+   "160 W",
+   467
+  ],
+  "E-core base clock": [
+   "2.1 GHz",
+   467
+  ],
+  "E-core max clock": [
+   "4.6 GHz",
+   467
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   467
+  ]
+ },
+ "BK00498": {
+  "Maximum PCIe lanes": [
+   "8",
+   468
+  ],
+  "Maximum turbo power": [
+   "37 W",
+   468
+  ],
+  "Low-power E-core base clock": [
+   "3.3 GHz",
+   468
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   468
+  ]
+ },
+ "BK00499": {
+  "Maximum PCIe lanes": [
+   "24",
+   469
+  ],
+  "Maximum turbo power": [
+   "160 W",
+   469
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   469
+  ],
+  "E-core max clock": [
+   "4.7 GHz",
+   469
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   469
+  ]
+ },
+ "BK00500": {
+  "Maximum PCIe lanes": [
+   "20",
+   470
+  ],
+  "Maximum turbo power": [
+   "80 W",
+   470
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   470
+  ],
+  "E-core max clock": [
+   "3.7 GHz",
+   470
+  ],
+  "Low-power E-core base clock": [
+   "1.6 GHz",
+   470
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   470
+  ]
+ },
+ "BK00501": {
+  "Maximum PCIe lanes": [
+   "12",
+   471
+  ],
+  "Maximum turbo power": [
+   "80 W",
+   471
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   471
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   471
+  ],
+  "Low-power E-core base clock": [
+   "1.5 GHz",
+   471
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   471
+  ]
+ },
+ "BK00502": {
+  "Maximum PCIe lanes": [
+   "12",
+   472
+  ],
+  "Maximum turbo power": [
+   "80 W",
+   472
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   472
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   472
+  ],
+  "Low-power E-core base clock": [
+   "1.6 GHz",
+   472
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   472
+  ]
+ },
+ "BK00503": {
+  "Maximum PCIe lanes": [
+   "12",
+   473
+  ],
+  "Maximum turbo power": [
+   "80 W",
+   473
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   473
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   473
+  ],
+  "Low-power E-core base clock": [
+   "1.6 GHz",
+   473
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   473
+  ]
+ },
+ "BK00504": {
+  "Maximum PCIe lanes": [
+   "12",
+   474
+  ],
+  "Maximum turbo power": [
+   "80 W",
+   474
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   474
+  ],
+  "E-core max clock": [
+   "3.8 GHz",
+   474
+  ],
+  "Low-power E-core base clock": [
+   "1.6 GHz",
+   474
+  ],
+  "iGPU AV1 encode/decode": [
+   "Yes",
+   474
+  ]
+ },
+ "BK00507": {
+  "Maximum PCIe lanes": [
+   "10",
+   477
+  ]
+ },
+ "BK00508": {
+  "Maximum PCIe lanes": [
+   "16",
+   478
+  ]
+ },
+ "BK00511": {
+  "Maximum PCIe lanes": [
+   "20",
+   481
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   481
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   481
+  ]
+ },
+ "BK00512": {
+  "Maximum PCIe lanes": [
+   "20",
+   482
+  ],
+  "Maximum turbo power": [
+   "64 W",
+   482
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   482
+  ]
+ },
+ "BK00513": {
+  "Maximum PCIe lanes": [
+   "20",
+   483
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   483
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   483
+  ]
+ },
+ "BK00514": {
+  "Maximum PCIe lanes": [
+   "20",
+   484
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   484
+  ],
+  "E-core max clock": [
+   "3.3 GHz",
+   484
+  ]
+ },
+ "BK00515": {
+  "Maximum PCIe lanes": [
+   "16",
+   485
+  ]
+ },
+ "BK00516": {
+  "Maximum PCIe lanes": [
+   "16",
+   486
+  ]
+ },
+ "BK00517": {
+  "Maximum PCIe lanes": [
+   "16",
+   487
+  ]
+ },
+ "BK00518": {
+  "Maximum PCIe lanes": [
+   "16",
+   488
+  ]
+ },
+ "BK00519": {
+  "Maximum PCIe lanes": [
+   "10",
+   489
+  ]
+ },
+ "BK00520": {
+  "Maximum PCIe lanes": [
+   "12",
+   490
+  ]
+ },
+ "BK00521": {
+  "Maximum PCIe lanes": [
+   "12",
+   491
+  ]
+ },
+ "BK00522": {
+  "Maximum PCIe lanes": [
+   "16",
+   492
+  ]
+ },
+ "BK00523": {
+  "Maximum PCIe lanes": [
+   "12",
+   493
+  ]
+ },
+ "BK00524": {
+  "Maximum PCIe lanes": [
+   "12",
+   494
+  ]
+ },
+ "BK00525": {
+  "Maximum PCIe lanes": [
+   "12",
+   495
+  ]
+ },
+ "BK00526": {
+  "Maximum PCIe lanes": [
+   "12",
+   496
+  ]
+ },
+ "BK00527": {
+  "Maximum PCIe lanes": [
+   "12",
+   497
+  ]
+ },
+ "BK00528": {
+  "Maximum PCIe lanes": [
+   "12",
+   498
+  ]
+ },
+ "BK00529": {
+  "Maximum PCIe lanes": [
+   "12",
+   499
+  ]
+ },
+ "BK00530": {
+  "Maximum PCIe lanes": [
+   "12",
+   500
+  ]
+ },
+ "BK00531": {
+  "Maximum PCIe lanes": [
+   "16",
+   501
+  ]
+ },
+ "BK00532": {
+  "Maximum PCIe lanes": [
+   "12",
+   502
+  ]
+ },
+ "BK00533": {
+  "Maximum PCIe lanes": [
+   "16",
+   503
+  ]
+ },
+ "BK00534": {
+  "Maximum PCIe lanes": [
+   "16",
+   504
+  ]
+ },
+ "BK00535": {
+  "Maximum PCIe lanes": [
+   "16",
+   505
+  ]
+ },
+ "BK00536": {
+  "Maximum PCIe lanes": [
+   "16",
+   506
+  ]
+ },
+ "BK00538": {
+  "Maximum PCIe lanes": [
+   "16",
+   508
+  ]
+ },
+ "BK00543": {
+  "Maximum PCIe lanes": [
+   "16",
+   513
+  ]
+ },
+ "BK00544": {
+  "Maximum PCIe lanes": [
+   "16",
+   514
+  ]
+ },
+ "BK00545": {
+  "Maximum PCIe lanes": [
+   "20",
+   515
+  ]
+ },
+ "BK00549": {
+  "Maximum PCIe lanes": [
+   "20",
+   516
+  ]
+ },
+ "BK00552": {
+  "Maximum PCIe lanes": [
+   "20",
+   517
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   517
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   517
+  ]
+ },
+ "BK00553": {
+  "Maximum PCIe lanes": [
+   "20",
+   518
+  ],
+  "Maximum turbo power": [
+   "64 W",
+   518
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   518
+  ]
+ },
+ "BK00554": {
+  "Maximum PCIe lanes": [
+   "28",
+   519
+  ],
+  "Maximum turbo power": [
+   "95 W",
+   519
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   519
+  ]
+ },
+ "BK00555": {
+  "Maximum PCIe lanes": [
+   "20",
+   520
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   520
+  ],
+  "E-core max clock": [
+   "3.10 GHz",
+   520
+  ]
+ },
+ "BK00556": {
+  "Maximum PCIe lanes": [
+   "20",
+   521
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   521
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   521
+  ]
+ },
+ "BK00557": {
+  "Maximum PCIe lanes": [
+   "28",
+   522
+  ],
+  "Maximum turbo power": [
+   "95 W",
+   522
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   522
+  ]
+ },
+ "BK00558": {
+  "Maximum PCIe lanes": [
+   "28",
+   523
+  ],
+  "Maximum turbo power": [
+   "95 W",
+   523
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   523
+  ]
+ },
+ "BK00559": {
+  "Maximum PCIe lanes": [
+   "20",
+   524
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   524
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   524
+  ]
+ },
+ "BK00560": {
+  "Maximum PCIe lanes": [
+   "20",
+   525
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   525
+  ],
+  "E-core max clock": [
+   "3.40 GHz",
+   525
+  ]
+ },
+ "BK00561": {
+  "Maximum PCIe lanes": [
+   "20",
+   526
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   526
+  ],
+  "E-core max clock": [
+   "3.4 GHz",
+   526
+  ]
+ },
+ "BK00562": {
+  "Maximum PCIe lanes": [
+   "20",
+   527
+  ],
+  "Maximum turbo power": [
+   "64 W",
+   527
+  ],
+  "E-core max clock": [
+   "3.40 GHz",
+   527
+  ]
+ },
+ "BK00563": {
+  "Maximum PCIe lanes": [
+   "28",
+   528
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   528
+  ],
+  "E-core max clock": [
+   "3.40 GHz",
+   528
+  ]
+ },
+ "BK00564": {
+  "Maximum PCIe lanes": [
+   "20",
+   529
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   529
+  ],
+  "E-core max clock": [
+   "3.40 GHz",
+   529
+  ]
+ },
+ "BK00565": {
+  "Maximum PCIe lanes": [
+   "20",
+   530
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   530
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   530
+  ]
+ },
+ "BK00566": {
+  "Maximum PCIe lanes": [
+   "28",
+   531
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   531
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   531
+  ]
+ },
+ "BK00567": {
+  "Maximum PCIe lanes": [
+   "20",
+   532
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   532
+  ],
+  "E-core max clock": [
+   "3.50 GHz",
+   532
+  ]
+ },
+ "BK00568": {
+  "Maximum PCIe lanes": [
+   "20",
+   533
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   533
+  ],
+  "E-core base clock": [
+   "1.8 GHz",
+   533
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   533
+  ]
+ },
+ "BK00570": {
+  "Maximum PCIe lanes": [
+   "16",
+   534
+  ]
+ },
+ "BK00572": {
+  "Maximum PCIe lanes": [
+   "16",
+   535
+  ]
+ },
+ "BK00573": {
+  "Maximum PCIe lanes": [
+   "16",
+   536
+  ]
+ },
+ "BK00574": {
+  "Maximum PCIe lanes": [
+   "16",
+   537
+  ]
+ },
+ "BK00575": {
+  "Maximum PCIe lanes": [
+   "16",
+   538
+  ]
+ },
+ "BK00576": {
+  "Maximum PCIe lanes": [
+   "16",
+   539
+  ]
+ },
+ "BK00577": {
+  "Maximum PCIe lanes": [
+   "16",
+   540
+  ]
+ },
+ "BK00578": {
+  "Maximum PCIe lanes": [
+   "16",
+   541
+  ]
+ },
+ "BK00579": {
+  "Maximum PCIe lanes": [
+   "16",
+   542
+  ]
+ },
+ "BK00580": {
+  "Maximum PCIe lanes": [
+   "16",
+   543
+  ]
+ },
+ "BK00581": {
+  "Maximum PCIe lanes": [
+   "16",
+   544
+  ]
+ },
+ "BK00582": {
+  "Maximum PCIe lanes": [
+   "16",
+   545
+  ]
+ },
+ "BK00583": {
+  "Maximum PCIe lanes": [
+   "12",
+   546
+  ]
+ },
+ "BK00584": {
+  "Maximum PCIe lanes": [
+   "16",
+   547
+  ]
+ },
+ "BK00585": {
+  "Maximum PCIe lanes": [
+   "16",
+   548
+  ]
+ },
+ "BK00586": {
+  "Maximum PCIe lanes": [
+   "12",
+   549
+  ]
+ },
+ "BK00587": {
+  "Maximum PCIe lanes": [
+   "12",
+   550
+  ]
+ },
+ "BK00588": {
+  "Maximum PCIe lanes": [
+   "12",
+   551
+  ]
+ },
+ "BK00589": {
+  "Maximum PCIe lanes": [
+   "12",
+   552
+  ]
+ },
+ "BK00590": {
+  "Maximum PCIe lanes": [
+   "12",
+   553
+  ]
+ },
+ "BK00591": {
+  "Maximum PCIe lanes": [
+   "16",
+   554
+  ]
+ },
+ "BK00592": {
+  "Maximum PCIe lanes": [
+   "12",
+   555
+  ]
+ },
+ "BK00593": {
+  "Maximum PCIe lanes": [
+   "12",
+   556
+  ]
+ },
+ "BK00594": {
+  "Maximum PCIe lanes": [
+   "16",
+   557
+  ]
+ },
+ "BK00595": {
+  "Maximum PCIe lanes": [
+   "12",
+   558
+  ]
+ },
+ "BK00596": {
+  "Maximum PCIe lanes": [
+   "16",
+   559
+  ]
+ },
+ "BK00597": {
+  "Maximum PCIe lanes": [
+   "12",
+   560
+  ]
+ },
+ "BK00598": {
+  "Maximum PCIe lanes": [
+   "12",
+   561
+  ]
+ },
+ "BK00599": {
+  "Maximum PCIe lanes": [
+   "12",
+   562
+  ]
+ },
+ "BK00600": {
+  "Maximum PCIe lanes": [
+   "12",
+   563
+  ]
+ },
+ "BK00601": {
+  "Maximum PCIe lanes": [
+   "12",
+   564
+  ]
+ },
+ "BK00602": {
+  "Maximum PCIe lanes": [
+   "12",
+   565
+  ]
+ },
+ "BK00603": {
+  "Maximum PCIe lanes": [
+   "12",
+   566
+  ]
+ },
+ "BK00604": {
+  "Maximum PCIe lanes": [
+   "12",
+   567
+  ]
+ },
+ "BK00605": {
+  "Maximum PCIe lanes": [
+   "16",
+   568
+  ]
+ },
+ "BK00606": {
+  "Maximum PCIe lanes": [
+   "12",
+   569
+  ]
+ },
+ "BK00607": {
+  "Maximum PCIe lanes": [
+   "12",
+   570
+  ]
+ },
+ "BK00609": {
+  "Maximum PCIe lanes": [
+   "16",
+   571
+  ]
+ },
+ "BK00610": {
+  "Maximum PCIe lanes": [
+   "12",
+   572
+  ]
+ },
+ "BK00611": {
+  "Maximum PCIe lanes": [
+   "12",
+   573
+  ]
+ },
+ "BK00612": {
+  "Maximum PCIe lanes": [
+   "12",
+   574
+  ]
+ },
+ "BK00613": {
+  "Maximum PCIe lanes": [
+   "16",
+   575
+  ]
+ },
+ "BK00614": {
+  "Maximum PCIe lanes": [
+   "12",
+   576
+  ]
+ },
+ "BK00615": {
+  "Maximum PCIe lanes": [
+   "12",
+   577
+  ]
+ },
+ "BK00616": {
+  "Maximum PCIe lanes": [
+   "16",
+   578
+  ]
+ },
+ "BK00617": {
+  "Maximum PCIe lanes": [
+   "10",
+   579
+  ]
+ },
+ "BK00618": {
+  "Maximum PCIe lanes": [
+   "12",
+   580
+  ]
+ },
+ "BK00619": {
+  "Maximum PCIe lanes": [
+   "16",
+   581
+  ]
+ },
+ "BK00620": {
+  "Maximum PCIe lanes": [
+   "16",
+   582
+  ]
+ },
+ "BK00621": {
+  "Maximum PCIe lanes": [
+   "16",
+   583
+  ]
+ },
+ "BK00622": {
+  "Maximum PCIe lanes": [
+   "16",
+   584
+  ]
+ },
+ "BK00623": {
+  "Maximum PCIe lanes": [
+   "16",
+   585
+  ]
+ },
+ "BK00624": {
+  "Maximum PCIe lanes": [
+   "12",
+   586
+  ]
+ },
+ "BK00625": {
+  "Maximum PCIe lanes": [
+   "16",
+   587
+  ]
+ },
+ "BK00626": {
+  "Maximum PCIe lanes": [
+   "16",
+   588
+  ]
+ },
+ "BK00627": {
+  "Maximum PCIe lanes": [
+   "16",
+   589
+  ]
+ },
+ "BK00628": {
+  "Maximum PCIe lanes": [
+   "16",
+   590
+  ]
+ },
+ "BK00629": {
+  "Maximum PCIe lanes": [
+   "16",
+   591
+  ]
+ },
+ "BK00631": {
+  "Maximum PCIe lanes": [
+   "16",
+   593
+  ]
+ },
+ "BK00634": {
+  "Maximum PCIe lanes": [
+   "16",
+   596
+  ]
+ },
+ "BK00635": {
+  "Maximum PCIe lanes": [
+   "16",
+   597
+  ]
+ },
+ "BK00636": {
+  "Maximum PCIe lanes": [
+   "16",
+   598
+  ]
+ },
+ "BK00637": {
+  "Maximum PCIe lanes": [
+   "16",
+   599
+  ]
+ },
+ "BK00638": {
+  "Maximum PCIe lanes": [
+   "16",
+   600
+  ]
+ },
+ "BK00639": {
+  "Maximum PCIe lanes": [
+   "16",
+   601
+  ]
+ },
+ "BK00643": {
+  "Maximum PCIe lanes": [
+   "20",
+   603
+  ]
+ },
+ "BK00645": {
+  "Maximum PCIe lanes": [
+   "20",
+   604
+  ]
+ },
+ "BK00647": {
+  "Maximum PCIe lanes": [
+   "20",
+   605
+  ]
+ },
+ "BK00650": {
+  "Maximum PCIe lanes": [
+   "14",
+   607
+  ],
+  "Maximum turbo power": [
+   "29 W",
+   607
+  ],
+  "E-core max clock": [
+   "3.50 GHz",
+   607
+  ]
+ },
+ "BK00651": {
+  "Maximum PCIe lanes": [
+   "20",
+   608
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   608
+  ],
+  "E-core max clock": [
+   "3.50 GHz",
+   608
+  ]
+ },
+ "BK00652": {
+  "Maximum PCIe lanes": [
+   "20",
+   609
+  ],
+  "Maximum turbo power": [
+   "64 W",
+   609
+  ],
+  "E-core max clock": [
+   "3.40 GHz",
+   609
+  ]
+ },
+ "BK00653": {
+  "Maximum PCIe lanes": [
+   "28",
+   610
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   610
+  ],
+  "E-core max clock": [
+   "3.50 GHz",
+   610
+  ]
+ },
+ "BK00654": {
+  "Maximum PCIe lanes": [
+   "20",
+   611
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   611
+  ],
+  "E-core max clock": [
+   "3.30 GHz",
+   611
+  ]
+ },
+ "BK00655": {
+  "Maximum PCIe lanes": [
+   "20",
+   612
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   612
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   612
+  ]
+ },
+ "BK00656": {
+  "Maximum PCIe lanes": [
+   "28",
+   613
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   613
+  ],
+  "E-core max clock": [
+   "3.50 GHz",
+   613
+  ]
+ },
+ "BK00657": {
+  "Maximum PCIe lanes": [
+   "20",
+   614
+  ],
+  "Maximum turbo power": [
+   "64 W",
+   614
+  ],
+  "E-core max clock": [
+   "3.50 GHz",
+   614
+  ]
+ },
+ "BK00658": {
+  "Maximum PCIe lanes": [
+   "28",
+   615
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   615
+  ],
+  "E-core max clock": [
+   "3.70 GHz",
+   615
+  ]
+ },
+ "BK00659": {
+  "Maximum PCIe lanes": [
+   "20",
+   616
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   616
+  ],
+  "E-core max clock": [
+   "3.40 GHz",
+   616
+  ]
+ },
+ "BK00660": {
+  "Maximum PCIe lanes": [
+   "20",
+   617
+  ],
+  "Maximum turbo power": [
+   "64 W",
+   617
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   617
+  ]
+ },
+ "BK00661": {
+  "Maximum PCIe lanes": [
+   "20",
+   618
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   618
+  ],
+  "E-core max clock": [
+   "3.40 GHz",
+   618
+  ]
+ },
+ "BK00662": {
+  "Maximum PCIe lanes": [
+   "20",
+   619
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   619
+  ],
+  "E-core max clock": [
+   "3.7 GHz",
+   619
+  ]
+ },
+ "BK00663": {
+  "Maximum PCIe lanes": [
+   "20",
+   620
+  ],
+  "Maximum turbo power": [
+   "64 W",
+   620
+  ],
+  "E-core max clock": [
+   "3.70 GHz",
+   620
+  ]
+ },
+ "BK00664": {
+  "Maximum PCIe lanes": [
+   "28",
+   621
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   621
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   621
+  ]
+ },
+ "BK00665": {
+  "Maximum PCIe lanes": [
+   "20",
+   622
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   622
+  ],
+  "E-core base clock": [
+   "1.9 GHz",
+   622
+  ],
+  "E-core max clock": [
+   "3.5 GHz",
+   622
+  ]
+ },
+ "BK00666": {
+  "Maximum PCIe lanes": [
+   "20",
+   623
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   623
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   623
+  ]
+ },
+ "BK00667": {
+  "Maximum PCIe lanes": [
+   "20",
+   624
+  ],
+  "Maximum turbo power": [
+   "55 W",
+   624
+  ],
+  "E-core max clock": [
+   "3.9 GHz",
+   624
+  ]
+ },
+ "BK00668": {
+  "Maximum PCIe lanes": [
+   "28",
+   625
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   625
+  ],
+  "E-core max clock": [
+   "3.7 GHz",
+   625
+  ]
+ },
+ "BK00669": {
+  "Maximum PCIe lanes": [
+   "20",
+   626
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   626
+  ],
+  "E-core max clock": [
+   "3.70 GHz",
+   626
+  ]
+ },
+ "BK00670": {
+  "Maximum PCIe lanes": [
+   "20",
+   627
+  ],
+  "Maximum turbo power": [
+   "64 W",
+   627
+  ],
+  "E-core max clock": [
+   "3.90 GHz",
+   627
+  ]
+ },
+ "BK00671": {
+  "Maximum PCIe lanes": [
+   "28",
+   628
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   628
+  ],
+  "E-core max clock": [
+   "4 GHz",
+   628
+  ]
+ },
+ "BK00672": {
+  "Maximum PCIe lanes": [
+   "20",
+   629
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   629
+  ],
+  "E-core max clock": [
+   "3.80 GHz",
+   629
+  ]
+ },
+ "BK00673": {
+  "Maximum PCIe lanes": [
+   "20",
+   630
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   630
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   630
+  ],
+  "E-core max clock": [
+   "3.7 GHz",
+   630
+  ]
+ },
+ "BK00674": {
+  "Maximum PCIe lanes": [
+   "20",
+   631
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   631
+  ],
+  "E-core base clock": [
+   "1.5 GHz",
+   631
+  ],
+  "E-core max clock": [
+   "3.9 GHz",
+   631
+  ]
+ },
+ "BK00675": {
+  "Maximum PCIe lanes": [
+   "16",
+   632
+  ]
+ },
+ "BK00676": {
+  "Maximum PCIe lanes": [
+   "16",
+   633
+  ]
+ },
+ "BK00677": {
+  "Maximum PCIe lanes": [
+   "16",
+   634
+  ]
+ },
+ "BK00678": {
+  "Maximum PCIe lanes": [
+   "16",
+   635
+  ]
+ },
+ "BK00679": {
+  "Maximum PCIe lanes": [
+   "16",
+   636
+  ]
+ },
+ "BK00680": {
+  "Maximum PCIe lanes": [
+   "16",
+   637
+  ]
+ },
+ "BK00681": {
+  "Maximum PCIe lanes": [
+   "16",
+   638
+  ]
+ },
+ "BK00682": {
+  "Maximum PCIe lanes": [
+   "16",
+   639
+  ]
+ },
+ "BK00683": {
+  "Maximum PCIe lanes": [
+   "16",
+   640
+  ]
+ },
+ "BK00684": {
+  "Maximum PCIe lanes": [
+   "16",
+   641
+  ]
+ },
+ "BK00685": {
+  "Maximum PCIe lanes": [
+   "16",
+   642
+  ]
+ },
+ "BK00686": {
+  "Maximum PCIe lanes": [
+   "16",
+   643
+  ]
+ },
+ "BK00687": {
+  "Maximum PCIe lanes": [
+   "16",
+   644
+  ]
+ },
+ "BK00688": {
+  "Maximum PCIe lanes": [
+   "16",
+   645
+  ]
+ },
+ "BK00689": {
+  "Maximum PCIe lanes": [
+   "16",
+   646
+  ]
+ },
+ "BK00690": {
+  "Maximum PCIe lanes": [
+   "16",
+   647
+  ]
+ },
+ "BK00691": {
+  "Maximum PCIe lanes": [
+   "16",
+   648
+  ]
+ },
+ "BK00692": {
+  "Maximum PCIe lanes": [
+   "16",
+   649
+  ]
+ },
+ "BK00693": {
+  "Maximum PCIe lanes": [
+   "16",
+   650
+  ]
+ },
+ "BK00694": {
+  "Maximum PCIe lanes": [
+   "16",
+   651
+  ]
+ },
+ "BK00695": {
+  "Maximum PCIe lanes": [
+   "12",
+   652
+  ]
+ },
+ "BK00696": {
+  "Maximum PCIe lanes": [
+   "12",
+   653
+  ]
+ },
+ "BK00697": {
+  "Maximum PCIe lanes": [
+   "12",
+   654
+  ]
+ },
+ "BK00698": {
+  "Maximum PCIe lanes": [
+   "16",
+   655
+  ]
+ },
+ "BK00699": {
+  "Maximum PCIe lanes": [
+   "12",
+   656
+  ]
+ },
+ "BK00700": {
+  "Maximum PCIe lanes": [
+   "12",
+   657
+  ]
+ },
+ "BK00701": {
+  "Maximum PCIe lanes": [
+   "16",
+   658
+  ]
+ },
+ "BK00702": {
+  "Maximum PCIe lanes": [
+   "16",
+   659
+  ]
+ },
+ "BK00703": {
+  "Maximum PCIe lanes": [
+   "16",
+   660
+  ]
+ },
+ "BK00704": {
+  "Maximum PCIe lanes": [
+   "16",
+   661
+  ]
+ },
+ "BK00705": {
+  "Maximum PCIe lanes": [
+   "16",
+   662
+  ]
+ },
+ "BK00706": {
+  "Maximum PCIe lanes": [
+   "16",
+   663
+  ]
+ },
+ "BK00707": {
+  "Maximum PCIe lanes": [
+   "16",
+   664
+  ]
+ },
+ "BK00708": {
+  "Maximum PCIe lanes": [
+   "16",
+   665
+  ]
+ },
+ "BK00709": {
+  "Maximum PCIe lanes": [
+   "16",
+   666
+  ]
+ },
+ "BK00710": {
+  "Maximum PCIe lanes": [
+   "16",
+   667
+  ]
+ },
+ "BK00711": {
+  "Maximum PCIe lanes": [
+   "16",
+   668
+  ]
+ },
+ "BK00712": {
+  "Maximum PCIe lanes": [
+   "16",
+   669
+  ]
+ },
+ "BK00713": {
+  "Maximum PCIe lanes": [
+   "16",
+   670
+  ]
+ },
+ "BK00714": {
+  "Maximum PCIe lanes": [
+   "16",
+   671
+  ]
+ },
+ "BK00715": {
+  "Maximum PCIe lanes": [
+   "16",
+   672
+  ]
+ },
+ "BK00716": {
+  "Maximum PCIe lanes": [
+   "16",
+   673
+  ]
+ },
+ "BK00717": {
+  "Maximum PCIe lanes": [
+   "16",
+   674
+  ]
+ },
+ "BK00718": {
+  "Maximum PCIe lanes": [
+   "16",
+   675
+  ]
+ },
+ "BK00719": {
+  "Maximum PCIe lanes": [
+   "16",
+   676
+  ]
+ },
+ "BK00720": {
+  "Maximum PCIe lanes": [
+   "12",
+   677
+  ]
+ },
+ "BK00721": {
+  "Maximum PCIe lanes": [
+   "12",
+   678
+  ]
+ },
+ "BK00722": {
+  "Maximum PCIe lanes": [
+   "12",
+   679
+  ]
+ },
+ "BK00723": {
+  "Maximum PCIe lanes": [
+   "16",
+   680
+  ]
+ },
+ "BK00724": {
+  "Maximum PCIe lanes": [
+   "12",
+   681
+  ]
+ },
+ "BK00725": {
+  "Maximum PCIe lanes": [
+   "12",
+   682
+  ]
+ },
+ "BK00726": {
+  "Maximum PCIe lanes": [
+   "12",
+   683
+  ]
+ },
+ "BK00727": {
+  "Maximum PCIe lanes": [
+   "12",
+   684
+  ]
+ },
+ "BK00728": {
+  "Maximum PCIe lanes": [
+   "16",
+   685
+  ]
+ },
+ "BK00729": {
+  "Maximum PCIe lanes": [
+   "16",
+   686
+  ]
+ },
+ "BK00730": {
+  "Maximum PCIe lanes": [
+   "16",
+   687
+  ]
+ },
+ "BK00731": {
+  "Maximum PCIe lanes": [
+   "16",
+   688
+  ]
+ },
+ "BK00732": {
+  "Maximum PCIe lanes": [
+   "16",
+   689
+  ]
+ },
+ "BK00733": {
+  "Maximum PCIe lanes": [
+   "12",
+   690
+  ]
+ },
+ "BK00734": {
+  "Maximum PCIe lanes": [
+   "12",
+   691
+  ]
+ },
+ "BK00735": {
+  "Maximum PCIe lanes": [
+   "12",
+   692
+  ]
+ },
+ "BK00736": {
+  "Maximum PCIe lanes": [
+   "12",
+   693
+  ]
+ },
+ "BK00737": {
+  "Maximum PCIe lanes": [
+   "16",
+   694
+  ]
+ },
+ "BK00738": {
+  "Maximum PCIe lanes": [
+   "16",
+   695
+  ]
+ },
+ "BK00739": {
+  "Maximum PCIe lanes": [
+   "16",
+   696
+  ]
+ },
+ "BK00740": {
+  "Maximum PCIe lanes": [
+   "16",
+   697
+  ]
+ },
+ "BK00741": {
+  "Maximum PCIe lanes": [
+   "12",
+   698
+  ]
+ },
+ "BK00742": {
+  "Maximum PCIe lanes": [
+   "16",
+   699
+  ]
+ },
+ "BK00743": {
+  "Maximum PCIe lanes": [
+   "16",
+   700
+  ]
+ },
+ "BK00744": {
+  "Maximum PCIe lanes": [
+   "16",
+   701
+  ]
+ },
+ "BK00745": {
+  "Maximum PCIe lanes": [
+   "16",
+   702
+  ]
+ },
+ "BK00746": {
+  "Maximum PCIe lanes": [
+   "12",
+   703
+  ]
+ },
+ "BK00747": {
+  "Maximum PCIe lanes": [
+   "16",
+   704
+  ]
+ },
+ "BK00748": {
+  "Maximum PCIe lanes": [
+   "8",
+   705
+  ]
+ },
+ "BK00749": {
+  "Maximum PCIe lanes": [
+   "16",
+   706
+  ]
+ },
+ "BK00750": {
+  "Maximum PCIe lanes": [
+   "8",
+   707
+  ]
+ },
+ "BK00751": {
+  "Maximum PCIe lanes": [
+   "16",
+   708
+  ]
+ },
+ "BK00752": {
+  "Maximum PCIe lanes": [
+   "16",
+   709
+  ]
+ },
+ "BK00753": {
+  "Maximum PCIe lanes": [
+   "16",
+   710
+  ]
+ },
+ "BK00754": {
+  "Maximum PCIe lanes": [
+   "16",
+   711
+  ]
+ },
+ "BK00755": {
+  "Maximum PCIe lanes": [
+   "16",
+   712
+  ]
+ },
+ "BK00756": {
+  "Maximum PCIe lanes": [
+   "16",
+   713
+  ]
+ },
+ "BK00757": {
+  "Maximum PCIe lanes": [
+   "20",
+   714
+  ]
+ },
+ "BK00758": {
+  "Maximum PCIe lanes": [
+   "20",
+   715
+  ]
+ },
+ "BK00759": {
+  "Maximum PCIe lanes": [
+   "20",
+   716
+  ]
+ },
+ "BK00760": {
+  "Maximum PCIe lanes": [
+   "28",
+   717
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   717
+  ],
+  "E-core max clock": [
+   "3.80 GHz",
+   717
+  ]
+ },
+ "BK00761": {
+  "Maximum PCIe lanes": [
+   "28",
+   718
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   718
+  ],
+  "E-core max clock": [
+   "3.80 GHz",
+   718
+  ]
+ },
+ "BK00762": {
+  "Maximum PCIe lanes": [
+   "20",
+   719
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   719
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   719
+  ]
+ },
+ "BK00763": {
+  "Maximum PCIe lanes": [
+   "20",
+   720
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   720
+  ],
+  "E-core max clock": [
+   "3.60 GHz",
+   720
+  ]
+ },
+ "BK00764": {
+  "Maximum PCIe lanes": [
+   "28",
+   721
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   721
+  ],
+  "E-core max clock": [
+   "4.10 GHz",
+   721
+  ]
+ },
+ "BK00765": {
+  "Maximum PCIe lanes": [
+   "28",
+   722
+  ],
+  "Maximum turbo power": [
+   "115 W",
+   722
+  ],
+  "E-core max clock": [
+   "4.10 GHz",
+   722
+  ]
+ },
+ "BK00766": {
+  "Maximum PCIe lanes": [
+   "20",
+   723
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   723
+  ],
+  "E-core max clock": [
+   "3.90 GHz",
+   723
+  ]
+ },
+ "BK00767": {
+  "Maximum turbo power": [
+   "115 W",
+   724
+  ],
+  "E-core max clock": [
+   "4.10 GHz",
+   724
+  ]
+ },
+ "BK00768": {
+  "Maximum PCIe lanes": [
+   "20",
+   725
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   725
+  ],
+  "E-core max clock": [
+   "4.00 GHz",
+   725
+  ]
+ },
+ "BK00769": {
+  "Maximum PCIe lanes": [
+   "20",
+   726
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   726
+  ],
+  "E-core max clock": [
+   "4.00 GHz",
+   726
+  ]
+ },
+ "BK00770": {
+  "Maximum PCIe lanes": [
+   "20",
+   727
+  ],
+  "Maximum turbo power": [
+   "157 W",
+   727
+  ],
+  "E-core base clock": [
+   "1.6 GHz",
+   727
+  ],
+  "E-core max clock": [
+   "4.1 GHz",
+   727
+  ]
+ },
+ "BK00771": {
+  "Maximum PCIe lanes": [
+   "16",
+   728
+  ]
+ },
+ "BK00772": {
+  "Maximum PCIe lanes": [
+   "16",
+   729
+  ]
+ },
+ "BK00773": {
+  "Maximum PCIe lanes": [
+   "16",
+   730
+  ]
+ },
+ "BK00774": {
+  "Maximum PCIe lanes": [
+   "9",
+   731
+  ]
+ },
+ "BK00775": {
+  "Maximum PCIe lanes": [
+   "9",
+   732
+  ]
+ },
+ "BK00776": {
+  "Maximum PCIe lanes": [
+   "9",
+   733
+  ]
+ },
+ "BK00779": {
+  "Maximum PCIe lanes": [
+   "9",
+   734
+  ]
+ },
+ "BK00781": {
+  "Maximum PCIe lanes": [
+   "4",
+   735
+  ]
+ },
+ "BK00782": {
+  "Maximum PCIe lanes": [
+   "4",
+   736
+  ]
+ }
+}

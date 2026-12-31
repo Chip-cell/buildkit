@@ -1,0 +1,17 @@
+{
+ "BK00578":["cpu|Core i5-3320M","banhbaoxamlan/X230-Hackintosh","ThinkPad X230 · macOS 11.4 · OpenCore 0.7.1",[
+ ["Reported run","Cinebench R23 multi",1576]]],
+ "BK00811":["cpu|Ryzen 5 5600H","seta49/5600h-benchmarks","ASUS VivoBook M1403QA · Windows 11 · Aggressive Boost · MyASUS modes",[
+ ["Whisper","Cinebench R23 single",1324],["Whisper","Cinebench R23 multi",6611],
+ ["Balanced","Cinebench R23 single",1331],["Balanced","Cinebench R23 multi",8559],
+ ["Best Performance","Cinebench R23 single",1327],["Best Performance","Cinebench R23 multi",9156],
+ ["Performance + room fan","Cinebench R23 multi",9191]]],
+ "BK01156":["cpu|Core i3-4010U","MedoX71T/HP-210-G1-macOS-Kit-TESTED-OpenCore","HP 210 G1 · OpenCore",[
+ ["macOS 12.7.5 · EFI 0.9.1","Geekbench 6 single",551],["macOS 12.7.5 · EFI 0.9.1","Geekbench 6 multi",1079],
+ ["macOS 12.7.6 · EFI 1.0.5","Geekbench 6 single",538],["macOS 12.7.6 · EFI 1.0.5","Geekbench 6 multi",971]]],
+ "BK00083":["desk|Core i5-12490F","wyfhbb/MAXSUN-B760ITX-D4-Hackintosh","MAXSUN B760ITX D4 · macOS Tahoe · Geekbench 6.7.3",[
+ ["Before tuning","Geekbench 6 single",1324],["Before tuning","Geekbench 6 multi",5325],
+ ["CPU power management tuned","Geekbench 6 single",2320],["CPU power management tuned","Geekbench 6 multi",9729]]],
+ "BK01068":["gpu|RTX 3050 Ti Laptop","AkinAlpAkpinar/Adaptive-Ram-Optimizer","Laptop with Intel UHD Graphics · model and GPU power limit unreported",[
+ ["Without optimizer","3DMark Time Spy Graphics",5247],["Balanced mode","3DMark Time Spy Graphics",5251]]]
+}

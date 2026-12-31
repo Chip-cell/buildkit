@@ -92,10 +92,10 @@ function metricNotes(kind,m){
 function gameTests(place,chip,id){
   return gamesData().tests.filter(function(t){return !id||t.game===id;}).map(function(t){return {t:t,rows:t.rows.filter(function(r){return (!place||r.place===place)&&(!chip||r.chip===chip);})};}).filter(function(x){return x.rows.length;});
 }
-function laptopGameTests(L,id){var b=L&&laptopBench(L).gpu;return b&&b.kind==="gpu"?gameTests("laptop",b.key,id):[];}
+function laptopGameTests(L,id){var b=L&&Hardware.bench(L).gpu;return b&&b.kind==="gpu"?gameTests("laptop",b.key,id):[];}
 /* A test of this very model line. The model number must match, and the graphics chip too. */
 function exactTests(L,id){
-  var b=L&&laptopBench(L).gpu,hay=L?(L.modelName+" "+(L.family||"")+" "+(L.pn||"")+" "+((L.offers||[])[0]||{}).storeModel).toUpperCase():"";
+  var b=L&&Hardware.bench(L).gpu,hay=L?(L.modelName+" "+(L.family||"")+" "+(L.pn||"")+" "+((L.offers||[])[0]||{}).storeModel).toUpperCase():"";
   return b&&b.kind==="gpu"?gamesData().models.filter(function(m){return m.chip===b.key&&(!id||m.game===id)&&hay.indexOf(m.match.toUpperCase())>=0&&(!m.line||hay.indexOf(m.line.toUpperCase())>=0);}):[];
 }
 function testConditions(t,rows){
@@ -122,11 +122,11 @@ function gameNone(g){
   return "<p class='bm-vs-say'><b>"+(any?esc(g.name)+" has reviewer tests, but no target from its maker.":"Not enough data for "+esc(g.name)+".")+"</b> "+(any?"The numbers below were measured on other computers. BuildKit doesn't turn them into a prediction for yours.":"BuildKit found no frame rate target from its maker, and no test results it may show. So there is no number here.")+"</p><p class='bm-count'>"+(fast?"The processor sets the pace in fast esports games, so the processor ranking is the closest guide.":"The graphics card sets the pace in this game, so the card ranking is the closest guide.")+"</p><div class='bm-acts'><button type='button' class='bm-link' data-labgo='"+(fast?"desk":"dgpu")+"'>"+(fast?"See processors ranked for games":"See graphics cards ranked for games")+"</button></div>";
 }
 function exactLine(m){
-  return "<b>"+esc(m.source)+" tested this model: "+m.avg+" frames a second on average in "+esc(gameById(m.game).name)+" at "+GM_RES[m.res]+", "+esc(m.preset)+" settings, without upscaling.</b> "+(m.lo?"The frame rate ran from "+m.lo+" to "+m.hi+" during the test. ":"")+(m.cpu?"The test laptop had a "+esc(m.cpu)+(m.watts?" and "+m.watts+" of graphics power":"")+". ":"The page doesn't say which processor it had, so yours may differ. ")+outLink(m.url,"Read it on "+m.source);
+  return "<b>"+esc(m.source)+" tested this model family on a review unit · "+m.avg+" frames a second on average in "+esc(gameById(m.game).name)+" at "+GM_RES[m.res]+", "+esc(m.preset)+" settings, without upscaling.</b> "+(m.lo?"The frame rate ran from "+m.lo+" to "+m.hi+" during the test. ":"")+(m.cpu?"The test laptop had a "+esc(m.cpu)+(m.watts?" and "+m.watts+" of graphics power":"")+". ":"The page doesn't say which processor it had, so yours may differ. ")+outLink(m.url,"Read it on "+m.source);
 }
 function gameResultLaptop(g){
   var L=GM.lap&&LAPTOPS.find(function(x){return x.id===GM.lap;});if(!L)return "<p class='bm-vs-say'>Pick a laptop to see what tests of its graphics chip show.</p>"+gameTestsBlock("laptop",g,null);
-  var tests=laptopGameTests(L,g.id),own=exactTests(L,g.id),chip=laptopBench(L).gpu,name=chip?chip.name:gpuKind({n:L.gpu}),power=chip?laptopPowerNote(L,chip):"";
+  var tests=laptopGameTests(L,g.id),own=exactTests(L,g.id),chip=Hardware.bench(L).gpu,name=chip?chip.name:gpuKind({n:L.gpu}),power=chip?laptopPowerNote(L,chip):"";
   var more="<div class='bm-acts'><button type='button' class='bm-link' data-gmlap='"+esc(L.id)+"'>Open this laptop</button></div>",none="Nobody has tested this exact laptop for BuildKit.";
   if(!tests.length){
     var other=laptopGameTests(L)[0];
@@ -141,7 +141,7 @@ function gameResultLaptop(g){
    What is known, and what is not, about the things that make one laptop faster than another with the same chips.
    Nothing here turns watts into speed: the gain differs from game to game and from laptop to laptop. */
 function laptopSpeedFacts(L){
-  var chip=laptopBench(L).gpu,gpu=Boolean(L.vram||chip&&chip.kind==="gpu"),apple=/^Apple/.test(String(L.cpu||"")),known=[],miss=[];
+  var chip=Hardware.bench(L).gpu,gpu=Boolean(L.vram||chip&&chip.kind==="gpu"),apple=/^Apple/.test(String(L.cpu||"")),known=[],miss=[];
   if(gpu){
     if(Number.isFinite(L.tgp))known.push(["Graphics power",laptopPowerNote(L,chip)||"Up to "+L.tgp+"W."]);else miss.push("the graphics power limit in watts");
     if(L.vram&&L.vram<8)known.push(["Graphics memory",L.vram+"GB. Cyberpunk 2077's maker asks for 8GB at high settings."]);

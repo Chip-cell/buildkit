@@ -1,0 +1,662 @@
+{
+ "BK00995": {
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "DLSS Frame Generation": [
+   "Yes",
+   907
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   907
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00994": {
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "DLSS Frame Generation": [
+   "Yes",
+   907
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   907
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00993": {
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "DLSS Frame Generation": [
+   "Yes",
+   907
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   907
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00992": {
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "DLSS Frame Generation": [
+   "Yes",
+   907
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   907
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00990": {
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "DLSS Frame Generation": [
+   "Yes",
+   907
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   907
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00991": {
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "DLSS Frame Generation": [
+   "Yes",
+   907
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   907
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00989": {
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "DLSS Frame Generation": [
+   "Yes",
+   907
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   907
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00988": {
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "DLSS Frame Generation": [
+   "Yes",
+   907
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   907
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00987": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00986": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00985": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00984": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00983": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00982": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00981": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00979": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00980": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00978": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "AV1 Encode": [
+   "Yes",
+   907
+  ],
+  "AV1 Decode": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00977": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00976": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00975": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00974": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00973": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00972": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00971": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK00970": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ]
+ },
+ "BK01155": {
+  "NVIDIA Reflex": [
+   "Yes",
+   907
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   907
+  ],
+  "Architecture": [
+   "Turing",
+   907
+  ],
+  "Memory Interface Width": [
+   "352-bit",
+   907
+  ],
+  "Standard Memory Config": [
+   "11 GB GDDR6",
+   907
+  ],
+  "Shader count / configuration": [
+   "4352",
+   907
+  ],
+  "Ray tracing hardware": [
+   "1st Generation",
+   907
+  ],
+  "AI hardware": [
+   "2nd Generation",
+   907
+  ]
+ },
+ "BK01084": {
+  "DLSS Frame Generation": [
+   "Yes",
+   947
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   947
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   947
+  ]
+ },
+ "BK01083": {
+  "DLSS Frame Generation": [
+   "Yes",
+   947
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   947
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   947
+  ]
+ },
+ "BK01082": {
+  "DLSS Frame Generation": [
+   "Yes",
+   947
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   947
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   947
+  ]
+ },
+ "BK01081": {
+  "DLSS Frame Generation": [
+   "Yes",
+   947
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   947
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   947
+  ]
+ },
+ "BK01080": {
+  "DLSS Frame Generation": [
+   "Yes",
+   947
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   947
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   947
+  ]
+ },
+ "BK01079": {
+  "DLSS Frame Generation": [
+   "Yes",
+   947
+  ],
+  "DLSS Super Resolution": [
+   "Yes",
+   947
+  ],
+  "DLSS Ray Reconstruction": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Supported",
+   947
+  ]
+ },
+ "BK01078": {
+  "NVIDIA Reflex": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Super Resolution + Frame Generation",
+   947
+  ]
+ },
+ "BK01077": {
+  "NVIDIA Reflex": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Super Resolution + Frame Generation",
+   947
+  ]
+ },
+ "BK01076": {
+  "NVIDIA Reflex": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Super Resolution + Frame Generation",
+   947
+  ]
+ },
+ "BK01075": {
+  "NVIDIA Reflex": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Super Resolution + Frame Generation",
+   947
+  ]
+ },
+ "BK01074": {
+  "NVIDIA Reflex": [
+   "Yes",
+   947
+  ],
+  "NVIDIA DLSS": [
+   "Super Resolution + Frame Generation",
+   947
+  ]
+ }
+}
